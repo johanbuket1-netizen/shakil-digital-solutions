@@ -477,15 +477,90 @@
   }
   #sd-send {
     background: #00e5ff;
+ <!-- SHAKIL DIGITAL SMART ASSISTANT -->
+<style>
+  #sd-chat-btn {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: linear-gradient(135deg, #2979ff, #00e5ff);
     color: #031021;
     border: none;
-    padding: 0 16px;
-    font-weight: 700;
+    border-radius: 50px;
+    padding: 13px 20px;
+    font-weight: 800;
+    font-size: 0.95rem;
     cursor: pointer;
+    box-shadow: 0 8px 25px rgba(0, 229, 255, 0.35);
+    z-index: 999999;
   }
+  #sd-chat-box {
+    position: fixed;
+    bottom: 82px;
+    right: 22px;
+    width: 350px;
+    max-width: calc(100vw - 32px);
+    background: #0b1c34;
+    border: 1px solid #00e5ff;
+    border-radius: 16px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    z-index: 999999;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+  }
+  .sd-head {
+    background: linear-gradient(90deg, #0d284d, #12386b);
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #1b3a63;
+  }
+  .sd-head-title { font-weight: 700; font-size: 0.96rem; color: #fff; }
+  .sd-head-sub { font-size: 0.76rem; color: #00e5ff; }
+  .sd-close { background: none; border: none; color: #cbd5e1; font-size: 1.2rem; cursor: pointer; }
+  #sd-msgs {
+    padding: 14px;
+    height: 300px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #071324;
+  }
+  .sd-msg { padding: 10px 13px; border-radius: 12px; font-size: 0.88rem; line-height: 1.45; max-width: 86%; }
+  .sd-bot { background: #102747; color: #f0f6fc; align-self: flex-start; border: 1px solid #1e4273; }
+  .sd-user { background: #00e5ff; color: #031021; font-weight: 600; align-self: flex-end; }
+  .sd-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .sd-chip {
+    background: rgba(0, 229, 255, 0.12);
+    border: 1px solid #00e5ff;
+    color: #00e5ff;
+    padding: 6px 11px;
+    border-radius: 18px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .sd-wa-link {
+    display: inline-block;
+    margin-top: 8px;
+    background: #10b981;
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.84rem;
+  }
+  .sd-input-row { display: flex; border-top: 1px solid #1b3a63; background: #0b1c34; }
+  #sd-input { flex: 1; background: transparent; border: none; color: #fff; padding: 12px; font-size: 0.88rem; outline: none; }
+  #sd-send { background: #00e5ff; color: #031021; border: none; padding: 0 16px; font-weight: 700; cursor: pointer; }
 </style>
 
-<button id="sd-chat-btn" onclick="toggleSdChat()">💬 Smart Project Assistant</button>
+<button type="button" id="sd-chat-btn" onclick="var b=document.getElementById('sd-chat-box'); if(b.style.display==='flex'){b.style.display='none';}else{b.style.display='flex'; if(!document.getElementById('sd-msgs').innerHTML.trim()){sdStart();}}">💬 Smart Project Assistant</button>
 
 <div id="sd-chat-box">
   <div class="sd-head">
@@ -493,112 +568,87 @@
       <div class="sd-head-title">Shakil Digital Assistant</div>
       <div class="sd-head-sub">● Online • Instant Quote & Demo Guide</div>
     </div>
-    <button class="sd-close" onclick="toggleSdChat()">✕</button>
+    <button type="button" class="sd-close" onclick="document.getElementById('sd-chat-box').style.display='none'">✕</button>
   </div>
   <div id="sd-msgs"></div>
   <div class="sd-input-row">
-    <input type="text" id="sd-input" placeholder="Ask about Sheets, Web, SEO or price..." onkeydown="if(event.key==='Enter') sendSdText()">
-    <button id="sd-send" onclick="sendSdText()">Send</button>
+    <input type="text" id="sd-input" placeholder="Ask about Sheets, Web, SEO..." onkeydown="if(event.key==='Enter') sdReply()">
+    <button type="button" id="sd-send" onclick="sdReply()">Send</button>
   </div>
 </div>
 
 <script>
-  let sdState = { step: 0, service: '', business: '', name: '' };
+  var sdData = { step: 0, service: '', business: '', name: '' };
 
-  function toggleSdChat() {
-    const box = document.getElementById('sd-chat-box');
-    const isOpen = box.style.display === 'flex';
-    box.style.display = isOpen ? 'none' : 'flex';
-    if (!isOpen && document.getElementById('sd-msgs').innerHTML === '') {
-      resetSdChat();
-    }
+  function sdAdd(html, who) {
+    var m = document.getElementById('sd-msgs');
+    var d = document.createElement('div');
+    d.className = 'sd-msg ' + (who === 'user' ? 'sd-user' : 'sd-bot');
+    d.innerHTML = html;
+    m.appendChild(d);
+    m.scrollTop = m.scrollHeight;
   }
 
-  function addSdMsg(html, sender = 'bot') {
-    const msgs = document.getElementById('sd-msgs');
-    const div = document.createElement('div');
-    div.className = 'sd-msg ' + (sender === 'bot' ? 'sd-bot' : 'sd-user');
-    div.innerHTML = html;
-    msgs.appendChild(div);
-    msgs.scrollTop = msgs.scrollHeight;
-  }
-
-  function resetSdChat() {
-    sdState = { step: 1, service: '', business: '', name: '' };
+  function sdStart() {
+    sdData = { step: 1, service: '', business: '', name: '' };
     document.getElementById('sd-msgs').innerHTML = '';
-    addSdMsg(`Hi! 👋 Welcome to <b>SHAKIL DIGITAL & TECH SOLUTIONS</b>.<br>What would you like to build or automate today?
-      <div class="sd-chips">
-        <button class="sd-chip" onclick="pickService('Smart Google Sheets & Automation')">📊 Google Sheets Automation</button>
-        <button class="sd-chip" onclick="pickService('Website & Pricing Calculator')">💻 Website + Calculator</button>
-        <button class="sd-chip" onclick="pickService('Local & Business SEO')">🚀 Local SEO & Maps</button>
-        <button class="sd-chip" onclick="showAllDemos()">👀 View Live Demos</button>
-      </div>`);
+    sdAdd('Hi! 👋 Welcome to <b>SHAKIL DIGITAL & TECH SOLUTIONS</b>.<br>What would you like to build today?' +
+      '<div class="sd-chips">' +
+      '<button type="button" class="sd-chip" onclick="sdSvc(\'Google Sheets Automation\')">📊 Google Sheets</button>' +
+      '<button type="button" class="sd-chip" onclick="sdSvc(\'Website & Calculator\')">💻 Web + Calculator</button>' +
+      '<button type="button" class="sd-chip" onclick="sdSvc(\'Local SEO & Maps\')">🚀 Local SEO</button>' +
+      '<button type="button" class="sd-chip" onclick="sdDemos()">👀 Live Demos</button>' +
+      '</div>', 'bot');
   }
 
-  function showAllDemos() {
-    addSdMsg('View Live Demos', 'user');
-    addSdMsg(`Explore our working samples right now:<br>
-      • <a href="https://docs.google.com/spreadsheets/d/1YS3xiYmQgvFB-hnegMTY_x07-5f2rWbHkZMw9LDU0zU/edit?usp=sharing" target="_blank" style="color:#00e5ff;">Sample 01: Automated Invoice Sheet ↗</a><br>
-      • <a href="calculators-demo.html" style="color:#00e5ff;">Sample 02: 3 Interactive Calculators ↗</a><br>
-      • <a href="seo-demo.html" style="color:#00e5ff;">Sample 03: SEO Audit Case Study ↗</a>
-      <div class="sd-chips"><button class="sd-chip" onclick="resetSdChat()">← Start Custom Quote</button></div>`);
+  function sdDemos() {
+    sdAdd('Live Demos', 'user');
+    sdAdd('Open our live samples:<br>' +
+      '• <a href="https://docs.google.com/spreadsheets/d/1YS3xiYmQgvFB-hnegMTY_x07-5f2rWbHkZMw9LDU0zU/edit?usp=sharing" target="_blank" style="color:#00e5ff;">01: Automated Invoice Sheet ↗</a><br>' +
+      '• <a href="calculators-demo.html" style="color:#00e5ff;">02: 3 Interactive Calculators ↗</a><br>' +
+      '• <a href="seo-demo.html" style="color:#00e5ff;">03: SEO Audit Report ↗</a>' +
+      '<div class="sd-chips"><button type="button" class="sd-chip" onclick="sdStart()">← Get Custom Quote</button></div>', 'bot');
   }
 
-  function pickService(svc) {
-    sdState.service = svc;
-    sdState.step = 2;
-    addSdMsg(svc, 'user');
-    addSdMsg(`Great choice! What type of business do you run?
-      <div class="sd-chips">
-        <button class="sd-chip" onclick="pickBiz('Maintenance / Contracting')">🔧 Maintenance / Contracting</button>
-        <button class="sd-chip" onclick="pickBiz('Shop / E-Commerce')">🛒 Shop / E-Commerce</button>
-        <button class="sd-chip" onclick="pickBiz('Restaurant / Clinic / Local')">🏢 Restaurant / Clinic / Local</button>
-        <button class="sd-chip" onclick="pickBiz('Agency / Freelance')">💼 Agency / Other</button>
-      </div>`);
+  function sdSvc(s) {
+    sdData.service = s;
+    sdData.step = 2;
+    sdAdd(s, 'user');
+    sdAdd('Great! Select your business type:' +
+      '<div class="sd-chips">' +
+      '<button type="button" class="sd-chip" onclick="sdBiz(\'Maintenance / Contracting\')">🔧 Maintenance</button>' +
+      '<button type="button" class="sd-chip" onclick="sdBiz(\'Shop / E-Commerce\')">🛒 E-Commerce</button>' +
+      '<button type="button" class="sd-chip" onclick="sdBiz(\'Restaurant / Clinic / Local\')">🏢 Local Business</button>' +
+      '</div>', 'bot');
   }
 
-  function pickBiz(biz) {
-    sdState.business = biz;
-    sdState.step = 3;
-    addSdMsg(biz, 'user');
-    addSdMsg(`Got it! Please type your <b>Name</b> below so I can prepare your custom recommendation & direct WhatsApp link:`);
+  function sdBiz(b) {
+    sdData.business = b;
+    sdData.step = 3;
+    sdAdd(b, 'user');
+    sdAdd('Please type your <b>Name</b> below to get your custom quote & WhatsApp link:', 'bot');
   }
 
-  function sendSdText() {
-    const inp = document.getElementById('sd-input');
-    const txt = inp.value.trim();
-    if (!txt) return;
-    inp.value = '';
-    addSdMsg(txt, 'user');
+  function sdReply() {
+    var i = document.getElementById('sd-input');
+    var t = i.value.trim();
+    if (!t) return;
+    i.value = '';
+    sdAdd(t, 'user');
 
-    if (sdState.step === 3) {
-      sdState.name = txt;
-      sdState.step = 4;
-      let est = '$120 – $280';
-      if (sdState.service.includes('Sheets')) est = '$80 – $220 (One-Time Setup)';
-      if (sdState.service.includes('SEO')) est = '$150 – $350 (Full Audit + Optimization)';
-      const waMsg = `Hi Shakil! My name is ${sdState.name}.%0A• Business: ${sdState.business}%0A• Interested In: ${sdState.service}%0APlease share details & timeline.`;
-      addSdMsg(`Thank you, <b>${sdState.name}</b>! ✅<br><br>
-        <b>Recommended Setup:</b> ${sdState.service}<br>
-        <b>Tailored For:</b> ${sdState.business}<br>
-        <b>Estimated Range:</b> ${est}<br>
-        <a class="sd-wa-link" href="https://wa.me/923466205933?text=${waMsg}" target="_blank">Send Brief to Shakil on WhatsApp →</a>
-        <div class="sd-chips"><button class="sd-chip" onclick="resetSdChat()">Start Over</button></div>`);
-      return;
-    }
-
-    const q = txt.toLowerCase();
-    if (q.includes('sheet') || q.includes('excel') || q.includes('invoice')) {
-      addSdMsg(`We build automated Google Sheets with VAT, dashboards & auto-invoices. <a href="https://docs.google.com/spreadsheets/d/1YS3xiYmQgvFB-hnegMTY_x07-5f2rWbHkZMw9LDU0zU/edit?usp=sharing" target="_blank" style="color:#00e5ff;">Open Live Demo ↗</a>`);
-    } else if (q.includes('calc') || q.includes('web') || q.includes('site')) {
-      addSdMsg(`We build fast websites & interactive quote calculators. <a href="calculators-demo.html" style="color:#00e5ff;">Try 3 Live Calculators ↗</a>`);
-    } else if (q.includes('seo') || q.includes('rank') || q.includes('google') || q.includes('map')) {
-      addSdMsg(`We optimize websites for Google Search & Maps in Arabic & English. <a href="seo-demo.html" style="color:#00e5ff;">See SEO Case Study ↗</a>`);
+    if (sdData.step === 3) {
+      sdData.name = t;
+      sdData.step = 4;
+      var msg = encodeURIComponent('Hi Shakil! Name: ' + sdData.name + ' | Business: ' + sdData.business + ' | Service: ' + sdData.service);
+      sdAdd('Thank you, <b>' + sdData.name + '</b>! ✅<br>Service: <b>' + sdData.service + '</b><br>' +
+        '<a class="sd-wa-link" href="https://wa.me/923466205933?text=' + msg + '" target="_blank">Send to Shakil on WhatsApp →</a>' +
+        '<div class="sd-chips"><button type="button" class="sd-chip" onclick="sdStart()">Start Over</button></div>', 'bot');
     } else {
-      addSdMsg(`We offer Google Sheets Automation, Custom Web Calculators & Local SEO. Choose an option below or message Shakil directly on WhatsApp (+92 346 6205933):
-        <div class="sd-chips"><button class="sd-chip" onclick="resetSdChat()">Get Guided Quote</button></div>`);
+      sdAdd('Click a button below to start a quick quote or contact WhatsApp (+92 346 6205933):' +
+        '<div class="sd-chips"><button type="button" class="sd-chip" onclick="sdStart()">Start Guided Quote</button></div>', 'bot');
     }
   }
+</script>
 </script>
 </body>
 </html>
