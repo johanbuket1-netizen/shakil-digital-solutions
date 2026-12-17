@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopify & E-Commerce Store Setup | SHAKIL DIGITAL & TECH SOLUTIONS</title>
+  <meta name="description" content="High-converting Shopify & digital storefront setups for Saudi Arabia, UAE, Pakistan & global brands by SHAKIL DIGITAL & TECH SOLUTIONS. Bilingual EN/AR, WhatsApp checkout, and Google Sheet automation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Tajawal:wght@500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #061021;
+      --bg-surface: #0c1c36;
+      --bg-card: #0f2342;
+      --bg-elevated: #132a4f;
+      --cyan: #00d4ff;
+      --cyan-dim: rgba(0, 212, 255, 0.14);
+      --cyan-border: rgba(0, 212, 255, 0.28);
+      --emerald: #10b981;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.35);
+      --text-main: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --shadow-glow: 0 0 36px rgba(0, 212, 255, 0.14);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(0, 212, 255, 0.09) 0%, transparent 38%),
+        radial-gradient(circle at 88% 22%, rgba(16, 185, 129, 0.07) 0%, transparent 35%),
+        radial-gradient(circle at 50% 85%, rgba(0, 212, 255, 0.05) 0%, transparent 45%);
+    }
+
+    .ar-text {
+      font-family: 'Tajawal', 'Inter', sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .section {
+      padding: 84px 0;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 52px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      background: var(--cyan-dim);
+      border: 1px solid var(--cyan-border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .section-title span {
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.04rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 13px 24px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), #00a8e8);
+      color: #04101f;
+      box-shadow: 0 8px 24px rgba(0, 212, 255, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(0, 212, 255, 0.42);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.26);
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.42);
+    }
+
+    .btn-outline {
+      background: rgba(12, 28, 54, 0.7);
+      border-color: var(--cyan-border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cyan);
+      background: var(--cyan-dim);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 9px 15px;
+      font-size: 0.85rem;
+    }
+
+    /* Sticky Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(6, 16, 33, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--bg-elevated), var(--bg-surface));
+      border: 1px solid var(--cyan-border);
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      font-weight: 800;
+      font-size: 1.05rem;
+      box-shadow: 0 0 18px rgba(0, 212, 255, 0.2);
+      flex-shrink: 0;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lang-pill:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Mobile Drawer */
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px 20px 24px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      padding: 8px 0;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 72px 0 64px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.4vw, 3.4rem);
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 .highlight {
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      max-width: 600px;
+    }
+
+    .bilingual-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(12, 28, 54, 0.85);
+      border: 1px solid var(--cyan-border);
+      border-radius: var(--radius-sm);
+      padding: 11px 16px;
+      margin-bottom: 26px;
+      font-size: 0.88rem;
+    }
+
+    .bilingual-banner .ar-badge {
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .trust-item strong {
+      display: block;
+      font-size: 1.2rem;
+      color: var(--cyan);
+      font-weight: 800;
+    }
+
+    .trust-item span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Hero Device Mockup Card */
+    .hero-visual {
+      position: relative;
+      background: linear-gradient(160deg, var(--bg-card), var(--bg-surface));
+      border: 1px solid var(--cyan-border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .mockup-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .mockup-url {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      background: rgba(6, 16, 33, 0.7);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .mockup-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .metric-box {
+      background: rgba(6, 16, 33, 0.75);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .metric-box small {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .metric-box .val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .metric-box .up {
+      font-size: 0.75rem;
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .mockup-store-preview {
+      background: rgba(6, 16, 33, 0.85);
+      border: 1px solid rgba(0, 212, 255, 0.18);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+    }
+
+    .preview-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      font-size: 0.86rem;
+    }
+
+    .preview-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .status-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--emerald-dim);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+
+    /* Audience / Value Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      transition: var(--transition);
+    }
+
+    .feature-card:hover {
+      border-color: var(--cyan-border);
+      transform: translateY(-4px);
+    }
+
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--cyan-dim);
+      border: 1px solid var(--cyan-border);
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      margin-bottom: 16px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Pricing Section */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .pricing-card {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--cyan-border);
+    }
+
+    .pricing-card.popular {
+      background: linear-gradient(175deg, #10264a 0%, var(--bg-surface) 100%);
+      border: 2px solid var(--cyan);
+      box-shadow: 0 18px 46px rgba(0, 212, 255, 0.16);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      color: #04101f;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 5px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .plan-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .pricing-card h3 {
+      font-size: 1.38rem;
+      margin-bottom: 10px;
+    }
+
+    .plan-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      min-height: 44px;
+    }
+
+    .price-box {
+      padding: 16px;
+      background: rgba(6, 16, 33, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      margin-bottom: 22px;
+    }
+
+    .price-main {
+      font-size: 2.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
+    .price-sar {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+
+    .plan-features {
+      list-style: none;
+      margin-bottom: 28px;
+      flex-grow: 1;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .check-icon {
+      color: var(--emerald);
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Budget Table */
+    .budget-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    thead {
+      background: var(--bg-elevated);
+    }
+
+    th {
+      text-align: left;
+      padding: 16px 20px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      border-bottom: 1px solid var(--cyan-border);
+    }
+
+    td {
+      padding: 16px 20px;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    tbody tr:hover {
+      background: rgba(0, 212, 255, 0.03);
+    }
+
+    .cost-highlight {
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .badge-free {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--emerald-dim);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .budget-footer {
+      padding: 18px 22px;
+      background: rgba(6, 16, 33, 0.65);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Catalog Section */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .catalog-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .catalog-card:hover {
+      border-color: var(--cyan-border);
+      transform: translateY(-4px);
+    }
+
+    .catalog-thumb {
+      height: 128px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #07172f, #112b52);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .catalog-thumb::after {
+      content: '';
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 212, 255, 0.22), transparent 70%);
+      right: -18px;
+      top: -18px;
+    }
+
+    .cat-pill {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(6, 16, 33, 0.75);
+      border: 1px solid var(--cyan-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      z-index: 1;
+    }
+
+    .cat-price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--emerald);
+      z-index: 1;
+    }
+
+    .catalog-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .catalog-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .catalog-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* AI Visual Prompts Section */
+    .prompts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .prompt-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .prompt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .prompt-head h3 {
+      font-size: 1.06rem;
+      color: var(--cyan);
+    }
+
+    .prompt-box {
+      background: rgba(6, 16, 33, 0.82);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* CTA Banner */
+    .cta-box {
+      background: linear-gradient(135deg, #0d2347 0%, #071429 100%);
+      border: 1px solid var(--cyan-border);
+      border-radius: var(--radius-lg);
+      padding: 48px 32px;
+      text-align: center;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+      margin-bottom: 12px;
+    }
+
+    .cta-box p {
+      color: var(--text-secondary);
+      max-width: 660px;
+      margin: 0 auto 28px;
+    }
+
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 900px;
+      margin: 28px auto 0;
+      text-align: left;
+    }
+
+    .contact-item {
+      background: rgba(6, 16, 33, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      transition: var(--transition);
+    }
+
+    .contact-item:hover {
+      border-color: var(--cyan);
+    }
+
+    .contact-item small {
+      display: block;
+      color: var(--cyan);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .contact-item strong {
+      font-size: 0.92rem;
+      word-break: break-word;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 34px 0;
+      background: #040b18;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .footer-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      color: var(--cyan);
+    }
+
+    /* Floating WhatsApp Button */
+    .floating-wa {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 999;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 13px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.42);
+      transition: var(--transition);
+    }
+
+    .floating-wa:hover {
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    /* Demo Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 9, 20, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-surface);
+      border: 1px solid var(--cyan-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-glow);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .modal-list {
+      margin: 16px 0 22px;
+      list-style: none;
+    }
+
+    .modal-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .pricing-grid,
+      .catalog-grid,
+      .prompts-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav-links,
+      .nav-actions .btn-whatsapp {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .pricing-grid,
+      .catalog-grid,
+      .prompts-grid,
+      .contact-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .section {
+        padding: 60px 0;
+      }
+
+      .features-grid,
+      .trust-strip,
+      .catalog-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .floating-wa span {
+        display: none;
+      }
+
+      .floating-wa {
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header class="header">
+    <div class="container nav-wrap">
+      <a href="https://johanbuket1-netizen.github.io/shakil-digital-solutions/" class="brand">
+        <div class="brand-mark">SD</div>
+        <div class="brand-text">
+          SHAKIL DIGITAL
+          <span>&amp; TECH SOLUTIONS</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#services">Why Us</a></li>
+        <li><a href="#pricing">Packages</a></li>
+        <li><a href="#budget">Launch Budget</a></li>
+        <li><a href="#catalog">Catalog</a></li>
+        <li><a href="#ai-prompts">AI Visuals</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="langToggle" class="lang-pill" type="button" aria-label="Toggle English or Arabic highlight">
+          🌐 <span id="langLabel">EN / العربية</span>
+        </button>
+        <a href="https://wa.me/923466205933?text=Hello%20Shakil%20Digital%2C%20I%20want%20to%20launch%20my%20Shopify%20store." target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
+          Chat on WhatsApp
+        </a>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+
+    <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile Navigation">
+      <a href="#services" class="mobile-link">Why Us</a>
+      <a href="#pricing" class="mobile-link">Packages &amp; Pricing</a>
+      <a href="#budget" class="mobile-link">Month-1 Launch Budget</a>
+      <a href="#catalog" class="mobile-link">Sample Catalog</a>
+      <a href="#ai-prompts" class="mobile-link">AI Image Prompts</a>
+      <a href="#contact" class="mobile-link">Contact Details</a>
+      <a href="https://wa.me/923466205933" target="_blank" rel="noopener" class="btn btn-whatsapp" style="margin-top:6px;">
+        Start on WhatsApp (+92 346 6205933)
+      </a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="dot"></span>
+          Shopify &amp; Digital E-Commerce Specialists
+        </div>
+
+        <h1 id="heroTitle">
+          Launch a <span class="highlight">High-Converting</span> Shopify Store Built for Gulf &amp; Global Sales
+        </h1>
+
+        <p class="hero-lead" id="heroLead">
+          Whether you sell physical retail products with Cash on Delivery or automated digital kits (Google Sheets, calculators &amp; templates), <strong>SHAKIL DIGITAL &amp; TECH SOLUTIONS</strong> builds fast, mobile-first stores engineered to convert from Day 1.
+        </p>
+
+        <div class="bilingual-banner">
+          <span><strong>Built for KSA, UAE, Pakistan &amp; Global:</strong> SAR / AED / PKR / USD Ready</span>
+          <span class="ar-badge ar-text" dir="rtl">دعم كامل باللغتين العربية والإنجليزية + ربط واتساب</span>
+        </div>
+
+        <div class="hero-ctas">
+          <a href="#pricing" class="btn btn-primary">Explore Setup Packages</a>
+          <a href="https://wa.me/923466205933?text=Hi%20Shakil%20Digital!%20I%20would%20like%20a%20free%20Shopify%20store%20consultation." target="_blank" rel="noopener" class="btn btn-whatsapp">
+            Book Free WhatsApp Consultation
+          </a>
+          <a href="https://johanbuket1-netizen.github.io/shakil-digital-solutions/" target="_blank" rel="noopener" class="btn btn-outline">
+            Agency Portfolio
+          </a>
+        </div>
+
+        <div class="trust-strip">
+          <div class="trust-item">
+            <strong>3–7 Days</strong>
+            <span>Fast Turnaround Launch</span>
+          </div>
+          <div class="trust-item">
+            <strong>EN + العربية</strong>
+            <span>Bilingual &amp; RTL Support</span>
+          </div>
+          <div class="trust-item">
+            <strong>100% Clear</strong>
+            <span>Zero Hidden Agency Fees</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Storefront Preview Mockup -->
+      <div class="hero-visual" aria-label="Interactive Shopify Storefront Architecture Preview">
+        <div class="mockup-topbar">
+          <div class="dots">
+            <i style="background:#ef4444;"></i>
+            <i style="background:#f59e0b;"></i>
+            <i style="background:#10b981;"></i>
+          </div>
+          <div class="mockup-url">yourbrand.store • Shopify Live</div>
+        </div>
+
+        <div class="mockup-metrics">
+          <div class="metric-box">
+            <small>Mobile Speed Score</small>
+            <div class="val">96 / 100</div>
+            <div class="up">▲ Instant Checkout Ready</div>
+          </div>
+          <div class="metric-box">
+            <small>Multi-Currency Mode</small>
+            <div class="val">SAR • AED • USD</div>
+            <div class="up">▲ Auto Geo-Detection</div>
+          </div>
+        </div>
+
+        <div class="mockup-store-preview">
+          <div class="preview-row">
+            <span>🛍️ Physical &amp; Digital Product Delivery</span>
+            <span class="status-pill">Automated</span>
+          </div>
+          <div class="preview-row">
+            <span>💬 Direct WhatsApp Order &amp; COD Button</span>
+            <span class="status-pill">Active</span>
+          </div>
+          <div class="preview-row">
+            <span>📊 Google Sheet Order &amp; Profit Sync</span>
+            <span class="status-pill">Connected</span>
+          </div>
+          <div class="preview-row">
+            <span>🔍 Google Search Console &amp; Local SEO</span>
+            <span class="status-pill">Indexed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Capabilities -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow"><span class="dot"></span> Engineered for Conversion</div>
+        <h2 class="section-title">Built for Both <span>Digital Goods &amp; Physical Stores</span></h2>
+        <p class="section-subtitle">
+          No bloated templates or confusing jargon. Every storefront is tailored to how customers actually buy in Saudi Arabia, UAE, Pakistan, and worldwide.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Digital Delivery Automation</h3>
+          <p>Sell Google Sheets, VAT calculators, Notion kits &amp; PDFs with instant post-checkout file delivery—zero manual sending.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>WhatsApp + COD Friendly</h3>
+          <p>One-tap WhatsApp order buttons &amp; Cash-on-Delivery checkout flows tailored for GCC and South Asian buyers.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🌐</div>
+          <h3>Bilingual EN / Arabic Ready</h3>
+          <p>Clean RTL layout support, localized SAR/AED/PKR pricing, and culturally sharp copywriting that builds instant trust.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📈</div>
+          <h3>SEO &amp; Profit Tracking</h3>
+          <p>Google Search Console, XML sitemaps, conversion pixels, and automated Google Sheet profit dashboards included.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Tiers -->
+  <section id="pricing" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow"><span class="dot"></span> Transparent Pricing</div>
+        <h2 class="section-title">Shopify &amp; E-Commerce <span>Setup Packages</span></h2>
+        <p class="section-subtitle">
+          One-time agency setup fees. Choose the tier that fits your product catalog, automation needs, and growth stage.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Tier 1 -->
+        <div class="pricing-card">
+          <div class="plan-tag">Tier 01 • Launch Fast</div>
+          <h3>Starter Store Setup</h3>
+          <p class="plan-desc">Ideal for solo creators, side-hustles, and single-category digital or physical shops.</p>
+
+          <div class="price-box">
+            <div class="price-main">$199</div>
+            <span class="price-sar">~750 SAR / One-Time Setup</span>
+          </div>
+
+          <ul class="plan-features">
+            <li><span class="check-icon">✓</span> Theme installation &amp; mobile-first optimization</li>
+            <li><span class="check-icon">✓</span> Up to 10 products or digital files uploaded</li>
+            <li><span class="check-icon">✓</span> Payment gateway &amp; WhatsApp order button setup</li>
+            <li><span class="check-icon">✓</span> Clean header navigation, footer &amp; legal pages</li>
+            <li><span class="check-icon">✓</span> Handover walkthrough video for easy management</li>
+          </ul>
+
+          <a href="https://wa.me/923466205933?text=Hello%20Shakil%20Digital!%20I%20want%20to%20order%20the%20Starter%20Store%20Setup%20(%24199%20%2F%20~750%20SAR)." target="_blank" rel="noopener" class="btn btn-outline">
+            Order Starter Setup
+          </a>
+        </div>
+
+        <!-- Tier 2 (Most Popular) -->
+        <div class="pricing-card popular">
+          <div class="popular-badge">Most Popular</div>
+          <div class="plan-tag">Tier 02 • Best ROI</div>
+          <h3>Growth E-Commerce Package</h3>
+          <p class="plan-desc">Built for serious brands scaling across KSA, UAE, Pakistan &amp; international markets.</p>
+
+          <div class="price-box">
+            <div class="price-main">$399</div>
+            <span class="price-sar">~1,500 SAR / One-Time Setup</span>
+          </div>
+
+          <ul class="plan-features">
+            <li><span class="check-icon">✓</span> Custom branded storefront (dark-blue/cyan or your brand colors)</li>
+            <li><span class="check-icon">✓</span> Up to 35 products with SEO-optimized titles &amp; descriptions</li>
+            <li><span class="check-icon">✓</span> Multi-currency (SAR/AED/USD) &amp; shipping/digital delivery automation</li>
+            <li><span class="check-icon">✓</span> Google Search Console, sitemap &amp; Local SEO setup</li>
+            <li><span class="check-icon">✓</span> <strong>Bonus:</strong> Automated Google Sheet order &amp; profit tracker</li>
+          </ul>
+
+          <a href="https://wa.me/923466205933?text=Hello%20Shakil%20Digital!%20I%20want%20to%20book%20the%20Growth%20E-Commerce%20Package%20(%24399%20%2F%20~1%2C500%20SAR)." target="_blank" rel="noopener" class="btn btn-primary">
+            Book Growth Package
+          </a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="pricing-card">
+          <div class="plan-tag">Tier 03 • Complete Scale</div>
+          <h3>Premium Full Launch</h3>
+          <p class="plan-desc">End-to-end conversion machine with custom funnels, retention flows &amp; launch assets.</p>
+
+          <div class="price-box">
+            <div class="price-main">$699</div>
+            <span class="price-sar">~2,620 SAR / One-Time Setup</span>
+          </div>
+
+          <ul class="plan-features">
+            <li><span class="check-icon">✓</span> Complete custom Shopify store + high-converting landing page funnel</li>
+            <li><span class="check-icon">✓</span> Up to 75 products/variants + custom branded catalog PDF</li>
+            <li><span class="check-icon">✓</span> Abandoned cart &amp; email/WhatsApp follow-up automation</li>
+            <li><span class="check-icon">✓</span> Speed optimization, Meta/TikTok/Google tracking pixels</li>
+            <li><span class="check-icon">✓</span> Launch marketing kit + priority 14-day post-launch support</li>
+          </ul>
+
+          <a href="https://wa.me/923466205933?text=Hello%20Shakil%20Digital!%20I%20want%20to%20book%20the%20Premium%20Full%20Launch%20Package%20(%24699%20%2F%20~2%2C620%20SAR)." target="_blank" rel="noopener" class="btn btn-whatsapp">
+            Launch Premium Store
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- First-Month Store Launch Budget Breakdown -->
+  <section id="budget" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow"><span class="dot"></span> Honest Financial Planning</div>
+        <h2 class="section-title">First-Month Store <span>Launch Budget Breakdown</span></h2>
+        <p class="section-subtitle">
+          We believe in 100% client transparency. Alongside your one-time setup package, here is the realistic third-party &amp; launch budget you pay directly to platforms in Month 1.
+        </p>
+      </div>
+
+      <div class="budget-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Cost Category</th>
+                <th>What It Covers</th>
+                <th>Estimated Cost (USD)</th>
+                <th>Approx. SAR</th>
+                <th>Pro Tip / Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Shopify Plan (Basic)</strong></td>
+                <td>Store hosting, SSL, checkout &amp; admin dashboard</td>
+                <td class="cost-highlight">$1 / mo (Promo)<br><small style="color:var(--text-muted);font-weight:500;">Then $39/mo ($29/mo yearly)</small></td>
+                <td class="cost-highlight">~4 SAR<br><small style="color:var(--text-muted);font-weight:500;">Then ~146 SAR</small></td>
+                <td>Shopify offers a 3-day free trial + <strong>$1/month for your first 3 months</strong> for eligible new stores.</td>
+              </tr>
+              <tr>
+                <td><strong>Custom Domain</strong></td>
+                <td>Branded <code>.com</code> or <code>.store</code> web address</td>
+                <td class="cost-highlight">$10 – $15 / yr</td>
+                <td class="cost-highlight">~38 – 56 SAR</td>
+                <td>Annual renewal; gives instant buyer credibility over free <code>.myshopify.com</code> links.</td>
+              </tr>
+              <tr>
+                <td><strong>Apps &amp; Automation</strong></td>
+                <td>Digital delivery, WhatsApp chat, reviews, currency</td>
+                <td class="cost-highlight">$0 – $20 / mo</td>
+                <td class="cost-highlight">0 – 75 SAR</td>
+                <td><span class="badge-free">Free Stack First</span> We prioritize free native &amp; zero-cost apps before recommending paid add-ons.</td>
+              </tr>
+              <tr>
+                <td><strong>Logo &amp; Product Visuals</strong></td>
+                <td>Brand mark, banners &amp; clean product cards</td>
+                <td class="cost-highlight">$0 (Included*)<br><small style="color:var(--text-muted);font-weight:500;">$25–$50 optional for Starter</small></td>
+                <td class="cost-highlight">Included*</td>
+                <td>*Included in <strong>Growth &amp; Premium</strong> packages; optional add-on if you choose Starter.</td>
+              </tr>
+              <tr>
+                <td><strong>Initial Ads Test Budget</strong></td>
+                <td>TikTok, Instagram/Meta, Snapchat or Google Search</td>
+                <td class="cost-highlight">$50 – $150 / mo</td>
+                <td class="cost-highlight">~188 – 563 SAR</td>
+                <td>Recommended starter test budget to validate winning products &amp; collect pixel data.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="budget-footer">
+          <span><strong>Estimated Month-1 Platform &amp; Test Overhead (Excluding Agency Setup):</strong> ~$61 – $186 total (~230 – 700 SAR) depending on ads &amp; optional apps.</span>
+          <a href="https://wa.me/923466205933?text=Hi%20Shakil%20Digital!%20Can%20you%20help%20me%20estimate%20my%20Month-1%20Shopify%20budget%3F" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+            Get Custom Budget Plan →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sample Product Catalog Structure -->
+  <section id="catalog" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow"><span class="dot"></span> Catalog Architecture Showcase</div>
+        <h2 class="section-title">Sample <span>Storefront &amp; Digital Catalog</span></h2>
+        <p class="section-subtitle">
+          See how your physical products or automated digital tools appear inside a clean, conversion-tested Shopify grid. Click <strong>Preview Demo</strong> or test a live <strong>WhatsApp Order</strong>.
+        </p>
+      </div>
+
+      <div class="catalog-grid">
+        <!-- Item 1 -->
+        <article class="catalog-card">
+          <div>
+            <div class="catalog-thumb">
+              <span class="cat-pill">Digital Tool • Finance &amp; VAT</span>
+              <span class="cat-price">$29 / 109 SAR</span>
+            </div>
+            <h3>Automated Invoice &amp; VAT Sheet</h3>
+            <p>Generate tax-ready 15% KSA / 5% UAE invoices &amp; auto-track monthly revenue in Google Sheets.</p>
+          </div>
+          <div class="catalog-actions">
+            <button class="btn btn-outline btn-sm demo-btn" type="button"
+              data-title="Automated Invoice & VAT Sheet"
+              data-cat="Digital Tool • Instant Download"
+              data-price="$29 / ~109 SAR"
+              data-points="Auto 15% KSA & 5% UAE VAT calculation|1-click printable PDF invoice generator|Built-in customer & payment status log|Works on desktop & mobile Google Sheets">
+              Preview Demo
+            </button>
+            <a href="https://wa.me/923466205933?text=Hi!%20I%20want%20to%20order%20or%20build%20a%20store%20for%3A%20Automated%20Invoice%20%26%20VAT%20Sheet." target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
+              Order WhatsApp
+            </a>
+          </div>
+        </article>
+
+        <!-- Item 2 -->
+        <article class="catalog-card">
+          <div>
+            <div class="catalog-thumb">
+              <span class="cat-pill">Operations • B2B Template</span>
+              <span class="cat-price">$39 / 146 SAR</span>
+            </div>
+            <h3>HVAC Maintenance Tracker</h3>
+            <p>Schedule preventive AC servicing, technician logs, spare parts &amp; AMC renewals in one sheet.</p>
+          </div>
+          <div class="catalog-actions">
+            <button class="btn btn-outline btn-sm demo-btn" type="button"
+              data-title="HVAC Maintenance Tracker"
+              data-cat="Operations • Google Sheets System"
+              data-price="$39 / ~146 SAR"
+              data-points="Automated AMC contract expiry alerts|Technician job assignment & status dashboard|Spare parts inventory & job cost tracker|Ideal for Gulf facility & MEP teams">
+              Preview Demo
+            </button>
+            <a href="https://wa.me/923466205933?text=Hi!%20I%20want%20to%20order%20or%20build%20a%20store%20for%3A%20HVAC%20Maintenance%20Tracker." target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
+              Order WhatsApp
+            </a>
+          </div>
+        </article>
+
+        <!-- Item 3 -->
+        <article class="catalog-card">
+          <div>
+            <div class="catalog-thumb">
+              <span class="cat-pill">Hospitality • QR &amp; Store Kit</span>
+              <span class="cat-price">$49 / 184 SAR</span>
+            </div>
+            <h3>Cafe Digital Menu Kit</h3>
+            <p>Mobile-first QR menu, bilingual item cards &amp; direct WhatsApp table/pickup ordering flow.</p>
+          </div>
+          <div class="catalog-actions">
+            <button class="btn btn-outline btn-sm demo-btn" type="button"
+              data-title="Cafe Digital Menu Kit"
+              data-cat="Hospitality • Bilingual Kit"
+              data-price="$49 / ~184 SAR"
+              data-points="Fast QR scan menu with zero monthly app fees|English + Arabic item descriptions & prices|Direct WhatsApp pickup & delivery checkout|Includes editable Canva table tent QR cards">
+              Preview Demo
+            </button>
+            <a href="https://wa.me/923466205933?text=Hi!%20I%20want%20to%20order%20or%20build%20a%20store%20for%3A%20Cafe%20Digital%20Menu%20Kit." target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
+              Order WhatsApp
+            </a>
+          </div>
+        </article>
+
+        <!-- Item 4 -->
+        <article class="catalog-card">
+          <div>
+            <div class="catalog-thumb">
+              <span class="cat-pill">Physical Retail • COD Ready</span>
+              <span class="cat-price">$199 / 750 SAR</span>
+            </div>
+            <h3>Physical Retail Starter</h3>
+            <p>Launch physical products with local GCC/PK shipping zones, COD forms &amp; order notifications.</p>
+          </div>
+          <div class="catalog-actions">
+            <button class="btn btn-outline btn-sm demo-btn" type="button"
+              data-title="Physical Retail Starter Store"
+              data-cat="Physical E-Commerce • Ready Store"
+              data-price="$199 / ~750 SAR"
+              data-points="Up to 10 physical SKUs with size/color variants|City-based shipping rates & Cash on Delivery setup|Sticky mobile Buy Now & WhatsApp quick order|Trust badges & clean Arabic/English policy pages">
+              Preview Demo
+            </button>
+            <a href="https://wa.me/923466205933?text=Hi!%20I%20want%20to%20launch%20a%20Physical%20Retail%20Starter%20Store." target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
+              Order WhatsApp
+            </a>
+          </div>
+        </article>
+
+        <!-- Item 5 -->
+        <article class="catalog-card">
+          <div>
+            <div class="catalog-thumb">
+              <span class="cat-pill">Contracting • Profit Sheet</span>
+              <span class="cat-price">$34 / 128 SAR</span>
+            </div>
+            <h3>Project BOQ &amp; Profit Calculator</h3>
+            <p>Compare estimated material/labor costs vs. actual project spend with live margin alerts.</p>
+          </div>
+          <div class="catalog-actions">
+            <button class="btn btn-outline btn-sm demo-btn" type="button"
+              data-title="Project BOQ & Profit Calculator"
+              data-cat="Digital Finance • Contracting"
+              data-price="$34 / ~128 SAR"
+              data-points="Material, labor & subcontractor cost breakdown|Live estimated vs. actual profit margin gauge|Multi-currency toggle (SAR / AED / USD / PKR)|Instant client quote summary tab">
+              Preview Demo
+            </button>
+            <a href="https://wa.me/923466205933?text=Hi!%20I%20want%20to%20order%20the%20Project%20BOQ%20%26%20Profit%20Calculator." target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
+              Order WhatsApp
+            </a>
+          </div>
+        </article>
+
+        <!-- Item 6 -->
+        <article class="catalog-card">
+          <div>
+            <div class="catalog-thumb">
+              <span class="cat-pill">Fashion &amp; Oud • Branded Store</span>
+              <span class="cat-price">$399 / 1,500 SAR</span>
+            </div>
+            <h3>Boutique &amp; Perfume Storefront</h3>
+            <p>Luxury dark-mode or custom pastel Shopify store with bundle upsells &amp; WhatsApp concierge.</p>
+          </div>
+          <div class="catalog-actions">
+            <button class="btn btn-outline btn-sm demo-btn" type="button"
+              data-title="Boutique & Perfume Brand Storefront"
+              data-cat="Growth E-Commerce • Full Brand"
+              data-price="$399 / ~1,500 SAR"
+              data-points="High-resolution gallery & gift-bundle upsells|Multi-currency SAR/AED/USD auto-switcher|Google Search Console + Local SEO product copy|Automated Google Sheet sales & profit ledger">
+              Preview Demo
+            </button>
+            <a href="https://wa.me/923466205933?text=Hi!%20I%20want%20to%20build%20a%20Boutique%20%26%20Perfume%20Shopify%20Storefront." target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
+              Order WhatsApp
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visuals & AI Image Generation Prompts Section -->
+  <section id="ai-prompts" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow"><span class="dot"></span> Creative Production Kit</div>
+        <h2 class="section-title">Brand Visuals &amp; <span>AI Image Prompts</span></h2>
+        <p class="section-subtitle">
+          Ready-to-use prompts crafted in our dark-blue (#061021), neon cyan (#00d4ff), and emerald (#10b981) tech aesthetic for Midjourney, Flux, or DALL·E.
+        </p>
+      </div>
+
+      <div class="prompts-grid">
+        <!-- Prompt 1 -->
+        <div class="prompt-card">
+          <div>
+            <div class="prompt-head">
+              <h3>1. Hero Banner Visual</h3>
+              <button class="btn btn-outline btn-sm copy-btn" type="button" data-target="prompt1">Copy Prompt</button>
+            </div>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin:8px 0 12px;">Sleek laptop + smartphone displaying a dark-mode Shopify storefront.</p>
+            <div id="prompt1" class="prompt-box">
+              Ultra-clean futuristic studio product photography of a matte black MacBook Pro and flagship smartphone floating at a dynamic 30-degree angle over a deep dark-blue (#061021) tech surface, displaying a sleek dark-mode Shopify e-commerce storefront with glowing neon cyan (#00d4ff) analytics charts, emerald green (#10b981) checkout badges, subtle holographic grid reflections, crisp volumetric rim lighting, 8k UI/UX SaaS aesthetic, photorealistic, no blurry text --ar 16:9
+            </div>
+          </div>
+        </div>
+
+        <!-- Prompt 2 -->
+        <div class="prompt-card">
+          <div>
+            <div class="prompt-head">
+              <h3>2. Product Mockup Grid</h3>
+              <button class="btn btn-outline btn-sm copy-btn" type="button" data-target="prompt2">Copy Prompt</button>
+            </div>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin:8px 0 12px;">Digital templates &amp; clean e-commerce product cards in perspective.</p>
+            <div id="prompt2" class="prompt-box">
+              Isometric floating UI presentation of four modern e-commerce product cards and automated Google Sheet financial calculator tablets arranged in a balanced grid, deep navy background (#0c1c36), luminous neon cyan (#00d4ff) card borders, emerald green (#10b981) price tags and download icons, glassmorphism panels, soft studio shadows, ultra-sharp commercial fintech design --ar 16:9
+            </div>
+          </div>
+        </div>
+
+        <!-- Prompt 3 -->
+        <div class="prompt-card">
+          <div>
+            <div class="prompt-head">
+              <h3>3. Service Icons &amp; Graphics</h3>
+              <button class="btn btn-outline btn-sm copy-btn" type="button" data-target="prompt3">Copy Prompt</button>
+            </div>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin:8px 0 12px;">Fast checkout, mobile-first, WhatsApp support &amp; SEO growth 3D icons.</p>
+            <div id="prompt3" class="prompt-box">
+              Set of 4 minimal 3D glassmorphic tech icons on a dark-blue (#061021) background: a lightning bolt shopping cart for fast checkout, a glowing smartphone storefront, an emerald green (#10b981) WhatsApp chat bubble, and an ascending neon cyan (#00d4ff) SEO growth arrow, translucent frosted glass with crisp glowing edges, centered icon grid, Behance UI render --ar 1:1
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Conversion & Contact Section -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="cta-box">
+        <div class="eyebrow"><span class="dot"></span> Ready to Launch?</div>
+        <h2>Let’s Build Your Profitable Shopify Store This Week</h2>
+        <p>
+          Send us your product idea (digital or physical), and we’ll recommend the exact package, launch timeline, and Month-1 budget—with zero pressure.
+        </p>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;">
+          <a href="https://wa.me/923466205933?text=Hello%20SHAKIL%20DIGITAL%20%26%20TECH%20SOLUTIONS!%20I%27m%20ready%20to%20discuss%20my%20Shopify%20store%20setup." target="_blank" rel="noopener" class="btn btn-whatsapp">
+            Message on WhatsApp (+92 346 6205933)
+          </a>
+          <a href="mailto:Johanbuket1@gmail.com?subject=Shopify%20Store%20Setup%20Inquiry" class="btn btn-primary">
+            Email Your Brief
+          </a>
+          <a href="https://johanbuket1-netizen.github.io/shakil-digital-solutions/" target="_blank" rel="noopener" class="btn btn-outline">
+            Visit Main Agency Site
+          </a>
+        </div>
+
+        <div class="contact-cards">
+          <a href="https://wa.me/923466205933" target="_blank" rel="noopener" class="contact-item">
+            <small>Direct WhatsApp</small>
+            <strong>+92 346 6205933</strong>
+          </a>
+          <a href="mailto:Johanbuket1@gmail.com" class="contact-item">
+            <small>Official Email</small>
+            <strong>Johanbuket1@gmail.com</strong>
+          </a>
+          <a href="https://johanbuket1-netizen.github.io/shakil-digital-solutions/" target="_blank" rel="noopener" class="contact-item">
+            <small>Portfolio Website</small>
+            <strong>shakil-digital-solutions</strong>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-wrap">
+      <div>
+        <strong style="color:var(--text-main);">SHAKIL DIGITAL &amp; TECH SOLUTIONS</strong> — Shopify, Digital Products &amp; Business Automation.
+      </div>
+      <div class="footer-links">
+        <a href="https://wa.me/923466205933" target="_blank" rel="noopener">WhatsApp: +92 346 6205933</a>
+        <a href="mailto:Johanbuket1@gmail.com">Johanbuket1@gmail.com</a>
+        <a href="https://johanbuket1-netizen.github.io/shakil-digital-solutions/" target="_blank" rel="noopener">Portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp CTA -->
+  <a href="https://wa.me/923466205933?text=Hello%20Shakil%20Digital%2C%20I%20have%20a%20question%20about%20Shopify%20store%20setup." target="_blank" rel="noopener" class="floating-wa" aria-label="Chat with Shakil Digital on WhatsApp">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969s-4.453-10-9.969-10zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375h.594c.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.156.328-.297.5-.141.172-.313.391-.438.516-.156.156-.313.328-.141.641.172.313.781 1.297 1.688 2.109 1.156 1.031 2.141 1.359 2.453 1.516.313.156.5.125.688-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
+    </svg>
+    <span>WhatsApp Us</span>
+  </a>
+
+  <!-- Interactive Catalog Demo Modal -->
+  <div id="demoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button id="modalClose" class="modal-close" type="button" aria-label="Close modal">✕</button>
+      <div id="modalCat" class="eyebrow" style="margin-bottom:10px;"></div>
+      <h3 id="modalTitle" style="font-size:1.4rem;margin-bottom:6px;"></h3>
+      <div id="modalPrice" style="color:var(--emerald);font-weight:800;font-size:1.1rem;"></div>
+      <ul id="modalList" class="modal-list"></ul>
+      <a id="modalOrderBtn" href="https://wa.me/923466205933" target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%;">
+        Order / Request Live Demo on WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    });
+
+    // Bilingual EN / AR Hero Preview Toggle
+    const langToggle = document.getElementById('langToggle');
+    const heroTitle = document.getElementById('heroTitle');
+    const heroLead = document.getElementById('heroLead');
+    let isArabicPreview = false;
+
+    const enHeroTitle = 'Launch a <span class="highlight">High-Converting</span> Shopify Store Built for Gulf &amp; Global Sales';
+    const enHeroLead = 'Whether you sell physical retail products with Cash on Delivery or automated digital kits (Google Sheets, calculators &amp; templates), <strong>SHAKIL DIGITAL &amp; TECH SOLUTIONS</strong> builds fast, mobile-first stores engineered to convert from Day 1.';
+
+    const arHeroTitle = '<span class="ar-text">أطلق متجر <span class="highlight">شوبيفاي احترافي</span> مهيأ لزيادة المبيعات في الخليج والعالم</span>';
+    const arHeroLead = '<span class="ar-text">سواء كنت تبيع منتجات فعلية مع الدفع عند الاستلام أو منتجات رقمية مؤتمتة (ملفات جوجل شيت، حاسبات وقوالب)، فريق <strong>شكيل ديجيتال</strong> يبني لك متجراً سريعاً متوافقاً مع الجوال واللغة العربية والريال السعودي من اليوم الأول.</span>';
+
+    langToggle.addEventListener('click', () => {
+      isArabicPreview = !isArabicPreview;
+      if (isArabicPreview) {
+        heroTitle.innerHTML = arHeroTitle;
+        heroLead.innerHTML = arHeroLead;
+        heroTitle.setAttribute('dir', 'rtl');
+        heroLead.setAttribute('dir', 'rtl');
+      } else {
+        heroTitle.innerHTML = enHeroTitle;
+        heroLead.innerHTML = enHeroLead;
+        heroTitle.setAttribute('dir', 'ltr');
+        heroLead.setAttribute('dir', 'ltr');
+      }
+    });
+
+    // Copy AI Prompt Buttons
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetEl = document.getElementById(btn.dataset.target);
+        const text = targetEl.innerText.trim();
+        navigator.clipboard.writeText(text).then(() => {
+          const original = btn.innerText;
+          btn.innerText = 'Copied ✓';
+          btn.style.borderColor = 'var(--emerald)';
+          btn.style.color = 'var(--emerald)';
+          setTimeout(() => {
+            btn.innerText = original;
+            btn.style.borderColor = '';
+            btn.style.color = '';
+          }, 1800);
+        });
+      });
+    });
+
+    // Catalog Demo Preview Modal
+    const modal = document.getElementById('demoModal');
+    const modalClose = document.getElementById('modalClose');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalCat = document.getElementById('modalCat');
+    const modalPrice = document.getElementById('modalPrice');
+    const modalList = document.getElementById('modalList');
+    const modalOrderBtn = document.getElementById('modalOrderBtn');
+
+    document.querySelectorAll('.demo-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const title = btn.dataset.title;
+        modalTitle.textContent = title;
+        modalCat.textContent = btn.dataset.cat;
+        modalPrice.textContent = btn.dataset.price;
+
+        modalList.innerHTML = '';
+        btn.dataset.points.split('|').forEach(point => {
+          const li = document.createElement('li');
+          li.textContent = '✓ ' + point;
+          modalList.appendChild(li);
+        });
+
+        const msg = encodeURIComponent('Hello Shakil Digital! I previewed "' + title + '" and would like to order or see a live demo.');
+        modalOrderBtn.href = 'https://wa.me/923466205933?text=' + msg;
+        modal.classList.add('active');
+      });
+    });
+
+    modalClose.addEventListener('click', () => modal.classList.remove('active'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('active');
+    });
+  </script>
+</body>
+</html>
