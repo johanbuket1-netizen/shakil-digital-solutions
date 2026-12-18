@@ -1,501 +1,120 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="google-site-verification" content="SLx8oCGn0muL6d8NaD962CYv9Ff6FqyGIkrb0Uu_52Y" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SHAKIL DIGITAL & TECH SOLUTIONS | Smart Sheets, Websites & Local SEO</title>
-  <meta name="description" content="5+ years of practical & research-backed expertise in Smart Google Sheets Automation, Business Websites, Pricing Calculators, and Local SEO." />
-  <style>
-    :root {
-      --bg-dark: #061021;
-      --bg-card: #0c1c36;
-      --cyan: #00d4ff;
-      --emerald: #10b981;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: rgba(0, 212, 255, 0.2);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { background: var(--bg-dark); color: var(--text-main); line-height: 1.6; scroll-behavior: smooth; }
-    a { text-decoration: none; color: inherit; }
-
-    /* Navbar */
-    header {
-      position: sticky; top: 0; z-index: 1000;
-      background: rgba(6, 16, 33, 0.92); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border); padding: 14px 6%;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.05rem; letter-spacing: 0.5px; }
-    .brand img { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; border: 1px solid var(--cyan); }
-    .brand span { color: var(--cyan); }
-    nav { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
-    nav a { font-size: 0.92rem; color: var(--text-muted); transition: 0.2s; }
-    nav a:hover { color: var(--cyan); }
-    .btn-nav {
-      background: linear-gradient(135deg, var(--cyan), var(--emerald));
-      color: #04101f; font-weight: 700; padding: 8px 16px; border-radius: 6px;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 60px 6% 40px; max-width: 1200px; margin: auto;
-      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center;
-    }
-    .badge {
-      display: inline-block; background: rgba(0, 212, 255, 0.12); color: var(--cyan);
-      border: 1px solid var(--border); padding: 6px 14px; border-radius: 20px;
-      font-size: 0.85rem; margin-bottom: 16px; font-weight: 600;
-    }
-    .hero h1 { font-size: 2.35rem; line-height: 1.25; margin-bottom: 16px; }
-    .hero h1 span { color: var(--cyan); }
-    .hero p { color: var(--text-muted); font-size: 1.02rem; margin-bottom: 24px; }
-    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--cyan), var(--emerald));
-      color: #04101f; font-weight: 700; padding: 13px 24px; border-radius: 8px;
-    }
-    .btn-secondary {
-      border: 1px solid var(--cyan); color: var(--cyan);
-      font-weight: 600; padding: 13px 22px; border-radius: 8px;
-    }
-    .hero-img img {
-      width: 100%; border-radius: 14px; border: 1px solid var(--border);
-      box-shadow: 0 12px 35px rgba(0, 212, 255, 0.15);
-    }
-
-    /* Sections */
-    section { padding: 55px 6%; max-width: 1200px; margin: auto; }
-    .sec-title { text-align: center; margin-bottom: 36px; }
-    .sec-title h2 { font-size: 1.9rem; margin-bottom: 8px; }
-    .sec-title h2 span { color: var(--cyan); }
-    .sec-title p { color: var(--text-muted); max-width: 680px; margin: auto; }
-
-    /* Grid Cards */
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
-    .card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 24px; transition: transform 0.25s, border-color 0.25s;
-    }
-    .card:hover { transform: translateY(-4px); border-color: var(--cyan); }
-    .card h3 { font-size: 1.2rem; margin-bottom: 10px; color: var(--cyan); }
-    .card .ar-sub { font-size: 0.9rem; color: var(--emerald); margin-bottom: 12px; display: block; font-weight: 600; }
-    .card ul { list-style: none; color: var(--text-muted); font-size: 0.94rem; }
-    .card ul li { margin-bottom: 8px; padding-left: 18px; position: relative; }
-    .card ul li::before { content: "✔"; color: var(--emerald); position: absolute; left: 0; }
-
-    /* Interactive Calculator */
-    .calc-box {
-      background: var(--bg-card); border: 1px solid var(--cyan); border-radius: 14px;
-      padding: 28px; max-width: 780px; margin: auto;
-    }
-    .calc-row { margin-bottom: 18px; }
-    .calc-row label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-main); }
-    .calc-row select, .calc-row input[type="number"] {
-      width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border);
-      background: #061021; color: #fff; font-size: 1rem;
-    }
-    .checks { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 8px; }
-    .checks label { font-weight: 400; display: flex; align-items: center; gap: 8px; cursor: pointer; }
-    .calc-result {
-      background: rgba(0, 212, 255, 0.08); border: 1px dashed var(--cyan);
-      padding: 18px; border-radius: 10px; display: flex; justify-content: space-between;
-      align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 20px;
-    }
-    .price-tag { font-size: 1.65rem; font-weight: 800; color: var(--emerald); }
-
-    /* Contact & Footer */
-    .contact-card {
-      background: linear-gradient(135deg, #0c1c36, #081529); border: 1px solid var(--border);
-      border-radius: 14px; padding: 32px; text-align: center;
-    }
-    .contact-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 20px; }
-    .contact-pill {
-      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
-      padding: 12px 20px; border-radius: 8px; font-weight: 600;
-    }
-    footer {
-      text-align: center; padding: 24px 6%; border-top: 1px solid var(--border);
-      color: var(--text-muted); font-size: 0.9rem; margin-top: 40px;
-    }
-
-    /* Smart Guided Chat Assistant */
-    #sd-chat-btn {
-      position: fixed; bottom: 22px; right: 22px;
-      background: linear-gradient(135deg, #2979ff, #00e5ff);
-      color: #031021; border: none; border-radius: 50px;
-      padding: 13px 20px; font-weight: 800; font-size: 0.95rem;
-      cursor: pointer; box-shadow: 0 8px 25px rgba(0, 229, 255, 0.35);
-      z-index: 999999;
-    }
-    #sd-chat-box {
-      position: fixed; bottom: 82px; right: 22px;
-      width: 350px; max-width: calc(100vw - 32px);
-      background: #0b1c34; border: 1px solid #00e5ff;
-      border-radius: 16px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
-      z-index: 999999; display: none; flex-direction: column;
-      overflow: hidden; font-family: 'Segoe UI', system-ui, sans-serif;
-    }
-    .sd-head {
-      background: linear-gradient(90deg, #0d284d, #12386b);
-      padding: 14px 16px; display: flex; justify-content: space-between;
-      align-items: center; border-bottom: 1px solid #1b3a63;
-    }
-    .sd-head-title { font-weight: 700; font-size: 0.96rem; color: #fff; }
-    .sd-head-sub { font-size: 0.76rem; color: #00e5ff; }
-    .sd-close { background: none; border: none; color: #cbd5e1; font-size: 1.2rem; cursor: pointer; }
-    #sd-msgs {
-      padding: 14px; height: 300px; overflow-y: auto;
-      display: flex; flex-direction: column; gap: 10px; background: #071324;
-    }
-    .sd-msg { padding: 10px 13px; border-radius: 12px; font-size: 0.88rem; line-height: 1.45; max-width: 86%; }
-    .sd-bot { background: #102747; color: #f0f6fc; align-self: flex-start; border: 1px solid #1e4273; }
-    .sd-user { background: #00e5ff; color: #031021; font-weight: 600; align-self: flex-end; }
-    .sd-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .sd-chip {
-      background: rgba(0, 229, 255, 0.12); border: 1px solid #00e5ff;
-      color: #00e5ff; padding: 6px 11px; border-radius: 18px;
-      font-size: 0.8rem; cursor: pointer; font-weight: 600;
-    }
-    .sd-wa-link {
-      display: inline-block; margin-top: 8px; background: #10b981;
-      color: #fff; text-decoration: none; padding: 8px 12px;
-      border-radius: 8px; font-weight: 700; font-size: 0.84rem;
-    }
-    .sd-input-row { display: flex; border-top: 1px solid #1b3a63; background: #0b1c34; }
-    #sd-input { flex: 1; background: transparent; border: none; color: #fff; padding: 12px; font-size: 0.88rem; outline: none; }
-    #sd-send { background: #00e5ff; color: #031021; border: none; padding: 0 16px; font-weight: 700; cursor: pointer; }
-
-    @media (max-width: 850px) {
-      .hero { grid-template-columns: 1fr; text-align: center; }
-      .hero-actions { justify-content: center; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shakil Digital &amp; Tech Solutions | Local SEO, Websites &amp; Smart Google Sheets</title>
+<meta name="description" content="Local SEO, websites with WhatsApp ordering and smart Google Sheets automation for restaurants, cafes and small businesses in Saudi Arabia, UAE and Canada. English + Arabic. Free basic Google checkup.">
+<link rel="canonical" href="https://johanbuket1-netizen.github.io/shakil-digital-solutions/">
+<meta property="og:title" content="Shakil Digital &amp; Tech Solutions | Local SEO, Websites &amp; Smart Google Sheets">
+<meta property="og:description" content="Get found on Google. Get more customers. Local SEO, websites with WhatsApp ordering and smart Google Sheets for restaurants &amp; cafes — Saudi Arabia, UAE, Canada. English + Arabic.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://johanbuket1-netizen.github.io/shakil-digital-solutions/">
+<link rel="icon" href="logo.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Shakil Digital & Tech Solutions", "url": "https://johanbuket1-netizen.github.io/shakil-digital-solutions/", "email": "johanbuket1@gmail.com", "telephone": "+923466205933", "address": {"@type": "PostalAddress", "addressLocality": "Buraidah", "addressRegion": "Al Qassim", "postalCode": "52485", "addressCountry": "SA"}, "areaServed": ["Saudi Arabia", "United Arab Emirates", "Canada"], "sameAs": ["https://www.facebook.com/profile.php?id=61586572901822", "https://www.instagram.com/shakil.digital.tech/", "https://www.linkedin.com/in/muhammad-shakil-739282241/"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What services does Shakil Digital offer?", "acceptedAnswer": {"@type": "Answer", "text": "Local SEO and Google Business Profile optimization ($149 setup), websites with digital menu and WhatsApp ordering ($249), smart Google Sheets automation ($99), and social media setup (from $99). The complete bundle is $399, with a $299 launch offer for the first 5 clients."}}, {"@type": "Question", "name": "Do you work in Arabic and English?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — websites, profiles and content can be done in both English and Arabic for Saudi Arabia and UAE customers."}}, {"@type": "Question", "name": "Which areas do you serve?", "acceptedAnswer": {"@type": "Answer", "text": "Saudi Arabia (including Buraydah and Riyadh), UAE (including Dubai) and Canada (including Toronto), remotely."}}, {"@type": "Question", "name": "Is the Google checkup really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We review how your business appears on Google and send practical findings within 24-48 hours, with no obligation."}}]}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0a1f18;color:#f5f7fa;line-height:1.65;border-top:6px solid #d4a94e}
+a{color:#d9b45b}header{background:#0a1f18;border-bottom:1px solid #1e4a38;padding:16px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:1100px;margin:0 auto}
+header img{width:52px;height:52px;object-fit:contain;border-radius:8px}
+.brand{font-weight:800;letter-spacing:.5px;color:#fff;font-size:18px}.brand span{color:#d9b45b;display:block;font-size:12px;letter-spacing:2px;font-weight:600}
+nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap;align-items:center}nav a{color:#e8edf5;text-decoration:none;font-size:15px}nav a:hover{color:#d9b45b}
+nav a.pill{background:#d4a94e;color:#0a1f18;font-weight:800;padding:9px 18px;border-radius:999px}nav a.pill:hover{background:#e3bc63;color:#0a1f18}
+main{max-width:960px;margin:0 auto;padding:34px 20px 56px}
+h1{font-size:clamp(30px,5.5vw,48px);line-height:1.12;margin:12px 0;color:#fff}
+h2{margin-top:42px;font-size:clamp(22px,3.5vw,30px);color:#fff}h3{margin-top:24px;color:#fff}
+p{color:#c9d4e4}.ar{color:#d9b45b;font-weight:600}.meta{color:#a8b8cc;font-size:14px}
+.eyebrow{display:inline-block;border:1.5px solid #d4a94e;color:#d9b45b;font-weight:700;letter-spacing:1.5px;font-size:13px;padding:7px 16px;border-radius:999px;text-transform:uppercase}
+.hero{background:#0d2a1f;border:1px solid #1e4a38;border-top:4px solid #d4a94e;border-radius:18px;padding:36px 28px}
+.hero p{font-size:18px}
+.price,.badge{display:inline-block;background:#d4a94e;color:#0a1f18;font-weight:800;padding:8px 16px;border-radius:999px;margin:8px 0}
+.cta{display:inline-block;background:#d4a94e;color:#0a1f18;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:12px;margin:10px 8px 0 0;border:0;font-size:17px;cursor:pointer;font-family:inherit}
+.cta:hover{background:#e3bc63}
+.cta2{display:inline-block;border:1.5px solid #d4a94e;color:#fff;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:12px;margin-top:10px}
+.cta2:hover{color:#d9b45b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
+.card{background:#103226;border:1px solid #1e4a38;border-top:4px solid #d4a94e;border-radius:14px;padding:20px}
+.card h3{margin-top:0}.card a{text-decoration:none}
+.amount{font-size:36px;font-weight:800;color:#d9b45b;margin:14px 0 4px}
+.trust{background:#103226;border:1px solid #1e4a38;border-radius:14px;padding:18px 20px;text-align:center;margin-top:34px;color:#fff;font-weight:700}
+.trust span{display:block;color:#a8b8cc;font-weight:500;margin-top:4px}
+ul,ol{padding-left:22px;color:#c9d4e4}li{margin:6px 0}
+table{width:100%;border-collapse:collapse;margin-top:16px;background:#103226;border:1px solid #1e4a38;border-radius:12px;overflow:hidden}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid #1e4a38;color:#c9d4e4}th{color:#fff;background:#0d2a1f}td:last-child{color:#d9b45b;font-weight:800;white-space:nowrap}
+form{background:#103226;border:1px solid #1e4a38;border-top:4px solid #d4a94e;border-radius:16px;padding:24px;margin-top:18px}
+label{display:block;font-weight:700;margin:16px 0 6px;color:#fff}
+label:first-child{margin-top:0}
+input{width:100%;padding:13px 14px;border-radius:10px;border:1px solid #1e4a38;background:#0a1f18;color:#f5f7fa;font-size:16px;font-family:inherit}
+input:focus{outline:2px solid #d4a94e;border-color:#d4a94e}
+.hint{color:#a8b8cc;font-size:14px;margin-top:4px}
+.error{color:#ffcf7d;font-weight:700;display:none;margin-top:12px}
+.callout{background:#103226;border-left:4px solid #d4a94e;border-radius:10px;padding:16px 20px;margin:22px 0}
+.faq details{background:#103226;border:1px solid #1e4a38;border-radius:12px;padding:14px 18px;margin:10px 0}
+.faq summary{cursor:pointer;font-weight:700;color:#fff}
+footer{border-top:1px solid #1e4a38;padding:28px 20px;text-align:center;color:#a8b8cc;font-size:14px;max-width:1100px;margin:0 auto}
+footer a{margin:0 8px}
+</style>
 </head>
 <body>
+<header><img src="logo.png" alt="Shakil Digital &amp; Tech Solutions logo">
+<div class="brand">SHAKIL <span>DIGITAL &amp; TECH SOLUTIONS</span></div>
+<nav><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="blog.html">Blog</a><a class="pill" href="free-checkup.html">Free Checkup</a></nav></header>
+<main>
+<section class="hero">
+<p class="eyebrow">For Restaurants &amp; Cafes</p>
+<p class="ar" lang="ar" dir="rtl">للمطاعم والمقاهي — بالعربية والإنجليزية</p>
+<h1>Get Found on Google. Get More Customers.</h1>
+<p>Local SEO, websites with WhatsApp ordering, and smart Google Sheets — everything your restaurant or cafe needs to grow, in English and Arabic.</p>
+<a class="cta" href="free-checkup.html">Free Checkup</a>
+<a class="cta2" href="https://wa.me/923466205933?text=Hi%20Shakil%20Digital,%20I%20want%20a%20free%20Google%20checkup%20for%20my%20business">WhatsApp Us</a>
+<div class="trust">Quality Work &nbsp;•&nbsp; Honest Prices &nbsp;•&nbsp; Real Results<span>Saudi Arabia &nbsp;|&nbsp; UAE &nbsp;|&nbsp; Canada &nbsp;•&nbsp; English + Arabic</span></div>
+</section>
 
-  <!-- Header -->
-  <header>
-    <div class="brand">
-      <img src="logo.jpeg" alt="Shakil Digital Logo" onerror="this.style.display='none'">
-      <div>SHAKIL <span>DIGITAL & TECH</span></div>
-    </div>
-  <nav>
-    <li><a href="shopify-ecommerce.html">Shopify Stores</a></li>
-      <a href="#values">Why Us</a>
-      <a href="#services">Services</a>
-      <a href="articles.html">Articles & Guides</a>
-      <a href="#samples">Work Samples</a>
-      <a href="#calculator">Pricing Calculator</a>
-      <a href="https://wa.me/923466205933" target="_blank" class="btn-nav">WhatsApp Us</a>
-        </nav>
+<h2 id="services">Our services <span class="ar" lang="ar">| خدماتنا</span></h2>
+<div class="grid">
+<div class="card"><h3>Local SEO</h3><p>Google Maps ranking &amp; profile setup, categories, keywords and reviews strategy — so nearby customers find you first.</p><p class="amount">$149</p><p class="meta">setup · optional $79/month</p><a href="local-seo.html">Local SEO services →</a></div>
+<div class="card"><h3>Website</h3><p>Fast, mobile-friendly website with digital menu + WhatsApp ordering. English + Arabic available.</p><p class="amount">$249</p><p class="meta">one-time · bilingual +$49</p><a href="website-design.html">Website design →</a></div>
+<div class="card"><h3>Smart Sheets</h3><p>Google Sheets that automate invoices, bookings &amp; daily sales — save hours every day.</p><p class="amount">$99</p><p class="meta">one-time</p><a href="google-sheets-automation.html">Sheets automation →</a></div>
+<div class="card"><h3>Social Media</h3><p>Professional Facebook, Instagram, TikTok &amp; LinkedIn setup, posts and monthly management.</p><p class="amount">$99</p><p class="meta">setup from · monthly from $149</p><a href="restaurants-cafes.html">For restaurants &amp; cafes →</a></div>
+</div>
 
-  </header>
+<h2>Why Shakil Digital? <span class="ar" lang="ar">| لماذا نحن؟</span></h2>
+<div class="grid">
+<div class="card"><h3>Built for restaurants &amp; cafes</h3><p>Menus, bookings, cake orders, reviews — we solve the problems food businesses actually have.</p></div>
+<div class="card"><h3>English + Arabic</h3><p>Profiles, websites and keywords in both languages for Saudi Arabia and UAE customers.</p></div>
+<div class="card"><h3>Honest, fixed prices</h3><p>Clear pricing before we start. No surprises, no confusing packages.</p></div>
+<div class="card"><h3>Free checkup first</h3><p>See exactly where you stand on Google before you spend anything. No obligation.</p></div>
+</div>
 
-  <!-- Hero Section -->
-  <div class="hero">
-    <div>
-      <span class="badge">🌐 5+ Years Practical & Research-Based Experience</span>
-      <h1>Smart Digital Systems Built on <span>Honesty & Precision</span></h1>
-      <p>
-        We empower business owners, startups, and teams with custom Google Sheets automation, high-converting websites, interactive pricing calculators, and Local SEO—designed to save your time and grow your business without complexity.
-      </p>
-      <div class="hero-actions">
-        <a href="#calculator" class="btn-primary">Try Live Pricing Calculator</a>
-        <a href="https://wa.me/923466205933?text=Hello%20Shakil%20Digital%20%26%20Tech%20Solutions!%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" class="btn-secondary">Chat on WhatsApp</a>
-      </div>
-    </div>
-    <div class="hero-img">
-      <img src="banner.jpeg" alt="Shakil Digital & Tech Solutions Banner" onerror="this.style.display='none'">
-    </div>
-  </div>
+<h2 id="pricing">Pricing <span class="ar" lang="ar">| الأسعار</span></h2>
+<table>
+<tr><th>Service</th><th>What you get</th><th>Price</th></tr>
+<tr><td>Local SEO setup</td><td>Google Business Profile, keywords, reviews strategy</td><td>$149</td></tr>
+<tr><td>Website</td><td>Digital menu + WhatsApp ordering</td><td>$249</td></tr>
+<tr><td>Smart Google Sheets</td><td>Invoices, bookings &amp; daily sales automation</td><td>$99</td></tr>
+<tr><td>Social media setup</td><td>Profiles, branding &amp; first posts</td><td>from $99</td></tr>
+<tr><td><strong>Complete bundle</strong></td><td>Local SEO + Website + Sheets</td><td>$399</td></tr>
+<tr><td><strong>Launch offer</strong></td><td>Complete bundle — first 5 clients only</td><td>$299</td></tr>
+</table>
+<p class="meta">Optional: Local SEO monthly management $79/month · Bilingual English+Arabic +$49 · WhatsApp ordering add-on +$29</p>
 
-  <!-- Core Values -->
-  <section id="values">
-    <div class="sec-title">
-      <h2>Built to Help, <span>Zero Compromise on Quality</span></h2>
-      <p>Our goal goes beyond earning—we build clear, reliable systems for people who need practical digital tools that actually work.</p>
-    </div>
-    <div class="grid-3">
-      <div class="card">
-        <h3>100% Practical & Research-Backed</h3>
-        <p style="color:var(--text-muted); font-size:0.94rem;">Grounded in 5+ years of hands-on technical workflows and research, every sheet, calculator, and SEO setup is tested for real daily business use.</p>
-      </div>
-      <div class="card">
-        <h3>Honesty & Full Transparency</h3>
-        <p style="color:var(--text-muted); font-size:0.94rem;">No hidden charges or confusing jargon. We guide you clearly at every step and stand behind our work until you are 100% satisfied.</p>
-      </div>
-      <div class="card">
-        <h3>Easy to Use & Maintain</h3>
-        <p style="color:var(--text-muted); font-size:0.94rem;">We provide clean documentation and simple walkthroughs so you and your team can run your automated sheets and website independently.</p>
-      </div>
-    </div>
-  </section>
+<h2>Frequently asked questions <span class="ar" lang="ar">| الأسئلة الشائعة</span></h2>
+<div class="faq">
+<details><summary>What services does Shakil Digital offer?</summary><p>Local SEO ($149 setup), websites with digital menu and WhatsApp ordering ($249), smart Google Sheets automation ($99), and social media setup (from $99). The complete bundle is $399, with a $299 launch offer for the first 5 clients.</p></details>
+<details><summary>Do you work in Arabic and English?</summary><p>Yes — websites, profiles and content can be done in both English and Arabic for Saudi Arabia and UAE customers.</p></details>
+<details><summary>Which areas do you serve?</summary><p>Saudi Arabia (including Buraydah and Riyadh), UAE (including Dubai) and Canada (including Toronto), remotely.</p></details>
+<details><summary>Is the Google checkup really free?</summary><p>Yes. We review how your business appears on Google and send practical findings within 24–48 hours, with no obligation.</p></details>
+</div>
 
-  <!-- Services -->
-  <section id="services">
-    <div class="sec-title">
-      <h2>Our Core <span>Services | خدماتنا</span></h2>
-      <p>Tailored digital solutions built around the exact tools businesses need every day.</p>
-    </div>
-    <div class="grid-3">
-      <div class="card">
-        <h3>🔹 Smart Google Sheets & Automation</h3>
-        <span class="ar-sub">أتمتة الجداول والفواتير</span>
-        <ul>
-          <li>Automated Invoice & Quotation Generators with PDF export</li>
-          <li>Income, Expense & Profit/Loss Visual Dashboards</li>
-          <li>Inventory, Staff Attendance & Overtime Calculators</li>
-          <li>Custom Google Apps Script Workflow Automation</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>🔹 Websites & Pricing Calculators</h3>
-        <span class="ar-sub">تصميم المواقع وحاسبات التسعير</span>
-        <ul>
-          <li>Fast, Mobile-Responsive Business & Portfolio Websites</li>
-          <li>Interactive Instant Service Cost & Quote Calculators</li>
-          <li>One-Click WhatsApp Order & Lead Capture Integration</li>
-          <li>WordPress, Elementor & Custom Web Solutions</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>🔹 Local & Business SEO</h3>
-        <span class="ar-sub">تحسين محركات البحث</span>
-        <ul>
-          <li>Google Business Profile (Maps) Setup & Ranking</li>
-          <li>Technical Website Speed & Core Web Vitals Audits</li>
-          <li>Google Search Console Indexing & Keyword Research</li>
-          <li>English & Arabic Local Market Optimization</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Work Samples -->
-  <section id="samples">
-    <div class="sec-title">
-      <h2>Practical <span>Work Samples</span></h2>
-      <p>Real examples of how we turn manual tasks into fast, automated systems.</p>
-    </div>
-    <div class="grid-3">
-      <div class="card">
-        <h3>📊 Sample 01: Automated Invoice & Cashflow Sheet</h3>
-        <p style="color:var(--text-muted); font-size:0.93rem; margin-bottom:12px;">
-          Auto-calculates item totals, VAT/tax, client balances, and generates monthly profit charts automatically whenever a new entry is added.
-        </p>
-        <a href="https://docs.google.com/spreadsheets/d/1YS3xiYmQgvFB-hnegMTY_x07-5f2rWbHkZMw9LDU0zU/edit?usp=sharing" target="_blank" style="color:var(--cyan); font-weight:600;">Open Live Google Sheet Demo →</a>
-      </div>
-      <div class="card">
-        <h3>🧮 Sample 02: Instant Quote & Cost Calculator</h3>
-        <p style="color:var(--text-muted); font-size:0.93rem; margin-bottom:12px;">
-          Interactive web tool that lets your visitors estimate project costs and send their order directly to your WhatsApp.
-        </p>
-        <a href="calculators-demo.html" style="color:var(--cyan); font-weight:600;">Try 3 Live Interactive Calculators →</a>
-      </div>
-      <div class="card">
-        <h3>🔍 Sample 03: Local Business SEO & Speed Audit</h3>
-        <p style="color:var(--text-muted); font-size:0.93rem; margin-bottom:12px;">
-          Complete diagnostic report identifying broken links, slow load times, and missing local Google Maps keywords with step-by-step fixes.
-        </p>
-        <a href="seo-demo.html" style="color:var(--cyan); font-weight:600;">View Live SEO Case Study & Free Audit →</a>
-      </div>
-    </div>
-  </section>
-<!-- Featured Experience Articles -->
-  <section id="articles">
-    <div class="sec-title">
-      <h2>5+ Years Experience <span>Articles & Practical Guides</span></h2>
-      <p>Real-world case studies and proven workflows from 5+ years of commercial operations, billing, and local search optimization.</p>
-    </div>
-    <div class="grid-3">
-      <div class="card">
-        <h3>📊 1. Eliminate Billing Mistakes with Smart Google Sheets</h3>
-        <p style="color:var(--text-muted); font-size:0.93rem; margin-bottom:14px;">
-          How businesses replace scattered WhatsApp logs and paper notes with automated VAT invoices, overtime trackers, and profit dashboards—saving 10+ hours weekly.
-        </p>
-        <a href="articles.html#sheets-automation" style="color:var(--cyan); font-weight:600;">Read Full Case Study →</a>
-      </div>
-      <div class="card">
-        <h3>🧮 2. Why Pricing Calculators Convert 3x More Visitors</h3>
-        <p style="color:var(--text-muted); font-size:0.93rem; margin-bottom:14px;">
-          Discover why visitors leave static contact forms and how instant cost estimators turn website traffic into pre-qualified WhatsApp leads 24/7.
-        </p>
-        <a href="articles.html#pricing-calculators" style="color:var(--cyan); font-weight:600;">Read Practical Guide →</a>
-      </div>
-      <div class="card">
-        <h3>🚀 3. Local SEO & Google Maps Checklist (2026)</h3>
-        <p style="color:var(--text-muted); font-size:0.93rem; margin-bottom:14px;">
-          Step-by-step English & Arabic SEO pillars to get your contracting, maintenance, or local shop ranked on Google Search and Maps.
-        </p>
-        <a href="articles.html#local-seo-guide" style="color:var(--cyan); font-weight:600;">Read SEO Checklist →</a>
-      </div>
-    </div>
-  </section>
-  <!-- Interactive Pricing Calculator -->
-  <section id="calculator">
-    <div class="sec-title">
-      <h2>Live Project <span>Estimate Calculator</span></h2>
-      <p>Experience our interactive calculator work sample—select your needs to see an instant estimate and send it via WhatsApp.</p>
-    </div>
-    <div class="calc-box">
-      <div class="calc-row">
-        <label for="serviceSelect">1. Select Primary Service:</label>
-        <select id="serviceSelect" onchange="calculateTotal()">
-          <option value="40" data-name="Smart Google Sheet & Automation">Smart Google Sheet & Automation ($40 base)</option>
-          <option value="80" data-name="Business Website + Pricing Calculator">Business Website + Pricing Calculator ($80 base)</option>
-          <option value="50" data-name="Local & Business SEO Setup">Local & Business SEO Optimization ($50 base)</option>
-          <option value="140" data-name="All-in-One Digital Growth Bundle">All-in-One Bundle: Sheet + Website + SEO ($140 base)</option>
-        </select>
-      </div>
-      <div class="calc-row">
-        <label for="pagesInput">2. Number of Custom Sheets / Web Pages:</label>
-        <input type="number" id="pagesInput" value="1" min="1" max="20" oninput="calculateTotal()" />
-      </div>
-      <div class="calc-row">
-        <label>3. Optional Add-Ons:</label>
-        <div class="checks">
-          <label><input type="checkbox" id="addAr" value="20" onchange="calculateTotal()"> Bilingual English + Arabic (+$20)</label>
-          <label><input type="checkbox" id="addWa" value="15" onchange="calculateTotal()"> WhatsApp Lead Integration (+$15)</label>
-          <label><input type="checkbox" id="addGuide" value="0" checked disabled> Free Video Walkthrough Guide (Included)</label>
-        </div>
-      </div>
-      <div class="calc-result">
-        <div>
-          <div style="font-size:0.88rem; color:var(--text-muted);">Estimated Project Investment:</div>
-          <div class="price-tag" id="totalPrice">$40</div>
-        </div>
-        <a id="waQuoteBtn" href="https://wa.me/923466205933" target="_blank" class="btn-primary">Send Estimate to WhatsApp →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section id="contact">
-    <div class="contact-card">
-      <h2>Ready to Simplify Your Work?</h2>
-      <p style="color:var(--text-muted); max-width:600px; margin:10px auto 0;">
-        Send us your name and project idea—we will guide you honestly with the best practical solution.
-      </p>
-      <div class="contact-links">
-        <a href="https://wa.me/923466205933" target="_blank" class="contact-pill">📱 WhatsApp: +92 346 6205933</a>
-        <a href="mailto:Johanbuket1@gmail.com" class="contact-pill">✉️ Email: Johanbuket1@gmail.com</a>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    © 2026 SHAKIL DIGITAL & TECH SOLUTIONS. Built with Integrity, Precision & Care.
-  </footer>
-
-  <!-- Smart Guided Chat Assistant -->
-  <button type="button" id="sd-chat-btn" onclick="var b=document.getElementById('sd-chat-box'); if(b.style.display==='flex'){b.style.display='none';}else{b.style.display='flex'; if(!document.getElementById('sd-msgs').innerHTML.trim()){sdStart();}}">💬 Smart Project Assistant</button>
-
-  <div id="sd-chat-box">
-    <div class="sd-head">
-      <div>
-        <div class="sd-head-title">Shakil Digital Assistant</div>
-        <div class="sd-head-sub">● Online • Instant Quote & Demo Guide</div>
-      </div>
-      <button type="button" class="sd-close" onclick="document.getElementById('sd-chat-box').style.display='none'">✕</button>
-    </div>
-    <div id="sd-msgs"></div>
-    <div class="sd-input-row">
-      <input type="text" id="sd-input" placeholder="Ask about Sheets, Web, SEO..." onkeydown="if(event.key==='Enter') sdReply()">
-      <button type="button" id="sd-send" onclick="sdReply()">Send</button>
-    </div>
-  </div>
-
-  <script>
-    function calculateTotal() {
-      const select = document.getElementById('serviceSelect');
-      const base = parseFloat(select.value);
-      const serviceName = select.options[select.selectedIndex].getAttribute('data-name');
-      const pages = Math.max(1, parseInt(document.getElementById('pagesInput').value) || 1);
-      const extraPagesCost = (pages - 1) * 10;
-      const arCost = document.getElementById('addAr').checked ? 20 : 0;
-      const waCost = document.getElementById('addWa').checked ? 15 : 0;
-      const total = base + extraPagesCost + arCost + waCost;
-
-      document.getElementById('totalPrice').innerText = '$' + total;
-      const msg = encodeURIComponent(
-        `Hello SHAKIL DIGITAL & TECH SOLUTIONS!\nI used your website calculator:\n• Service: ${serviceName}\n• Pages/Sheets: ${pages}\n• Estimated Budget: $${total}\nPlease guide me on the next steps.`
-      );
-      document.getElementById('waQuoteBtn').href = `https://wa.me/923466205933?text=${msg}`;
-    }
-    calculateTotal();
-
-    var sdData = { step: 0, service: '', business: '', name: '' };
-
-    function sdAdd(html, who) {
-      var m = document.getElementById('sd-msgs');
-      var d = document.createElement('div');
-      d.className = 'sd-msg ' + (who === 'user' ? 'sd-user' : 'sd-bot');
-      d.innerHTML = html;
-      m.appendChild(d);
-      m.scrollTop = m.scrollHeight;
-    }
-
-    function sdStart() {
-      sdData = { step: 1, service: '', business: '', name: '' };
-      document.getElementById('sd-msgs').innerHTML = '';
-      sdAdd('Hi! 👋 Welcome to <b>SHAKIL DIGITAL & TECH SOLUTIONS</b>.<br>What would you like to build today?' +
-        '<div class="sd-chips">' +
-        '<button type="button" class="sd-chip" onclick="sdSvc(\'Google Sheets Automation\')">📊 Google Sheets</button>' +
-        '<button type="button" class="sd-chip" onclick="sdSvc(\'Website & Calculator\')">💻 Web + Calculator</button>' +
-        '<button type="button" class="sd-chip" onclick="sdSvc(\'Local SEO & Maps\')">🚀 Local SEO</button>' +
-        '<button type="button" class="sd-chip" onclick="sdDemos()">👀 Live Demos</button>' +
-        '</div>', 'bot');
-    }
-
-    function sdDemos() {
-      sdAdd('Live Demos', 'user');
-      sdAdd('Open our live samples:<br>' +
-        '• <a href="https://docs.google.com/spreadsheets/d/1YS3xiYmQgvFB-hnegMTY_x07-5f2rWbHkZMw9LDU0zU/edit?usp=sharing" target="_blank" style="color:#00e5ff;">01: Automated Invoice Sheet ↗</a><br>' +
-        '• <a href="calculators-demo.html" style="color:#00e5ff;">02: 3 Interactive Calculators ↗</a><br>' +
-        '• <a href="seo-demo.html" style="color:#00e5ff;">03: SEO Audit Report ↗</a>' +
-        '<div class="sd-chips"><button type="button" class="sd-chip" onclick="sdStart()">← Get Custom Quote</button></div>', 'bot');
-    }
-
-    function sdSvc(s) {
-      sdData.service = s;
-      sdData.step = 2;
-      sdAdd(s, 'user');
-      sdAdd('Great! Select your business type:' +
-        '<div class="sd-chips">' +
-        '<button type="button" class="sd-chip" onclick="sdBiz(\'Maintenance / Contracting\')">🔧 Maintenance</button>' +
-        '<button type="button" class="sd-chip" onclick="sdBiz(\'Shop / E-Commerce\')">🛒 E-Commerce</button>' +
-        '<button type="button" class="sd-chip" onclick="sdBiz(\'Restaurant / Clinic / Local\')">🏢 Local Business</button>' +
-        '</div>', 'bot');
-    }
-
-    function sdBiz(b) {
-      sdData.business = b;
-      sdData.step = 3;
-      sdAdd(b, 'user');
-      sdAdd('Please type your <b>Name</b> below to get your custom quote & WhatsApp link:', 'bot');
-    }
-
-    function sdReply() {
-      var i = document.getElementById('sd-input');
-      var t = i.value.trim();
-      if (!t) return;
-      i.value = '';
-      sdAdd(t, 'user');
-
-      if (sdData.step === 3) {
-        sdData.name = t;
-        sdData.step = 4;
-        var msg = encodeURIComponent('Hi Shakil! Name: ' + sdData.name + ' | Business: ' + sdData.business + ' | Service: ' + sdData.service);
-        sdAdd('Thank you, <b>' + sdData.name + '</b>! ✅<br>Service: <b>' + sdData.service + '</b><br>' +
-          '<a class="sd-wa-link" href="https://wa.me/923466205933?text=' + msg + '" target="_blank">Send to Shakil on WhatsApp →</a>' +
-          '<div class="sd-chips"><button type="button" class="sd-chip" onclick="sdStart()">Start Over</button></div>', 'bot');
-      } else {
-        sdAdd('Click a button below to start a quick quote or contact WhatsApp (+92 346 6205933):' +
-          '<div class="sd-chips"><button type="button" class="sd-chip" onclick="sdStart()">Start Guided Quote</button></div>', 'bot');
-      }
-    }
-  </script>
+<h2>Ready to grow? <span class="ar" lang="ar">| جاهز للنمو؟</span></h2>
+<p>Start with a free basic Google checkup — you keep the findings either way.</p>
+<a class="cta" href="free-checkup.html">Get my free checkup</a>
+<a class="cta2" href="https://wa.me/923466205933">WhatsApp +92 346 6205933</a>
+</main>
+<footer><p><strong>Shakil Digital &amp; Tech Solutions</strong> — Local SEO, Websites &amp; Smart Google Sheets. English + Arabic. Serving Saudi Arabia, UAE &amp; Canada.</p>
+<p><a href="https://wa.me/923466205933">WhatsApp +92 346 6205933</a> · <a href="mailto:johanbuket1@gmail.com">johanbuket1@gmail.com</a></p>
+<p><a href="index.html">Home</a><a href="local-seo.html">Local SEO</a><a href="website-design.html">Website Design</a><a href="google-sheets-automation.html">Google Sheets Automation</a><a href="restaurants-cafes.html">For Restaurants &amp; Cafes</a><a href="free-checkup.html">Free Checkup</a><a href="blog.html">Blog</a></p>
+<p><a href="blog-google-maps-ranking.html">Google Maps ranking guide</a><a href="blog-cafe-website.html">Why cafes need a website</a><a href="blog-google-sheets-restaurant.html">Sheets for restaurants</a></p>
+<p>Quality Work. Honest Prices. Real Results.</p></footer>
 </body>
 </html>
