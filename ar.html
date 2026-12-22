@@ -135,7 +135,20 @@ html[dir=rtl] .wa-float{right:auto;left:16px}
 .lang-tabs a{color:#f5edd8;text-decoration:none;font-size:.85rem;font-weight:700;padding:5px 12px;border-radius:999px;line-height:1.6}
 .lang-tabs a.active{background:#d3af37;color:#0a1220}
 .lang-tabs a:hover{color:#d3af37}.lang-tabs a.active:hover{color:#0a1220}
-@media(max-width:759px){.lang-tabs{display:flex;justify-content:center;margin:8px auto;width:max-content;max-width:96vw}}
+/* mobile-lang-tabs-fix 2026-12-22: tabs on own row below brand+button, no overlap */
+@media(max-width:1020px){
+header .nav{flex-wrap:wrap;row-gap:.55rem}
+header .lang-tabs{order:10;flex:1 1 100%;width:100%;max-width:100%;margin:0;justify-content:center;position:static}
+header .lang-tabs a{flex:1 1 0;min-height:40px;display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:8px 10px}
+}
+@media(max-width:759px){
+header .nav{gap:.6rem;padding:.65rem 0 .75rem}
+header .brand{flex:1 1 auto;min-width:0;gap:.55rem}
+header .brand img{width:40px;height:40px;flex:none}
+header .brand b{font-size:.92rem;white-space:nowrap}
+header .brand span{font-size:.6rem;letter-spacing:.1em;white-space:nowrap}
+header .nav .btn{flex:none;margin-inline-start:auto;padding:.65rem .85rem;font-size:.8rem}
+}
 </style>
 <link rel="alternate" hreflang="en" href="https://johanbuket1-netizen.github.io/shakil-digital-solutions/index.html">
 <link rel="alternate" hreflang="ar" href="https://johanbuket1-netizen.github.io/shakil-digital-solutions/ar.html">
