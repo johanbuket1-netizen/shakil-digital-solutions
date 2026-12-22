@@ -127,7 +127,16 @@ html[dir=rtl] .card ul,html[dir=rtl] .price-card ul{padding-left:0;padding-right
 html[dir=rtl] th,html[dir=rtl] td{text-align:right}
 html[dir=rtl] .wa-float{right:auto;left:16px}
 .lead{font-size:1.15rem;color:var(--muted)}
+
+.lang-tabs{display:inline-flex;gap:4px;background:rgba(255,255,255,.08);border:1px solid rgba(211,175,55,.55);border-radius:999px;padding:3px;margin-inline:8px;vertical-align:middle}
+.lang-tabs a{color:#f5edd8;text-decoration:none;font-size:.85rem;font-weight:700;padding:5px 12px;border-radius:999px;line-height:1.6}
+.lang-tabs a.active{background:#d3af37;color:#0a1220}
+.lang-tabs a:hover{color:#d3af37}.lang-tabs a.active:hover{color:#0a1220}
+@media(max-width:759px){.lang-tabs{display:flex;justify-content:center;margin:8px auto;width:max-content;max-width:96vw}}
 </style>
+<link rel="alternate" hreflang="en" href="https://johanbuket1-netizen.github.io/shakil-digital-solutions/about.html">
+<link rel="alternate" hreflang="ur" href="https://johanbuket1-netizen.github.io/shakil-digital-solutions/ur-about.html">
+<link rel="alternate" hreflang="x-default" href="https://johanbuket1-netizen.github.io/shakil-digital-solutions/about.html">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -144,7 +153,7 @@ html[dir=rtl] .wa-float{right:auto;left:16px}
       <a href="demos.html">Demos</a>
       <a href="blog.html">Blog</a>
       <a href="ar.html" lang="ar">العربية</a>
-    </nav>
+    </nav><nav class="lang-tabs" aria-label="Language / اللغة / زبان"><a href="about.html" hreflang="en" lang="en" class="active" aria-current="true">EN</a><a href="ar.html" hreflang="ar" lang="ar">العربية</a><a href="ur-about.html" hreflang="ur" lang="ur">اردو</a></nav>
     <a class="btn btn-gold" href="free-checkup.html">Free Checkup</a>
   </div>
 </header>
