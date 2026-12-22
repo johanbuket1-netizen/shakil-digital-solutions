@@ -1,251 +1,456 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-TBQ8DS8K"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shakil Digital | Local SEO, Websites & Google Sheets</title>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=GTM-TBQ8DS8K"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","GTM-TBQ8DS8K");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shakil Digital Tech &amp; Solutions — Local SEO &amp; Websites for Saudi Arabia &amp; UAE</title>
+<link rel="canonical" href="https://johanbuket1-netizen.github.io/shakil-digital-solutions/">
 <meta name="description" content="Free Google Checkup for restaurants & cafes. Local SEO, websites with WhatsApp ordering, smart Google Sheets and social media setup. Saudi Arabia & UAE only.">
-<meta name="theme-color" content="#0a1220">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap"></noscript>
+<meta name="description" content="Local SEO, restaurant websites with menu + WhatsApp ordering, Google Sheets automation and social media setup for restaurants, cafes and small businesses in Saudi Arabia &amp; UAE. Free 10-point Google checkup.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0a1220; --navy2:#0d1830; --card:#101c33; --card2:#13223f;
-  --gold:#d3af37; --gold2:#e8cd72; --cream:#f7f3e8; --muted:#b9c2d4;
-  --line:rgba(211,175,55,.38); --green:#25d366;
+  --navy:#0a1220; --navy2:#111e33; --gold:#d3af37; --gold2:#f0d47a;
+  --cream:#f7f2e7; --paper:#fffdf7; --ink:#162033; --muted:#5b6577; --line:#e7dfcb;
+  --radius:20px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(1100px 600px at 85% -5%,#16294d 0%,var(--navy) 55%) ,var(--navy);color:var(--cream);line-height:1.6;padding-bottom:76px}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
-[lang="ar"]{font-family:Tajawal,Inter,sans-serif}
+body{font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+h1,h2,h3,.display{font-family:Archivo,Poppins,sans-serif;line-height:.98;letter-spacing:-.02em}
+.eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.eyebrow::before{content:"";width:28px;height:3px;background:var(--gold);border-radius:99px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:1rem 1.35rem;border-radius:999px;font-weight:700;font-size:.95rem;line-height:1;transition:.2s;border:2px solid transparent;text-align:center}
+.btn-gold{background:var(--gold);color:#171106;box-shadow:0 12px 28px rgba(211,175,55,.35)}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.45);color:#fff}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy2)}
 /* header */
-header{position:sticky;top:0;z-index:50;background:rgba(10,18,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(211,175,55,.22)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
-.brand{display:flex;align-items:center;gap:12px;font-family:"Playfair Display",serif;font-size:1.28rem;font-weight:700}
-.brand .s{width:44px;height:44px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:1.3rem;flex:none}
-.brand em{color:var(--gold);font-style:italic}
-nav{display:flex;gap:22px;font-size:.95rem;color:var(--muted);font-weight:600}
-nav a:hover{color:var(--gold2)}
-.pill{border:1px solid var(--line);border-radius:999px;padding:7px 16px;color:var(--gold2);font-size:.85rem;font-weight:700;white-space:nowrap}
-@media(max-width:900px){nav{display:none}}
-/* hero */
-.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;padding:64px 0 44px}
-.eyebrow{color:var(--gold);letter-spacing:.22em;font-weight:800;font-size:.82rem;text-transform:uppercase}
-.eyebrow:before{content:"— "}
-h1{font-family:"Playfair Display",serif;font-size:clamp(3rem,7vw,5.2rem);line-height:1.04;margin:14px 0 18px}
-h1 .gold{color:var(--gold);font-style:italic;display:block}
-.lede{color:var(--muted);font-size:1.16rem;max-width:34em}
-.ar-lede{font-size:1.35rem;margin-top:16px;color:#e9e2cf}
-.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
-.btn{display:inline-block;border-radius:999px;padding:15px 30px;font-weight:800;font-size:1rem}
-.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#141005}
-.btn-ghost{border:1px solid var(--line);color:var(--gold2)}
-.wa-line{margin-top:18px;color:var(--muted);font-size:.98rem}
-.wa-line a{color:var(--green);font-weight:800}
-.founder{text-align:center}
-.founder .ring{width:min(340px,80vw);aspect-ratio:1;margin:0 auto;border-radius:50%;overflow:hidden;border:3px solid var(--gold);box-shadow:0 0 0 10px rgba(211,175,55,.08),0 24px 60px rgba(0,0,0,.5)}
-.founder img{width:100%;height:100%;object-fit:cover;display:block}
-.consultant{display:inline-block;margin-top:20px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#141005;font-family:"Playfair Display",serif;font-weight:800;font-size:1.15rem;border-radius:999px;padding:10px 28px}
-.founder p{color:var(--muted);margin-top:12px;font-size:.95rem}
-@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:40px}.founder{order:-1}.founder .ring{width:210px}}
+header{position:sticky;top:0;z-index:50;background:rgba(10,18,32,.97);color:#fff;border-bottom:3px solid var(--gold)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.brand{display:flex;align-items:center;gap:.7rem;min-width:0}
+.brand img{width:46px;height:46px;object-fit:cover;border-radius:12px;border:2px solid var(--gold)}
+.brand b{font-family:Archivo,sans-serif;font-size:1rem;line-height:1.1;display:block}
+.brand span{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.navlinks{display:none;gap:1.4rem;font-size:.88rem;font-weight:600}
+.navlinks a:hover{color:var(--gold2)}
+.nav .btn{padding:.72rem 1rem;font-size:.84rem;white-space:nowrap}
+/* split hero */
+.hero{display:grid;background:var(--navy)}
+.hero-copy{background:var(--navy);color:#fff;padding:3.2rem 0 3rem;position:relative;overflow:hidden}
+.hero-copy::after{content:"SEO";position:absolute;right:-.15em;bottom:-.35em;font-family:Archivo,sans-serif;font-weight:900;font-size:11rem;line-height:1;color:rgba(255,255,255,.04);pointer-events:none}
+.hero-copy .eyebrow{color:var(--gold2)}
+.hero h1{font-size:clamp(2.9rem,11vw,5.6rem);font-weight:900;text-transform:uppercase;margin:1rem 0 1.1rem}
+.hero h1 em{font-style:normal;color:var(--gold);display:block}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:2px #fff;display:block}
+.hero p.lead{color:#cfd7e6;font-size:1.05rem;max-width:34rem}
+.arabic{margin-top:1.1rem;padding:.85rem 1rem;border-right:4px solid var(--gold);background:rgba(255,255,255,.06);border-radius:12px;font-size:1rem;line-height:1.9;color:#f3e9c8}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem;position:relative;z-index:2}
+.hero-note{margin-top:1rem;font-size:.85rem;color:#aeb9cc}
+.hero-note b{color:#fff}
+.hero-visual{background:linear-gradient(160deg,var(--cream),#efe3c2);padding:2.2rem 0 2.8rem;position:relative;overflow:hidden}
+.hero-visual::before{content:"";position:absolute;inset:auto -20% -35% auto;width:420px;height:420px;border-radius:50%;background:var(--gold);opacity:.28}
+.founder-card{position:relative;background:#fff;border-radius:26px;padding:14px;box-shadow:0 30px 60px rgba(10,18,32,.22);transform:rotate(1.5deg);max-width:430px;margin-inline:auto}
+.founder-card img{border-radius:18px;aspect-ratio:1/1;object-fit:cover;width:100%}
+.founder-cap{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:.9rem .35rem .25rem}
+.founder-cap b{font-family:Archivo,sans-serif;line-height:1.15}
+.founder-cap span{display:block;font-size:.78rem;color:var(--muted);font-weight:500}
+.badge{background:var(--navy);color:var(--gold2);font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.5rem .7rem;border-radius:999px;white-space:nowrap}
+.float-chip{position:relative;z-index:2;max-width:430px;margin:1rem auto 0;background:var(--navy);color:#fff;border-radius:16px;padding:1rem 1.1rem;display:flex;gap:.8rem;align-items:center;box-shadow:0 18px 36px rgba(10,18,32,.25)}
+.float-chip strong{font-family:Archivo,sans-serif;font-size:1.7rem;color:var(--gold);line-height:1}
+.float-chip p{font-size:.85rem;line-height:1.45;color:#dbe2ef}
+/* trust strip */
+.trust{background:var(--gold);color:#1a1405}
+.trust .wrap{display:grid;grid-template-columns:1fr 1fr;gap:.2rem 1rem;padding:.95rem 0}
+.trust div{font-weight:700;font-size:.86rem;display:flex;gap:.5rem;align-items:center;padding:.35rem 0}
+.trust i{font-style:normal;background:var(--navy);color:var(--gold2);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;flex:none}
 /* sections */
-section{padding:44px 0}
-h2{font-family:"Playfair Display",serif;font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:8px}
-h2 .gold{color:var(--gold);font-style:italic}
-.sub{color:var(--muted);max-width:46em;margin-bottom:28px}
-.panel{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:26px;padding:34px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.step .n{width:44px;height:44px;border-radius:50%;background:var(--gold);color:#141005;font-weight:800;display:grid;place-items:center;font-size:1.15rem;margin-bottom:14px}
-.step h3{font-size:1.12rem;margin-bottom:6px}
-.step p{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid rgba(211,175,55,.25);border-radius:20px;padding:26px}
-.card h3{font-family:"Playfair Display",serif;font-size:1.3rem;color:var(--gold2);margin-bottom:8px}
-.card p{color:var(--muted);font-size:.97rem}
-.card .from{margin-top:14px;font-weight:800}
-@media(max-width:900px){.steps,.grid{grid-template-columns:1fr}}
-/* pricing */
-.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
-.price{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid rgba(211,175,55,.25);border-radius:22px;padding:30px;position:relative}
-.price.hot{border:2px solid var(--gold);box-shadow:0 18px 50px rgba(211,175,55,.16)}
-.badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:#141005;font-weight:800;font-size:.8rem;border-radius:999px;padding:5px 16px;white-space:nowrap}
-.price h3{font-family:"Playfair Display",serif;font-size:1.35rem}
-.amount{font-size:2.4rem;font-weight:800;margin:10px 0 2px}
-.amount small{font-size:1rem;color:var(--muted);font-weight:600}
-.triple{color:var(--gold2);font-weight:700;margin-bottom:16px}
-.price ul{list-style:none;color:var(--muted)}
-.price li{padding:5px 0 5px 24px;position:relative}
-.price li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
-.note{color:var(--muted);font-size:.9rem;margin-top:16px}
-@media(max-width:900px){.prices{grid-template-columns:1fr}}
-/* trust */
-.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-@media(max-width:900px){.trust{grid-template-columns:1fr}}
+section{padding:4.2rem 0}
+.sec-head{max-width:720px;margin-bottom:2rem}
+.sec-head .eyebrow{color:#9a7d18}
+.sec-head h2{font-size:clamp(2rem,6vw,3.4rem);font-weight:900;text-transform:uppercase;margin:.7rem 0 .8rem}
+.sec-head h2 em{font-style:normal;color:#b8911f}
+.sec-head p{color:var(--muted)}
+/* services */
+.services{background:var(--paper)}
+.grid{display:grid;gap:1rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--gold)}
+.card .num{font-family:Archivo,sans-serif;font-weight:900;font-size:2.4rem;color:#efe3bd;line-height:1}
+.card h3{font-size:1.35rem;margin:.6rem 0 .55rem}
+.card p{color:var(--muted);font-size:.94rem}
+.card ul{list-style:none;margin-top:1rem;display:grid;gap:.45rem;font-size:.9rem;font-weight:600}
+.card ul li::before{content:"✓ ";color:#b8911f;font-weight:800}
+.card a.more{display:inline-block;margin-top:1.1rem;font-weight:700;color:var(--navy);border-bottom:3px solid var(--gold)}
+/* how */
+.how{background:var(--navy);color:#fff}
+.how .sec-head p{color:#b9c3d6}
+.how .sec-head .eyebrow{color:var(--gold2)}
+.steps{display:grid;gap:1rem}
+.step{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);border-radius:var(--radius);padding:1.6rem}
+.step b.big{font-family:Archivo,sans-serif;font-size:3.6rem;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:2px var(--gold)}
+.step h3{font-size:1.3rem;margin:.8rem 0 .5rem}
+.step p{color:#c4cede;font-size:.94rem}
+/* menu board pricing */
+.pricing{background:linear-gradient(180deg,var(--cream),#f3ead2)}
+.board{background:var(--navy);color:#fff;border-radius:28px;padding:2rem 1.4rem;box-shadow:0 34px 70px rgba(10,18,32,.28);border:6px double rgba(211,175,55,.65);position:relative}
+.board-head{text-align:center;padding-bottom:1.4rem;border-bottom:1px dashed rgba(211,175,55,.6);margin-bottom:1.2rem}
+.board-head .eyebrow{color:var(--gold2)}
+.board-head .eyebrow::after{content:"";width:28px;height:3px;background:var(--gold);border-radius:99px}
+.board-head h2{font-size:clamp(2rem,7vw,3.6rem);font-weight:900;text-transform:uppercase;margin:.7rem 0 .5rem}
+.board-head p{color:#c4cede;font-size:.94rem;max-width:560px;margin-inline:auto}
+.menu-item{padding:1.15rem .4rem;border-bottom:1px dashed rgba(255,255,255,.18)}
+.menu-line{display:flex;align-items:baseline;gap:.7rem}
+.menu-line h3{font-size:1.18rem;white-space:normal}
+.dots{flex:1;border-bottom:3px dotted rgba(211,175,55,.75);transform:translateY(-4px);min-width:24px}
+.price{font-family:Archivo,sans-serif;font-weight:900;font-size:1.35rem;color:var(--gold2);white-space:nowrap}
+.menu-item p{color:#c4cede;font-size:.9rem;margin-top:.35rem;max-width:620px}
+.triple{font-size:.82rem;color:#f0d47a;font-weight:600;margin-top:.3rem}
+.chef{background:linear-gradient(135deg,#fff8df,#f7e7ae);color:var(--ink);border-radius:20px;padding:1.5rem;margin:1.3rem 0 .4rem;position:relative;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.chef .tag{position:absolute;top:-14px;left:18px;background:#b42318;color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:.45rem .8rem;border-radius:999px;transform:rotate(-2deg)}
+.chef .menu-line h3{font-size:1.45rem}
+.chef .dots{border-color:rgba(10,18,32,.45)}
+.chef .price{color:var(--navy);font-size:1.7rem}
+.chef p{color:#4b4430}
+.chef .triple{color:#7a5f08}
+.chef .btn{margin-top:1rem}
+.compare{margin-top:1.4rem;background:rgba(255,255,255,.07);border:1px solid rgba(211,175,55,.45);border-radius:16px;padding:1.1rem 1.2rem;font-size:.95rem;color:#e8edf6}
+.compare b{color:var(--gold2)}
+.board-note{text-align:center;color:#aeb9cc;font-size:.83rem;margin-top:1.1rem}
+/* demos */
+.demos{background:#fff}
+.demo{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--cream)}
+.demo-art{min-height:190px;display:grid;place-items:center;text-align:center;padding:1.6rem;color:#fff;position:relative}
+.demo-art:nth-child(1){background:linear-gradient(145deg,#17263f,#0a1220)}
+.demo:nth-child(2) .demo-art{background:linear-gradient(145deg,#8a6d14,#d3af37);color:#1a1405}
+.demo:nth-child(3) .demo-art{background:linear-gradient(145deg,#233a2e,#12241b)}
+.demo-art .display{font-size:2rem;font-weight:900;text-transform:uppercase}
+.demo-art small{letter-spacing:.16em;text-transform:uppercase;font-size:.68rem;font-weight:700;opacity:.85}
+.sample-tag{position:absolute;top:14px;left:14px;background:#fff;color:var(--navy);font-size:.65rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:.4rem .65rem;border-radius:999px}
+.demo-body{padding:1.3rem}
+.demo-body h3{font-size:1.15rem;margin-bottom:.4rem}
+.demo-body p{color:var(--muted);font-size:.9rem}
+.demo-body a{display:inline-block;margin-top:.9rem;font-weight:700;border-bottom:3px solid var(--gold)}
+/* faq */
+.faq{background:var(--cream)}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.25rem;margin-bottom:.75rem}
+summary{font-family:Archivo,sans-serif;font-weight:700;cursor:pointer;font-size:1.02rem}
+details p{color:var(--muted);margin-top:.7rem;font-size:.94rem}
+/* final cta */
+.final{background:var(--navy);color:#fff;text-align:center;position:relative;overflow:hidden}
+.final::before{content:"DM";position:absolute;inset:auto -2% -28% auto;font-family:Archivo,sans-serif;font-weight:900;font-size:16rem;line-height:1;color:rgba(211,175,55,.08)}
+.final .wrap{position:relative;z-index:2;max-width:860px}
+.final h2{font-size:clamp(2.1rem,7vw,4rem);font-weight:900;text-transform:uppercase}
+.final h2 em{font-style:normal;color:var(--gold)}
+.user-line{font-size:clamp(1.15rem,3.4vw,1.55rem);font-weight:600;line-height:1.55;margin:1.4rem auto .7rem;max-width:720px}
+.translation{color:#b9c3d6;font-size:.98rem;max-width:680px;margin:0 auto 1.8rem}
+.final-ctas{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
 /* footer */
-footer{border-top:1px solid rgba(211,175,55,.22);padding:40px 0 30px;color:var(--muted)}
-.foot{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
-.social{display:flex;flex-wrap:wrap;gap:10px}
-.social a{border:1px solid var(--line);color:var(--gold2);border-radius:999px;padding:7px 16px;font-weight:700;font-size:.88rem}
-.foot small{display:block;margin-top:18px}
-/* sticky whatsapp - Saudi primary */
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(10,18,32,.96);border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;justify-content:center}
-.sticky a{flex:1;max-width:520px;text-align:center;border-radius:999px;padding:13px 10px;font-weight:800}
-.sticky .sa{background:var(--green);color:#062b16}
-.sticky .pk{border:1px solid var(--line);color:var(--gold2);max-width:300px}
-@media(max-width:560px){.sticky .pk{display:none}}
+footer{background:#060b14;color:#aeb9cc;padding:3rem 0 6.5rem;font-size:.9rem}
+.foot{display:grid;gap:2rem}
+.foot h3{color:#fff;font-size:1.05rem;margin-bottom:.8rem}
+.foot a:hover{color:var(--gold2)}
+.foot ul{list-style:none;display:grid;gap:.5rem}
+.foot-brand{display:flex;gap:.8rem;align-items:center;margin-bottom:1rem}
+.foot-brand img{width:52px;height:52px;border-radius:14px;object-fit:cover;border:2px solid var(--gold)}
+.foot-brand b{color:#fff;font-family:Archivo,sans-serif;line-height:1.15}
+.copy{border-top:1px solid rgba(255,255,255,.12);margin-top:2.2rem;padding-top:1.2rem;font-size:.8rem}
+/* sticky whatsapp */
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:60;background:#1faa55;color:#fff;font-weight:700;padding:.95rem 1.2rem;border-radius:999px;box-shadow:0 16px 34px rgba(0,0,0,.32);display:flex;gap:.5rem;align-items:center}
+.wa-float:hover{background:#178a44}
+@media(min-width:760px){
+  .navlinks{display:flex}
+  .trust .wrap{grid-template-columns:repeat(4,1fr)}
+  .grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .board{padding:2.8rem}
+  .foot{grid-template-columns:1.4fr 1fr 1fr}
+  footer{padding-bottom:3rem}
+}
+@media(min-width:980px){
+  .hero{grid-template-columns:1.08fr .92fr;min-height:720px}
+  .hero-copy{display:flex;align-items:center;padding:4.5rem 0}
+  .hero-copy .inner{padding-left:max(20px,calc((100vw - 1160px)/2));padding-right:3rem}
+  .hero-visual{display:flex;flex-direction:column;justify-content:center;padding:3.5rem 2.5rem}
+  .founder-card,.float-chip{width:min(440px,100%)}
+}
 </style>
-<link rel="canonical" href="">
-<meta property="og:title" content="Shakil Digital | Local SEO, Websites &amp; Google Sheets">
-<meta property="og:description" content="Get found on Google. Get more customers. Local SEO, websites with WhatsApp ordering and smart Google Sheets for restaurants &amp; cafes — Saudi Arabia, UAE. English + Arabic.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="">
-<meta property="og:image" content="og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:site_name" content="Shakil Digital &amp; Tech Solutions">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Shakil Digital | Local SEO, Websites &amp; Google Sheets">
-<meta name="twitter:description" content="Get found on Google. Get more customers. Local SEO, websites with WhatsApp ordering and smart Google Sheets for restaurants &amp; cafes — Saudi Arabia, UAE. English + Arabic.">
-<meta name="twitter:image" content="og-image.png">
-<link rel="icon" href="logo.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Shakil Digital & Tech Solutions", "url": "", "email": "johanbuket1@gmail.com", "telephone": "+966504256210", "address": {"@type": "PostalAddress", "addressLocality": "Buraidah", "addressRegion": "Al Qassim", "postalCode": "52485", "addressCountry": "SA"}, "areaServed": ["Saudi Arabia", "United Arab Emirates"], "sameAs": ["https://www.facebook.com/profile.php?id=61586572901822", "https://www.instagram.com/shakil.digital.tech/", "https://www.linkedin.com/in/muhammad-shakil-739282241/", "https://www.youtube.com/@ShakilDigitalTech"]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What services does Shakil Digital offer?", "acceptedAnswer": {"@type": "Answer", "text": "Local SEO and Google Business Profile optimization ($149 setup), websites with digital menu and WhatsApp ordering ($249), smart Google Sheets automation ($99), and social media setup (from $99). The complete bundle is $399, with a $299 launch offer for the first 5 clients."}}, {"@type": "Question", "name": "Do you work in Arabic and English?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — websites, profiles and content can be done in both English and Arabic for Saudi Arabia and UAE customers."}}, {"@type": "Question", "name": "Which areas do you serve?", "acceptedAnswer": {"@type": "Answer", "text": "Saudi Arabia (including Buraydah, Riyadh, Jeddah and Dammam), UAE (including Dubai, Abu Dhabi and Sharjah), remotely in English and Arabic."}}, {"@type": "Question", "name": "Is the Google checkup really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We review how your business appears on Google and send practical findings within 24-48 hours, with no obligation."}}]}</script>
-<link rel="alternate" hreflang="en" href="https://johanbuket1-netizen.github.io/shakil-digital-solutions/index.html">
-<link rel="alternate" hreflang="ar" href="https://johanbuket1-netizen.github.io/shakil-digital-solutions/ar.html">
-<link rel="alternate" hreflang="x-default" href="https://johanbuket1-netizen.github.io/shakil-digital-solutions/index.html">
 </head>
 <body>
-<header><div class="wrap bar">
-  <a class="brand" href="#"><span class="s">S</span><span>Shakil Digital <em>&amp;</em> Tech Solutions</span></a>
-  <nav>
-    <a href="local-seo.html">Local SEO</a>
-    <a href="website-design.html">Websites</a>
-    <a href="google-sheets-automation.html">Google Sheets</a>
-    <a href="demos.html">Demos</a>
-    <a href="about.html">About</a>
-    <a href="ar.html" lang="ar" dir="rtl">العربية</a>
-  </nav>
-  <span class="pill">Saudi Arabia · UAE</span>
-</div></header>
 
-<main class="wrap">
-  <!-- HERO : Free Google Checkup, poster style -->
-  <div class="hero">
-    <div>
-      <p class="eyebrow">For Restaurants &amp; Cafes</p>
-      <h1>Free Google <span class="gold">Checkup</span></h1>
-      <p class="lede">See exactly where your business stands on Google before you spend anything. No obligation. Basics first — correct phone, accurate hours, clear menu &amp; prices, one easy way to order.</p>
-      <p class="ar-lede" lang="ar" dir="rtl">فحص مجاني لحضورك على قوقل للمطاعم والمقاهي</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" href="https://wa.me/966504256210?text=Hello%20Shakil%2C%20I%20want%20my%20free%20Google%20checkup">Get my free checkup →</a>
-        <a class="btn btn-ghost" href="demos.html">See sample demos</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="Shakil Digital Tech and Solutions home">
+      <img src="logo.png" alt="Shakil Digital Tech &amp; Solutions logo">
+      <span style="letter-spacing:0;text-transform:none"><b>Shakil Digital</b><span>Tech &amp; Solutions</span></span>
+    </a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="demos.html">Demos</a>
+      <a href="blog.html">Blog</a>
+      <a href="ar.html" lang="ar">العربية</a>
+    </nav>
+    <a class="btn btn-gold" href="free-checkup.html">Free Checkup</a>
+  </div>
+</header>
+
+<main>
+<!-- SPLIT HERO -->
+<div class="hero">
+  <div class="hero-copy">
+    <div class="wrap inner">
+      <span class="eyebrow">Buraydah · Saudi Arabia &amp; UAE</span>
+      <h1>Be found <span class="outline">on Google.</span> <em>Get orders on WhatsApp.</em></h1>
+      <p class="lead">Local SEO, websites with menu + WhatsApp ordering, Google Sheets automation and social media setup — built for restaurants, cafes and small businesses that want customers, not complicated tech.</p>
+      <p class="arabic" dir="rtl" lang="ar">نساعد المطاعم والمقاهي في السعودية والإمارات على الظهور في جوجل واستقبال الطلبات عبر واتساب — بفحص مجاني من ١٠ نقاط لملفك على جوجل.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="free-checkup.html">Get my FREE 10-point Google checkup →</a>
+        <a class="btn btn-ghost" href="https://wa.me/966504256210?text=Assalamualaikum%2C%20I%20want%20a%20free%2010-point%20Google%20checkup%20for%20my%20business." target="_blank" rel="noopener">WhatsApp us</a>
       </div>
-      <p class="wa-line">WhatsApp (Saudi): <a href="https://wa.me/966504256210">+966 50 425 6210</a> &nbsp;·&nbsp; WhatsApp (Pakistan): <a href="https://wa.me/923466205933">+92 346 6205933</a></p>
-    </div>
-    <div class="founder">
-      <div class="ring"><img src="founder-shakil.webp" srcset="founder-shakil-440.webp 440w, founder-shakil.webp 680w" sizes="(max-width:900px) 210px, 340px" width="340" height="340" fetchpriority="high" decoding="async" alt="Shakil, founder of Shakil Digital &amp; Tech Solutions"></div>
-      <span class="consultant">Your consultant: Shakil</span>
-      <p>Buraydah, Saudi Arabia · English + Arabic support</p>
+      <p class="hero-note"><b>No pressure, no fake promises.</b> We check your Google profile first, show you exactly what is missing, then you decide.</p>
     </div>
   </div>
-
-  <!-- HOW IT WORKS -->
-  <section><div class="panel">
-    <h2 style="color:var(--gold)">How it works</h2>
-    <div class="steps" style="margin-top:24px">
-      <div class="step"><div class="n">1</div><h3>Send your business name</h3><p>Message us on WhatsApp.</p></div>
-      <div class="step"><div class="n">2</div><h3>We review your Google presence</h3><p>How your business appears on Google — 10 basics, scored out of 10.</p></div>
-      <div class="step"><div class="n">3</div><h3>Get practical findings</h3><p>Within 24–48 hours. You keep them either way.</p></div>
+  <div class="hero-visual">
+    <figure class="founder-card">
+      <img src="founder-shakil.webp" alt="Muhammad Shakil, founder of Shakil Digital Tech &amp; Solutions">
+      <figcaption class="founder-cap">
+        <div><b>Muhammad Shakil</b><span>Founder · Buraydah, Al Qasim</span></div>
+        <span class="badge">You talk to me direct</span>
+      </figcaption>
+    </figure>
+    <div class="float-chip">
+      <strong>10</strong>
+      <p><b style="color:#fff">Point free Google checkup</b><br>Phone, hours, photos, menu, reviews &amp; ordering route — checked one by one.</p>
     </div>
-  </div></section>
+  </div>
+</div>
 
-  <!-- SERVICES -->
-  <section>
-    <h2>What we <span class="gold">do</span></h2>
-    <p class="sub">Four services, one goal: more customers finding you, ordering easily, and coming back.</p>
+<!-- TRUST STRIP -->
+<div class="trust" aria-label="Why work with us">
+  <div class="wrap">
+    <div><i>✓</i> Saudi Arabia · UAE only</div>
+    <div><i>✓</i> English + Arabic</div>
+    <div><i>✓</i> WhatsApp support</div>
+    <div><i>✓</i> Free demo first</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">What we do</span>
+      <h2>Four services. <em>One goal: customers.</em></h2>
+      <p>Basics first — correct phone, accurate hours, clear prices/menu, and one easy way to order or message you. Then we build from there.</p>
+    </div>
     <div class="grid">
-      <div class="card"><h3>Local SEO</h3><p>Google Maps &amp; Business Profile setup that helps nearby customers find you first.</p><p class="from">from $149 <span style="color:var(--muted);font-weight:600">≈ 559 SAR / ≈ Rs 41,700</span></p></div>
-      <div class="card"><h3>Websites</h3><p>Fast website with digital menu and WhatsApp ordering — English + Arabic.</p><p class="from">from $249 <span style="color:var(--muted);font-weight:600">≈ 934 SAR / ≈ Rs 69,700</span></p></div>
-      <div class="card"><h3>Google Sheets</h3><p>Order tracker, invoice generator, inventory &amp; dashboards — automated, no paper chaos.</p><p class="from">from $99 <span style="color:var(--muted);font-weight:600">≈ 371 SAR / ≈ Rs 27,700</span></p></div>
-      <div class="card"><h3>Social Media</h3><p>Setup &amp; monthly management for Facebook, Instagram, LinkedIn and TikTok.</p><p class="from">from $99 <span style="color:var(--muted);font-weight:600">≈ 371 SAR / ≈ Rs 27,700</span></p></div>
+      <article class="card">
+        <div class="num">01</div>
+        <h3>Local SEO &amp; Google Profile</h3>
+        <p>Show up when nearby customers search “cafe near me” or your dish + city on Google Maps.</p>
+        <ul><li>Google Business Profile fix &amp; setup</li><li>Categories, hours, photos &amp; services</li><li>Review reply guidance</li></ul>
+        <a class="more" href="local-seo.html">Local SEO details →</a>
+      </article>
+      <article class="card">
+        <div class="num">02</div>
+        <h3>Websites with Menu + WhatsApp Ordering</h3>
+        <p>A fast, mobile-first website where customers see your menu and tap once to order on WhatsApp.</p>
+        <ul><li>Menu, prices &amp; photos</li><li>WhatsApp order button</li><li>English + Arabic options</li></ul>
+        <a class="more" href="website-design.html">Website details →</a>
+      </article>
+      <article class="card">
+        <div class="num">03</div>
+        <h3>Google Sheets Automation</h3>
+        <p>Orders, expenses, stock and daily sales — organised in clean sheets with dashboards, not scattered notebooks.</p>
+        <ul><li>Order &amp; sales trackers</li><li>Automated calculators</li><li>Executive dashboard view</li></ul>
+        <a class="more" href="google-sheets-automation.html">Sheets details →</a>
+      </article>
+      <article class="card">
+        <div class="num">04</div>
+        <h3>Social Media Setup &amp; Management</h3>
+        <p>Professional profiles that match your shop — set up properly, then posted consistently.</p>
+        <ul><li>Facebook, Instagram &amp; more</li><li>Bio, links &amp; WhatsApp button</li><li>Posts in your brand style</li></ul>
+        <a class="more" href="https://wa.me/966504256210?text=Assalamualaikum%2C%20I%20want%20details%20about%20social%20media%20setup." target="_blank" rel="noopener">Ask on WhatsApp →</a>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- PRICING -->
-  <section>
-    <h2>Simple <span class="gold">pricing</span></h2>
-    <p class="sub">Services are priced in USD, with SAR and PKR shown approximate so you understand without extra explanation.</p>
-    <div class="prices">
-      <div class="price"><h3>Starter</h3><p class="amount">$99</p><p class="triple">≈ 371 SAR · ≈ Rs 27,700</p>
-        <ul><li>Google Sheets automation</li><li>or Social media setup</li><li>Free Google checkup included</li></ul></div>
-      <div class="price hot"><span class="badge">★ Most Popular</span><h3>Complete Bundle</h3><p class="amount">$299 <small>launch offer · regular $399 · <a href="blog.html">Blog</a> · <a href="free-checkup.html">Free Checkup</a> · <a href="restaurants-cafes.html">Restaurants &amp; Cafes</a></small></p><p class="triple">≈ 1,121 SAR · ≈ Rs 83,700</p>
-        <ul><li>Local SEO setup</li><li>Website + menu + WhatsApp ordering</li><li>Google Sheets system</li><li>First 5 clients only</li></ul></div>
-      <div class="price"><h3>Growth</h3><p class="amount">$249</p><p class="triple">≈ 934 SAR · ≈ Rs 69,700</p>
-        <ul><li>Website with digital menu</li><li>WhatsApp ordering</li><li>Bilingual English + Arabic +$49</li></ul></div>
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How it works</span>
+      <h2>Simple. <em>1 — 2 — 3.</em></h2>
+      <p>No long contracts to start. See the problem first, see a demo, then decide.</p>
     </div>
-    <p class="note">Ready-made templates in our store: 99–149 SAR (≈ Rs 7,425–11,175 / ≈ $26–40), complete bundle 299 SAR (≈ Rs 22,425 / ≈ $80) — <a href="https://autosheethub.myshopify.com" style="color:var(--gold2);font-weight:700">autosheethub.myshopify.com</a></p>
-  </section>
-
-  <!-- PROOF / TRUST -->
-  <section>
-    <h2>See the work <span class="gold">first</span></h2>
-    <p class="sub">No fake testimonials. Clearly-labelled sample demos, so you can judge the quality before you pay anything. Client testimonials will appear here after our first completed projects.</p>
-    <div class="trust">
-      <div class="card"><h3>Sample cafe website</h3><p>Digital menu + WhatsApp ordering demo, labelled as a sample.</p><p class="from"><a href="demo-cafe-website.html" style="color:var(--gold2)">Open demo →</a></p></div>
-      <div class="card"><h3>Google Maps case study</h3><p>Sample 10-point basics audit: 4/10 → 10/10, illustrative example.</p><p class="from"><a href="google-maps-case-study.html" style="color:var(--gold2)">Open case study →</a></p></div>
-      <div class="card"><h3>Sheets dashboard demo</h3><p>Executive dashboard, KPI cards and automated calculators.</p><p class="from"><a href="demo-sheets-dashboard.html" style="color:var(--gold2)">Open demo →</a></p></div>
+    <div class="steps">
+      <article class="step"><b class="big">1</b><h3>Free 10-point checkup</h3><p>Send us your shop name on WhatsApp. We check your Google profile out of 10 and tell you plainly what is missing.</p></article>
+      <article class="step"><b class="big">2</b><h3>Free demo first</h3><p>We show you a sample of how your page, menu or sheet could look — before you pay for the full project.</p></article>
+      <article class="step"><b class="big">3</b><h3>Ready-to-use delivery</h3><p>Approve it, and we deliver it ready to use — with WhatsApp support after delivery, in English, Arabic or Urdu.</p></article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- CTA -->
-  <section><div class="panel" style="text-align:center">
-    <h2>Basics first. <span class="gold">Fancy marketing later.</span></h2>
-    <p class="sub" style="margin:10px auto 24px">Start with your free 10-point Google basics checkup and score out of 10.</p>
-    <a class="btn btn-gold" href="https://wa.me/966504256210?text=Hello%20Shakil%2C%20I%20want%20my%20free%20Google%20checkup">WhatsApp +966 50 425 6210</a>
-  </div></section>
-<section>
-    <h2>Local SEO <span class="gold">by city</span></h2>
-    <p class="sub">Restaurant and cafe owners can start with their own city page: <a href="local-seo-buraydah.html">Buraydah</a> · <a href="local-seo-riyadh.html">Riyadh</a> · <a href="local-seo-jeddah.html">Jeddah</a> · <a href="local-seo-dammam.html">Dammam</a> · <a href="local-seo-dubai.html">Dubai</a> · <a href="local-seo-abu-dhabi.html">Abu Dhabi</a> · <a href="local-seo-sharjah.html">Sharjah</a>. Arabic pages: <a href="ar-jeddah.html">جدة</a> · <a href="ar-dammam.html">الدمام</a> · <a href="ar-abu-dhabi.html">أبوظبي</a> · <a href="ar-sharjah.html">الشارقة</a>.</p>
-  </section>
+<!-- MENU-BOARD PRICING -->
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="board">
+      <div class="board-head">
+        <span class="eyebrow">Today&rsquo;s menu</span>
+        <h2>Honest Prices,<br>On The Board</h2>
+        <p>Every price in three currencies — SAR, PKR and USD — so you understand it without extra explanation.</p>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-line"><h3>Local SEO Setup</h3><span class="dots"></span><span class="price">559 SAR</span></div>
+        <p>Google Business Profile fixed and set up properly: categories, hours, photos, services and review basics.</p>
+        <div class="triple">559 SAR ≈ Rs 41,925 ≈ $149</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-line"><h3>Business Website</h3><span class="dots"></span><span class="price">934 SAR</span></div>
+        <p>Mobile-first website with your menu, prices, photos and a WhatsApp ordering button.</p>
+        <div class="triple">934 SAR ≈ Rs 70,050 ≈ $249</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-line"><h3>Google Sheets Automation</h3><span class="dots"></span><span class="price">371 SAR</span></div>
+        <p>Order tracker, sales dashboard and automated calculators — built for your daily work.</p>
+        <div class="triple">371 SAR ≈ Rs 27,825 ≈ $99</div>
+      </div>
+
+      <div class="chef">
+        <span class="tag">★ Chef&rsquo;s Special</span>
+        <div class="menu-line"><h3>Launch Bundle</h3><span class="dots"></span><span class="price">1,121 SAR</span></div>
+        <p><b>Website + Local SEO + Sheets starter</b> — the full setup to be found on Google and take WhatsApp orders. Launch price for the <b>first 5 clients</b> only.</p>
+        <div class="triple">1,121 SAR ≈ Rs 84,075 ≈ $299</div>
+        <a class="btn btn-navy" href="https://wa.me/966504256210?text=Assalamualaikum%2C%20I%20want%20the%20Launch%20Bundle%20(1%2C121%20SAR).%20Please%20share%20details." target="_blank" rel="noopener">Claim the Launch Bundle on WhatsApp →</a>
+      </div>
+
+      <div class="compare">💡 <b>Compare honestly:</b> agencies start around <b>3,500 SAR</b> for a website. Our launch website is <b>934 SAR</b> — because you work directly with the founder, not a big agency office.</div>
+      <p class="board-note">Prices are one-time setup unless stated. Final scope is confirmed on WhatsApp before any payment.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DEMOS -->
+<section class="demos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">See before you decide</span>
+      <h2>Sample demos, <em>labelled honestly.</em></h2>
+      <p>These are sample demos made to show the style and quality — not client projects, and we will never pretend otherwise.</p>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr">
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+        <article class="demo">
+          <div class="demo-art"><span class="sample-tag">Sample Demo</span><div><small>Cafe Website</small><div class="display">Menu +<br>WhatsApp Order</div></div></div>
+          <div class="demo-body"><h3>Restaurant / Cafe Website</h3><p>Menu, prices, photos, location and one-tap WhatsApp ordering — in English and Arabic.</p><a href="demos.html">View sample demos →</a></div>
+        </article>
+        <article class="demo">
+          <div class="demo-art"><span class="sample-tag">Sample Demo</span><div><small>Google Profile</small><div class="display">10-Point<br>Checkup</div></div></div>
+          <div class="demo-body"><h3>Google Checkup Example</h3><p>See how we score a Google profile out of 10 — phone, hours, photos, menu and ordering route.</p><a href="free-checkup.html">Get your free checkup →</a></div>
+        </article>
+        <article class="demo">
+          <div class="demo-art"><span class="sample-tag">Sample Demo</span><div><small>Google Sheets</small><div class="display">Order<br>Dashboard</div></div></div>
+          <div class="demo-body"><h3>Sheets Automation Sample</h3><p>Daily orders, sales totals and expense tracking in one clean dashboard.</p><a href="google-sheets-automation.html">See Sheets service →</a></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Questions</span>
+      <h2>Before you <em>message us</em></h2>
+    </div>
+    <details open>
+      <summary>Is the 10-point Google checkup really free?</summary>
+      <p>Yes. Send your business name and city on WhatsApp, and we check your Google profile out of 10 — phone, hours, photos, menu/prices, reviews and ordering route. You get the result and our honest suggestion. Paying for a fix is your choice.</p>
+    </details>
+    <details>
+      <summary>Which areas do you serve?</summary>
+      <p>Saudi Arabia and the UAE only. We are based in Buraydah, Al Qasim, and work with restaurants, cafes and small businesses across both countries, in English and Arabic.</p>
+    </details>
+    <details>
+      <summary>Can my website take orders on WhatsApp?</summary>
+      <p>Yes. Your menu and prices sit on the website, and the order button opens WhatsApp with the customer&rsquo;s order ready to send to your number — no complicated checkout needed.</p>
+    </details>
+    <details>
+      <summary>Why are your prices lower than agencies?</summary>
+      <p>Agencies start around 3,500 SAR for a website because of office and team costs. Here you work directly with the founder, so our launch website is 934 SAR. The scope is agreed clearly on WhatsApp before any payment.</p>
+    </details>
+    <details>
+      <summary>How do we start?</summary>
+      <p>Message us on WhatsApp at +966 50 425 6210 with your shop name. We start with the free checkup and a free demo first — you approve before the full project begins.</p>
+    </details>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--gold2)">Ready when you are</span>
+    <h2 style="margin-top:.8rem">Your customers are <em>searching now.</em></h2>
+    <p class="user-line">&ldquo;Tu dar kiss bat ki abhi yah service lany k liye DM krein or apna project ready to use hasil krein&rdquo;</p>
+    <p class="translation">So what is there to fear? DM us now to get this service and receive your project ready to use.</p>
+    <div class="final-ctas">
+      <a class="btn btn-gold" href="https://wa.me/966504256210?text=Assalamualaikum%2C%20I%20want%20to%20start.%20Please%20do%20my%20free%2010-point%20Google%20checkup." target="_blank" rel="noopener">DM on WhatsApp: +966 50 425 6210</a>
+      <a class="btn btn-ghost" href="free-checkup.html">Free 10-point checkup</a>
+    </div>
+  </div>
+</section>
 </main>
 
-<footer><div class="wrap">
-  <div class="foot">
-    <a class="brand" href="#"><span class="s">S</span><span>Shakil Digital <em>&amp;</em> Tech Solutions</span></a>
-    <div class="social">
-      <a href="https://www.facebook.com/profile.php?id=61586572901822">Facebook</a>
-      <a href="https://www.instagram.com/shakil.digital.tech">Instagram</a>
-      <a href="https://www.linkedin.com/in/muhammad-shakil-739282241/">LinkedIn</a>
-      <a href="https://www.youtube.com/@ShakilDigitalTech">YouTube</a>
-      <a href="https://autosheethub.myshopify.com">Online Store</a>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="foot-brand"><img src="logo.png" alt="Shakil Digital Tech &amp; Solutions logo"><b>Shakil Digital<br>Tech &amp; Solutions</b></div>
+        <p>Local SEO, websites, Google Sheets automation and social media for restaurants, cafes and small businesses in Saudi Arabia &amp; UAE. Based in Buraydah, Al Qasim.</p>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <ul>
+          <li><a href="local-seo.html">Local SEO</a></li>
+          <li><a href="website-design.html">Website Design</a></li>
+          <li><a href="google-sheets-automation.html">Google Sheets Automation</a></li>
+          <li><a href="free-checkup.html">Free Google Checkup</a></li>
+          <li><a href="demos.html">Sample Demos</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="ar.html" lang="ar">العربية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li>WhatsApp (Saudi): <a href="https://wa.me/966504256210" target="_blank" rel="noopener"><b style="color:#fff">+966 50 425 6210</b></a></li>
+          <li>WhatsApp (Pakistan): <a href="https://wa.me/923466205933" target="_blank" rel="noopener">+92 346 6205933</a></li>
+          <li>Email: <a href="mailto:johanbuket1@gmail.com">johanbuket1@gmail.com</a></li>
+          <li><a href="https://shakildigitaltech.wordpress.com/" target="_blank" rel="noopener">WordPress site ↗</a></li>
+          <li><a href="https://autosheethub.myshopify.com" target="_blank" rel="noopener">Shopify store ↗</a></li>
+        </ul>
+      </div>
     </div>
+    <div class="copy">© Shakil Digital Tech &amp; Solutions · Buraydah, Saudi Arabia · Serving Saudi Arabia &amp; UAE · Sample design preview — not yet published.</div>
   </div>
-  <small>
-    WhatsApp (Saudi): <a href="https://wa.me/966504256210" style="color:var(--green);font-weight:700">+966 50 425 6210</a> ·
-    WhatsApp (Pakistan): <a href="https://wa.me/923466205933">+92 346 6205933</a> ·
-    Email: johanbuket1@gmail.com · Buraydah, Saudi Arabia<br>
-    <a href="about.html">About</a> ·
-    <a href="saudi-arabia.html">Saudi Arabia</a> ·
-    <a href="uae.html">UAE</a> ·
-    <a href="ar.html">العربية</a> ·
-    <a href="privacy-policy.html">Privacy</a> ·
-    <a href="terms.html">Terms</a><br>
-    Prices in USD unless shown in SAR; SAR/PKR conversions are approximate.
-  </small>
-</div></footer>
+</footer>
 
-<div class="sticky">
-  <a class="sa" href="https://wa.me/966504256210?text=Hello%20Shakil%2C%20I%20want%20my%20free%20Google%20checkup">💬 WhatsApp +966 50 425 6210 — Free Checkup</a>
-  <a class="pk" href="https://wa.me/923466205933">+92 346 6205933</a>
-</div>
+<a class="wa-float" href="https://wa.me/966504256210?text=Assalamualaikum%2C%20I%20want%20a%20free%2010-point%20Google%20checkup." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬 WhatsApp</a>
+
+<section><div class="wrap"><h2>Local SEO by city</h2><p><a href="local-seo-buraydah.html">Buraydah</a> · <a href="local-seo-riyadh.html">Riyadh</a> · <a href="local-seo-jeddah.html">Jeddah</a> · <a href="local-seo-dammam.html">Dammam</a> · <a href="local-seo-dubai.html">Dubai</a> · <a href="local-seo-abu-dhabi.html">Abu Dhabi</a> · <a href="local-seo-sharjah.html">Sharjah</a></p></div></section>
 </body>
 </html>
