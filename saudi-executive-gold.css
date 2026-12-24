@@ -30,3 +30,7 @@ input::placeholder,textarea::placeholder{color:#d4b97a}
 .langtabs a.active{background:linear-gradient(135deg,#f5b041,#d4af37)!important;color:#171106!important}
 .cookie,[class*='cookie']{background:#101012!important;color:#fef9e7!important;border:1px solid rgba(212,175,55,.55)!important}
 ::selection{background:#d4af37;color:#0a0a0b}
+[aria-label='Cookie notice'],[class*='consent'],[id*='cookie'],[class*='privacy-banner']{background:#101012!important;color:#fef9e7!important;border:1px solid rgba(212,175,55,.55)!important}
+[aria-label='Cookie notice'] p,[class*='consent'] p{color:#fef9e7!important}
+.lang-tabs a{color:#d4b97a!important}
+.lang-tabs a.active{background:linear-gradient(135deg,#f5b041,#d4af37)!important;color:#171106!important}
