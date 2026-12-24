@@ -1,0 +1,32 @@
+/* Saudi Executive Gold theme - design override only. Content, prices and links unchanged. */
+:root{--navy:#0a0a0b;--navy2:#17171a;--gold:#d4af37;--gold2:#f5b041;--cream:#121214;--paper:#0a0a0b;--ink:#fef9e7;--muted:#d4b97a;--line:rgba(212,175,55,.38)}
+html{background:#0a0a0b}
+body{background-color:#0a0a0b!important;color:#fef9e7!important;background-image:radial-gradient(900px 480px at 85% -10%,rgba(245,176,65,.14),transparent 60%),radial-gradient(700px 420px at 0% 20%,rgba(212,175,55,.08),transparent 55%),repeating-linear-gradient(45deg,rgba(212,175,55,.035) 0 1px,transparent 1px 30px),repeating-linear-gradient(-45deg,rgba(212,175,55,.035) 0 1px,transparent 1px 30px)!important}
+main,section{background-color:transparent!important;color:#fef9e7}
+header,.site-header{background:rgba(10,10,11,.96)!important;color:#fef9e7!important;border-bottom:2px solid #d4af37!important}
+footer,.site-footer{background:#050506!important;color:#d4b97a!important;border-top:2px solid rgba(212,175,55,.55)!important}
+.hero{background:linear-gradient(135deg,#050506 0%,#0a0a0b 55%,#1a1608 100%)!important;color:#fef9e7!important}
+.hero-visual{background:linear-gradient(160deg,#17171a,#0d0d0f)!important;color:#fef9e7!important;border-inline-start:2px solid rgba(212,175,55,.55)}
+h1,h2,h3,h4{color:#fef9e7!important}
+h1 em,h2 em,.eyebrow{color:#f5b041!important}
+p,li,td,th,label{color:#efe3c2}
+small,.muted,.sub,.lead{color:#d4b97a}
+a{color:#f5b041}
+.navlinks a,.brand{color:#fef9e7!important}
+.navlinks a:hover,footer a:hover{color:#f5b041!important}
+article,.card,.price-card,.service-card,.founder-card,.stat,.panel,.box,details,.faq-item,.testimonial,.offer,.plan,.feature,.step,.city-card,.blog-card,.menu-card,.chef,.calc-card,.result-box,.notice{background:linear-gradient(165deg,#18181b,#101012)!important;color:#fef9e7!important;border:1px solid rgba(212,175,55,.5)!important;box-shadow:0 14px 34px rgba(0,0,0,.5)!important}
+[style*='background:#fff'],[style*='background: #fff'],[style*='background:white'],[style*='background:#f7f2e7'],[style*='background:#fffdf7']{background:#141416!important;color:#fef9e7!important;border-color:rgba(212,175,55,.5)!important}
+table{background:#101012!important;color:#fef9e7!important;border-color:rgba(212,175,55,.45)!important}
+th{background:#1a1608!important;color:#f5b041!important}
+td,th{border-color:rgba(212,175,55,.3)!important}
+input,select,textarea{background:#141416!important;color:#fef9e7!important;border:1px solid rgba(212,175,55,.55)!important}
+input::placeholder,textarea::placeholder{color:#d4b97a}
+.btn-gold,.btn-primary,button[type='submit']{background:linear-gradient(135deg,#f5b041,#d4af37)!important;color:#171106!important;border-color:#d4af37!important;box-shadow:0 12px 28px rgba(212,175,55,.28)!important}
+.btn-ghost,.btn-outline{border-color:rgba(245,176,65,.8)!important;color:#f5b041!important;background:transparent!important}
+.btn-navy{background:#17171a!important;color:#f5b041!important;border:1px solid rgba(212,175,55,.6)!important}
+.btn-wa,.wa-float,a[href*='wa.me'].btn,a[href*='whatsapp'].btn{background:#1faa59!important;color:#fff!important;border-color:#1faa59!important}
+.price,.amount,.chef .price{color:#f5b041!important}
+.langtabs a{color:#d4b97a!important}
+.langtabs a.active{background:linear-gradient(135deg,#f5b041,#d4af37)!important;color:#171106!important}
+.cookie,[class*='cookie']{background:#101012!important;color:#fef9e7!important;border:1px solid rgba(212,175,55,.55)!important}
+::selection{background:#d4af37;color:#0a0a0b}
