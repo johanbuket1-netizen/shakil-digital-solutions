@@ -130,7 +130,7 @@ def stage2():
  for p in FILES:
   s=read(p); old=title_of(s)
   if not old: continue
-  new='Local SEO & Websites in Saudi & UAE | Shakil Digital' if p=='index.html' else shorten_title(old)
+  new={'index.html':'Local SEO & Websites in Saudi & UAE | Shakil Digital','about.html':'About Shakil Digital | Buraydah, Saudi Arabia'}.get(p,shorten_title(old))
   if new==old: continue
   s=re.sub(r'(<title[^>]*>).*?(</title>)',lambda m:m.group(1)+html.escape(new)+m.group(2),s,count=1,flags=re.I|re.S)
   def og(m):
