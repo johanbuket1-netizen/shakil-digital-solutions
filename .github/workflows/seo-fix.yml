@@ -44,11 +44,10 @@ jobs:
           metrics = {}
           for line in out.stdout.splitlines():
               if line.startswith("BEFORE "):
-                  for token in line.split()[1:]:
-                      if "=" in token:
-                          key, value = token.split("=", 1)
-                          if value.isdigit():
-                              metrics[key] = int(value)
+                  tokens = line.split()[1:]
+                  for key, value in zip(tokens[0::2], tokens[1::2]):
+                      if value.isdigit():
+                          metrics[key] = int(value)
           error_keys = ["hreflang_dup_pages", "bad_canonical", "meta_multi",
                         "meta_missing", "meta_dup_values", "titles_gt60",
                         "meta_gt155", "no_return", "bad_target"]
