@@ -1,0 +1,21 @@
+name: SEO audit and fix
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: audit or fix
+        required: true
+        default: audit
+  push:
+    paths:
+      - tools/seo_fix.py
+      - .github/workflows/seo-fix.yml
+permissions:
+  contents: write
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run SEO script
+        run: python3 tools/seo_fix.py "${{ inputs.mode || 'audit' }}"
