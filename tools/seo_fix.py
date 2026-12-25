@@ -142,8 +142,7 @@ def stage2():
   s=re.sub(r'<meta\b[^>]*>',og,s,flags=re.I)
   write(p,s); changed+=1; print('S2',p,len(old),'->',len(new),'|',new)
  print('stage2 changed',changed)
-def ensure_meta(p,s,ms): return s if ms or skip(p,s) else re.sub(r'(</title>)',lambda m:m.group(1)+'
-<meta name="description" content="'+html.escape(shorten_meta(([attr(t,'content') for t in re.findall(r'<meta\b[^>]*>',head(s),re.I) if attr(t,'property').lower()=='og:description'] or [title_of(s)+' — Shakil Digital: local SEO, websites and WhatsApp ordering in Saudi Arabia & UAE.'])[0]),quote=True)+'">',s,count=1,flags=re.I)
+def ensure_meta(p,s,ms): return s if ms or skip(p,s) else re.sub(r'(</title>)',lambda m:m.group(1)+'<meta name="description" content="'+html.escape(shorten_meta(([attr(t,'content') for t in re.findall(r'<meta\b[^>]*>',head(s),re.I) if attr(t,'property').lower()=='og:description'] or [title_of(s)+' — Shakil Digital: local SEO, websites and WhatsApp ordering in Saudi Arabia & UAE.'])[0]),quote=True)+'">',s,count=1,flags=re.I)
 def shorten_meta(m):
  m=re.sub(r'\s+',' ',m).strip()
  if len(m)<=155: return m
