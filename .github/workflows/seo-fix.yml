@@ -28,50 +28,51 @@ jobs:
           git add -A
           git diff --cached --quiet || git commit -m "SEO fixes: canonical/hreflang/meta/JSON-LD/sitemap/robots"
           git push || true
-      # Audit gate: known warnings/opportunities never fail the run.
-      # Only real errors fail: duplicate hreflang, missing/duplicate
-      # canonical, and missing/duplicate/empty title or meta description.
+      # Gate: known warnings/opportunities (duplicate footer H2, heading
+      # order, security-headers note) only warn. Real errors fail:
+      # duplicate hreflang, bad canonical, title/meta problems.
       - name: SEO audit gate (warnings do not fail)
         run: |
           python3 - <<'PY'
-          import collections, pathlib, re, sys
-          errors, warnings = [], []
-          for name in ["index.html", "ar/index.html", "audit/index.html"]:
-              path = pathlib.Path(name)
-              if not path.exists():
-                  errors.append(f"{name}: page missing")
-                  continue
+          import collections, pathlib, re, subprocess, sys
+          out = subprocess.run([sys.executable, "tools/seo_fix.py", "audit"],
+                               capture_output=True, text=True)
+          print(out.stdout, end="")
+          if out.returncode:
+              print(out.stderr)
+              sys.exit(out.returncode)
+          metrics = {}
+          for line in out.stdout.splitlines():
+              if line.startswith("BEFORE "):
+                  for token in line.split()[1:]:
+                      if "=" in token:
+                          key, value = token.split("=", 1)
+                          if value.isdigit():
+                              metrics[key] = int(value)
+          error_keys = ["hreflang_dup_pages", "bad_canonical", "meta_multi",
+                        "meta_missing", "meta_dup_values", "titles_gt60",
+                        "meta_gt155", "no_return", "bad_target"]
+          errors = [f"{k}={metrics[k]}" for k in error_keys if metrics.get(k)]
+          errors += [f"missing audit metric: {k}" for k in error_keys if k not in metrics]
+          warnings = []
+          if metrics.get("heading_issues"):
+              warnings.append(f"heading order issues={metrics['heading_issues']} (opportunity)")
+          if metrics.get("img_no_size"):
+              warnings.append(f"images without size={metrics['img_no_size']} (opportunity)")
+          dup_h2_pages = 0
+          for path in pathlib.Path(".").rglob("*.html"):
               html = path.read_text(encoding="utf-8", errors="ignore")
-              titles = re.findall(r"<title[^>]*>(.*?)</title>", html, re.I | re.S)
-              if len(titles) != 1 or not titles[0].strip():
-                  errors.append(f"{name}: expected exactly one non-empty <title>, found {len(titles)}")
-              metas = [t for t in re.findall(r"<meta\\b[^>]*>", html, re.I)
-                       if re.search(r'name=["\']description["\']', t, re.I)]
-              contents = [m.group(1).strip() for t in metas
-                          if (m := re.search(r'content=["\']([^"\']*)', t, re.I))]
-              if len(metas) != 1 or not contents or not contents[0]:
-                  errors.append(f"{name}: expected exactly one non-empty meta description, found {len(metas)}")
-              canonicals = [t for t in re.findall(r"<link\\b[^>]*>", html, re.I)
-                            if re.search(r'rel=["\']canonical["\']', t, re.I)]
-              if len(canonicals) != 1:
-                  errors.append(f"{name}: expected exactly one canonical link, found {len(canonicals)}")
-              langs = [x.lower() for x in re.findall(r'hreflang=["\']([^"\']+)', html, re.I)]
-              dup_langs = [k for k, c in collections.Counter(langs).items() if c > 1]
-              if dup_langs:
-                  errors.append(f"{name}: duplicate hreflang value(s): {', '.join(dup_langs)}")
-              h2 = [re.sub(r"<[^>]+>", "", x).strip().lower()
-                    for x in re.findall(r"<h2[^>]*>(.*?)</h2>", html, re.I | re.S)]
-              dup_h2 = [k for k, c in collections.Counter(h2).items() if k and c > 1]
-              if dup_h2:
-                  warnings.append(f"{name}: duplicate H2 (known footer/opportunity): {', '.join(dup_h2)}")
-              levels = [int(x) for x in re.findall(r"<h([1-6])\\b", html, re.I)]
-              if any(b > a + 1 for a, b in zip(levels, levels[1:])):
-                  warnings.append(f"{name}: heading order skips a level (opportunity)")
-          warnings.append("Security headers: note/opportunity only on GitHub Pages; not a failure")
+              h2 = [re.sub("<[^>]+>", "", x).strip().lower()
+                    for x in re.findall("<h2[^>]*>(.*?)</h2>", html, re.I | re.S)]
+              if any(text and count > 1 for text, count in collections.Counter(h2).items()):
+                  dup_h2_pages += 1
+          if dup_h2_pages:
+              warnings.append(f"duplicate H2 on {dup_h2_pages} page(s) (known footer/opportunity)")
+          warnings.append("security headers: note/opportunity only on GitHub Pages")
           for warning in warnings:
               print(f"::warning::{warning}")
           for error in errors:
-              print(f"::error::{error}")
+              print(f"::error::SEO audit error: {error}")
           print(f"SEO audit gate: {len(errors)} error(s), {len(warnings)} warning(s)")
           sys.exit(1 if errors else 0)
           PY
