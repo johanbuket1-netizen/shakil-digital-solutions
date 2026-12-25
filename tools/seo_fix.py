@@ -170,7 +170,7 @@ def set_meta(s,new):
  return re.sub(r'<meta\b[^>]*>',repl,s,flags=re.I)
 def img_dims(path):
  try:
-  b=open(path,'rb').read(65536)
+  b=__import__('base64').b64decode(path.split(',',1)[1][:100000]) if path.startswith('data:') else open(path,'rb').read(65536)
  except Exception: return None
  if b[:8]==b'\x89PNG\r\n\x1a\n' and len(b)>24: return struct.unpack('>II',b[16:24])
  if b[:6] in (b'GIF87a',b'GIF89a'): return struct.unpack('<HH',b[6:10])
@@ -182,7 +182,7 @@ def img_dims(path):
    if marker in (0xc0,0xc1,0xc2): return struct.unpack('>HH',b[i+7:i+11])[::-1]
    if marker in (0xd8,0xd9) or 0xd0<=marker<=0xd7: i+=2; continue
    i+=2+struct.unpack('>H',b[i+2:i+4])[0]
- if b[:4]==b'RIFF' and b[8:12]==b'WEBP' and b[12:16]==b'VP8X': return (1+int.from_bytes(b[24:27],'little'),1+int.from_bytes(b[27:30],'little'))
+ if b[:4]==b'RIFF' and b[8:12]==b'WEBP': return (1+int.from_bytes(b[24:27],'little'),1+int.from_bytes(b[27:30],'little')) if b[12:16]==b'VP8X' else (struct.unpack('<H',b[26:28])[0]&0x3fff,struct.unpack('<H',b[28:30])[0]&0x3fff) if b[12:16]==b'VP8 ' else (1+(b[21]|(b[22]&0x3f)<<8),1+((b[22]>>6)|(b[23]<<2)|((b[24]&0xf)<<10))) if b[12:16]==b'VP8L' else None
  if path.lower().endswith('.svg'):
   t=b.decode('utf-8','ignore'); m=re.search(r'viewBox\s*=\s*"[\d.\- ]+?([\d.]+)\s+([\d.]+)"',t)
   if m: return (round(float(m.group(1))),round(float(m.group(2))))
@@ -197,8 +197,8 @@ def stage3():
    tag=m.group(0)
    if attr(tag,'width') and attr(tag,'height'): return tag
    src=unquote(attr(tag,'src')).split('?')[0]
-   local=src[len(BASE):] if src.startswith(BASE) else os.path.normpath(os.path.join(os.path.dirname(p),src)) if not re.match(r'https?://',src) else ''
-   dims=img_dims(local) if local and os.path.exists(local) else None
+   local=src if src.startswith('data:') else src[len(BASE):] if src.startswith(BASE) else os.path.normpath(os.path.join(os.path.dirname(p),src)) if not re.match(r'https?://',src) else ''
+   dims=img_dims(local) if local and (local.startswith('data:') or os.path.exists(local)) else None
    if not dims: print('S3 img unknown size',p,src); return tag
    add=''
    if not attr(tag,'width'): add+=' width="%d"'%dims[0]
