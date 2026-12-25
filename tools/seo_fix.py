@@ -43,7 +43,7 @@ def audit(label):
  for p,s in d.items():
   seq=[int(x) for x in re.findall(r'<h([1-6])\b',s,re.I)]
   if any(seq[i]>seq[i-1]+1 for i in range(1,len(seq))) or seq.count(1)!=1: hs.append((p,seq.count(1),seq[:14]))
- print(label,'files',len(FILES),'hreflang_dup_pages',dup,'bad_canonical',badcan,'no_return',noreturn,'bad_target',badtarget,'meta_multi',sum(1 for s in d.values() if len(metas(s))>1),'titles_gt60',len(titles),'meta_gt155',sum(1 for n,_,_ in ms if n>155),'meta_dup_values',sum(1 for v in mc.values() if v>1),'img_no_size',imgs,'heading_issues',len(hs),'gsc_files',sum('google-site-verification' in s for s in d.values()),'gtm_occ',sum(s.count('GTM-') for s in d.values()))
+ print(label,'files',len(FILES),'hreflang_dup_pages',dup,'bad_canonical',badcan,'no_return',noreturn,'bad_target',badtarget,'meta_multi',sum(1 for s in d.values() if len(metas(s))>1),'meta_missing',sum(1 for p,s in d.items() if not skip(p,s) and not metas(s)),'titles_gt60',len(titles),'meta_gt155',sum(1 for n,_,_ in ms if n>155),'meta_dup_values',sum(1 for v in mc.values() if v>1),'img_no_size',imgs,'heading_issues',len(hs),'gsc_files',sum('google-site-verification' in s for s in d.values()),'gtm_occ',sum(s.count('GTM-') for s in d.values()))
  return d,titles,ms,mc,hs
 # ---------- stage 1: hreflang / canonical / duplicate meta ----------
 def stage1():
@@ -142,7 +142,8 @@ def stage2():
   s=re.sub(r'<meta\b[^>]*>',og,s,flags=re.I)
   write(p,s); changed+=1; print('S2',p,len(old),'->',len(new),'|',new)
  print('stage2 changed',changed)
-# ---------- stage 3: meta length/dup + image size ----------
+def ensure_meta(p,s,ms): return s if ms or skip(p,s) else re.sub(r'(</title>)',lambda m:m.group(1)+'
+<meta name="description" content="'+html.escape(shorten_meta(([attr(t,'content') for t in re.findall(r'<meta\b[^>]*>',head(s),re.I) if attr(t,'property').lower()=='og:description'] or [title_of(s)+' — Shakil Digital: local SEO, websites and WhatsApp ordering in Saudi Arabia & UAE.'])[0]),quote=True)+'">',s,count=1,flags=re.I)
 def shorten_meta(m):
  m=re.sub(r'\s+',' ',m).strip()
  if len(m)<=155: return m
@@ -190,7 +191,7 @@ def img_dims(path):
 def stage3():
  changed=0
  for p in FILES:
-  s=read(p); orig=s; ms=metas(s)
+  s=read(p); orig=s; s=ensure_meta(p,s,metas(s)); ms=metas(s)
   if ms and len(ms[0])>155:
    new=shorten_meta(ms[0]); s=set_meta(s,new); print('S3 meta',p,len(ms[0]),'->',len(new))
   def img(m):
