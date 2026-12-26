@@ -65,7 +65,7 @@ for dp, dns, fns in os.walk('.'):
         if fn.lower().endswith('.pdf'):
             raw = open(os.path.join(dp, fn), 'rb').read()
             txt = raw.decode('latin-1', 'ignore')
-            for m in re.finditer(r'stream\r?\n(.*?)\r?\nendstream', raw, re.S):
+            for m in re.finditer(rb'stream\r?\n(.*?)\r?\nendstream', raw, re.S):
                 try:
                     txt += zlib.decompress(m.group(1)).decode('latin-1', 'ignore')
                 except Exception:
