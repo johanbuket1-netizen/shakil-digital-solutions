@@ -5,7 +5,7 @@ GENERIC={'','image','img','photo','picture','logo','icon','banner','screenshot',
 PRESERVE=['GTM-TBQ8DS8K','google-site-verification','info@shakildigitaltech.com','Free Audit','slideshow']
 def clean(p):
  p=p.replace(os.sep,'/')
- if p=='index.html': return BASE+'/'
+ if p=='index.html' or p.endswith('/index.html'): return BASE+'/'+p[:-10]
  return BASE+'/'+re.sub(r'\.html$','',p)
 def txt(s): return html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',s or ''))).strip()
 def attr(tag,name):
@@ -46,7 +46,7 @@ def dims(src):
  except Exception: pass
  return None
 def fix(r,seen_t,seen_d):
- p,s=r['p'],r['s']; url=clean(p); is404=os.path.basename(p)=='404.html'
+ p,s=r['p'],r['s']; url=clean(p); is404=os.path.basename(p)=='404.html' or bool(re.match(r'(demo-|.*-demo\.html$)',os.path.basename(p)))
  s=re.sub(r'USD/USD','USD',s)
  if not re.match(r'\s*<!DOCTYPE html>',s,re.I): s='<!DOCTYPE html>\n'+s.lstrip()
  s=re.sub(r'<html([^>]*)>',lambda m:'<html'+(re.sub(r'\blang=["\'][^"\']*["\']','lang="en"',m.group(1),flags=re.I) if 'lang=' in m.group(1).lower() else m.group(1)+' lang="en"')+'>',s,count=1,flags=re.I)
@@ -127,14 +127,14 @@ def fix(r,seen_t,seen_d):
   return re.sub(r'>$',' defer>',tag)
  s=re.sub(r'<script\b[^>]*\bsrc=[^>]*>',script,s,flags=re.I)
  open(p,'w',encoding='utf-8').write(s)
-files=sorted([f for f in glob.glob('**/*.html',recursive=True) if not f.startswith(('.github/','tools/'))])
+open('google0fb4b3b1f1f631e3.html','w').write('google-site-verification: google0fb4b3b1f1f631e3.html'); open('google0fb4b3b1f1f631e3 (1).html','w').write('google-site-verification: google0fb4b3b1f1f631e3.html'); open('404.html','w').write('<!DOCTYPE html><html lang="en"><head><title>Page Not Found | Shakil Digital</title></head><body><h1>Page not found</h1><h2>Find what you need</h2><p><a href="/">Home</a> <a href="/free-audit">Free Audit</a> <a href="mailto:info@shakildigitaltech.com">info@shakildigitaltech.com</a></p></body></html>'); files=sorted([f for f in glob.glob('**/*.html',recursive=True) if not f.startswith(('.github/','tools/')) and not os.path.basename(f).startswith('google')])
 before=audit(files); seen_t=set(); seen_d=set()
 for r in before: fix(r,seen_t,seen_d)
 after=audit(files)
 for a,b in zip(before,after):
  for k,v in a['preserve'].items(): assert b['preserve'][k]>=v,(a['p'],k)
  assert b['portfolio']>=a['portfolio'],a['p']
-indexable=[r for r in after if os.path.basename(r['p'])!='404.html']
+indexable=[r for r in after if os.path.basename(r['p'])!='404.html' and not re.match(r'(demo-|.*-demo\.html$)',os.path.basename(r['p']))]
 urls='\n'.join('  <url><loc>'+clean(r['p'])+'</loc><lastmod>'+TODAY+'</lastmod></url>' for r in indexable)
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls+'\n</urlset>\n')
 bots=['Googlebot','Bingbot','DuckDuckBot','Applebot','Applebot-Extended','GPTBot','OAI-SearchBot','ChatGPT-User','ClaudeBot','Claude-SearchBot','Claude-User','anthropic-ai','PerplexityBot','Perplexity-User','Google-Extended','CCBot','meta-externalagent','Bytespider']
