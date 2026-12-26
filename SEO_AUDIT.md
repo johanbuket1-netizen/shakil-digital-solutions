@@ -9,7 +9,7 @@ Scope: every HTML page in the repository (42 pages). Canonical/sitemap/internal 
 | Missing/duplicate titles | 0 | 0 |
 | Missing/duplicate meta descriptions | 1 | 0 |
 | Pages without exactly one H1 | 0 | 0 |
-| Skipped heading levels | 2 | 2 |
+| Skipped heading levels | 2 | 0 |
 | Images | 69 | 69 |
 | Images missing/generic alt | 0 | 0 |
 | Images missing width/height | 1 | 1 |
@@ -30,7 +30,7 @@ Scope: every HTML page in the repository (42 pages). Canonical/sitemap/internal 
 |---|---|---|---:|---|---:|---:|
 | 404.html | https://shakildigitaltech.com/404 | Page Not Found / Shakil Digital | 1 | H1,H2 | 0/0 | 5 |
 | about.html | https://shakildigitaltech.com/about | About Shakil Digital / Buraydah, Saudi Arabia | 1 | H1,H2,H3,H3,H3,H3,H2,H2,H2,H3,H3,H3,H2,H2 | 3/0 | 19 |
-| academy/course.html | https://shakildigitaltech.com/academy/course | Course Details — Shakil Digital Academy | 1 | H1,H3,H3,H3,H3,H3,H3,H2,H3,H3,H3,H2,H3,H3 | 1/0 | 3 |
+| academy/course.html | https://shakildigitaltech.com/academy/course | Course Details — Shakil Digital Academy | 1 | H1,H2,H3,H3,H3,H3,H3,H2,H3,H3,H3,H2,H3,H3 | 1/0 | 3 |
 | academy/index.html | https://shakildigitaltech.com/academy/ | Shakil Digital Academy — Learn Website Making & SEO Online | 1 | H1,H2,H3,H3,H3,H3,H3,H3,H2,H3,H3,H3,H2,H3 | 1/0 | 3 |
 | academy/privacy-terms.html | https://shakildigitaltech.com/academy/privacy-terms | Privacy & Terms — Shakil Digital Academy | 1 | H1,H2,H2,H2,H2,H2,H2 | 1/0 | 3 |
 | academy/register.html | https://shakildigitaltech.com/academy/register | Register — Shakil Digital Academy | 1 | H1,H2,H3,H3,H3,H2,H3,H3,H3 | 1/0 | 3 |
@@ -48,7 +48,7 @@ Scope: every HTML page in the repository (42 pages). Canonical/sitemap/internal 
 | demo-cafe-website.html | https://shakildigitaltech.com/demo-cafe-website | Saffron Cup Cafe (Sample) — Sample Demo Cafe Website | 1 | H1,H2,H2,H2,H3,H3,H3,H2,H3,H3 | 2/0 | 18 |
 | demo-restaurant-website.html | https://shakildigitaltech.com/demo-restaurant-website | Olive Grill Restaurant (Sample) — Sample Demo Cafe Website | 1 | H1,H2,H2,H2,H3,H3,H3,H2,H3,H3 | 2/0 | 18 |
 | demo-sheets-dashboard.html | https://shakildigitaltech.com/demo-sheets-dashboard | Cafe Sheets Dashboard (Sample) — Sample Demo Cafe Website | 1 | H1,H2,H2,H2,H3,H3,H3,H2,H3,H3 | 2/0 | 18 |
-| demos.html | https://shakildigitaltech.com/demos | Demo Projects & Sample Work / Shakil Digital | 1 | H1,H3,H3,H3,H3,H2,H3,H3,H3,H2,H3,H3 | 2/0 | 21 |
+| demos.html | https://shakildigitaltech.com/demos | Demo Projects & Sample Work / Shakil Digital | 1 | H1,H2,H3,H3,H3,H2,H3,H3,H3,H2,H3,H3 | 2/0 | 21 |
 | free-audit.html | https://shakildigitaltech.com/free-audit | Free Google Audit for Restaurants & Cafes / Shakil Digital | 1 | H1,H2,H2,H3,H3,H3,H3,H3,H3,H2,H2,H2,H3,H3 | 2/0 | 22 |
 | hvac-maintenance-sheets.html | https://shakildigitaltech.com/hvac-maintenance-sheets | HVAC & Maintenance Automated Google Sheets / Shakil Digital | 1 | H1,H2,H2,H3,H2 | 0/0 | 8 |
 | index.html | https://shakildigitaltech.com/ | Local SEO & Websites in Saudi & UAE / Shakil Digital | 1 | H1,H2,H3,H3,H3,H3,H2,H3,H3,H3,H2,H3,H3,H3 | 4/0 | 28 |
