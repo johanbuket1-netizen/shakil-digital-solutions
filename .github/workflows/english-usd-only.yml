@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Remove Arabic/Urdu pages, convert prices to USD, fix canonicals and sitemap
-        run: python3 tools/english_usd_only.py && python3 tools/polish.py && python3 tools/deep_grep.py
+        run: python3 tools/english_usd_only.py && python3 tools/polish.py && python3 tools/deep_grep.py && python3 tools/fix2.py
       - name: Commit cleanup
         run: |
           git config user.name 'github-actions[bot]'
