@@ -2,7 +2,7 @@ import os, re
 for dp, dns, fns in os.walk('.'):
     dns[:] = [d for d in dns if d not in ('.git', '.github', 'tools')]
     for fn in fns:
-        if not fn.endswith(('.html', '.md', '.txt')):
+        if not fn.endswith(('.html', '.md', '.txt', '.js', '.json', '.xml', '.css')):
             continue
         p = os.path.join(dp, fn)
         s = open(p, encoding='utf-8').read()
@@ -14,7 +14,7 @@ for dp, dns, fns in os.walk('.'):
                      ('Arabic or Urdu', 'English'), ('Urdu or Arabic', 'English'),
                      ('USD \u2014 USD \u2014', 'USD \u2014'), ('USD \u2014 USD', 'USD'),
                      ('in USD \u2014 USD', 'in USD'), ('| |', '|'), ('\u2014 .', ''),
-                     ('English / English', 'English'), ('English \u00b7 English', 'English')]:
+                     ('johanbuket1@gmail.com', 'info@shakildigitaltech.com'), ('johanbuket1%40gmail.com', 'info%40shakildigitaltech.com'), ('English / English', 'English'), ('English \u00b7 English', 'English')]:
             s = s.replace(a, b)
         s = re.sub(r'([a-z])(\$\d)', r'\1 \2', s)
         s = re.sub(r'(\$[\d,]+)([a-z])', r'\1 \2', s)
