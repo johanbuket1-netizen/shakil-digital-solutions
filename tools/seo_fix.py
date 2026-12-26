@@ -1,6 +1,6 @@
 import os,re,glob,html,collections,sys,subprocess,struct
 from urllib.parse import urljoin,unquote
-BASE='https://johanbuket1-netizen.github.io/shakil-digital-solutions/'
+BASE='https://shakildigitaltech.com/'
 MODE=sys.argv[1] if len(sys.argv)>1 else 'audit'
 FILES=sorted(p for p in glob.glob('**/*.html',recursive=True) if not p.startswith('tools/'))
 def read(p): return open(p,encoding='utf-8',errors='ignore').read()
