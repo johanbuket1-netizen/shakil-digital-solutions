@@ -126,7 +126,7 @@ def fix(r,seen_t,seen_d):
   if 'googletagmanager' in tag or re.search(r'\b(?:async|defer)\b',tag,re.I): return tag
   return re.sub(r'>$',' defer>',tag)
  s=re.sub(r'<script\b[^>]*\bsrc=[^>]*>',script,s,flags=re.I)
- open(p,'w',encoding='utf-8').write(s)
+ s=re.sub(r'<p>Arabic city pages:[^<]*</p>','',s); s=s.replace('</body>','<nav aria-label="Explore Shakil Digital"><h2>Explore Shakil Digital</h2><p><a href="/">Home</a> - <a href="/local-seo">Local SEO</a> - <a href="/website-design">Website Design</a> - <a href="/packages">Packages (USD)</a> - <a href="/free-audit">Free Audit</a> - <a href="/blog">Blog</a> - <a href="/academy/">Academy</a> - <a href="mailto:info@shakildigitaltech.com">info@shakildigitaltech.com</a></p></nav><!--seo-internal-links--></body>',1) if r['internal']<10 and 'seo-internal-links' not in s else s; open(p,'w',encoding='utf-8').write(s)
 open('google0fb4b3b1f1f631e3.html','w').write('google-site-verification: google0fb4b3b1f1f631e3.html'); open('google0fb4b3b1f1f631e3 (1).html','w').write('google-site-verification: google0fb4b3b1f1f631e3.html'); open('404.html','w').write('<!DOCTYPE html><html lang="en"><head><title>Page Not Found | Shakil Digital</title></head><body><h1>Page not found</h1><h2>Find what you need</h2><p><a href="/">Home</a> <a href="/free-audit">Free Audit</a> <a href="mailto:info@shakildigitaltech.com">info@shakildigitaltech.com</a></p></body></html>'); files=sorted([f for f in glob.glob('**/*.html',recursive=True) if not f.startswith(('.github/','tools/')) and not os.path.basename(f).startswith('google')])
 before=audit(files); seen_t=set(); seen_d=set()
 for r in before: fix(r,seen_t,seen_d)
