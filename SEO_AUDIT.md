@@ -1,36 +1,37 @@
 # SEO foundation audit - 2026-12-26
 
-Scope: every HTML page in the repository (44 pages). Canonical/sitemap/internal links use clean HTTPS URLs (no .html). English (lang=en), USD, Free Audit, slideshow, info@shakildigitaltech.com, GTM and Search Console meta preserved (asserted in script). No rankings, traffic or Core Web Vitals scores are claimed here; measure CWV in PageSpeed Insights/Search Console after deploy.
+Scope: every HTML page in the repository (42 pages). Canonical/sitemap/internal links use clean HTTPS URLs (no .html). English (lang=en), USD, Free Audit, slideshow, info@shakildigitaltech.com, GTM and Search Console meta preserved (asserted in script). No rankings, traffic or Core Web Vitals scores are claimed here; measure CWV in PageSpeed Insights/Search Console after deploy.
 
 | Check | Before | After |
 |---|---:|---:|
-| Pages checked | 44 | 44 |
-| Pages without exactly one canonical | 1 | 1 |
-| Missing/duplicate titles | 1 | 1 |
-| Missing/duplicate meta descriptions | 5 | 1 |
-| Pages without exactly one H1 | 1 | 1 |
+| Pages checked | 42 | 42 |
+| Pages without exactly one canonical | 1 | 0 |
+| Missing/duplicate titles | 0 | 0 |
+| Missing/duplicate meta descriptions | 1 | 0 |
+| Pages without exactly one H1 | 0 | 0 |
 | Skipped heading levels | 2 | 2 |
-| Images | 73 | 73 |
+| Images | 69 | 69 |
 | Images missing/generic alt | 0 | 0 |
 | Images missing width/height | 1 | 1 |
-| Lazy-loaded images | 0 | 3 |
-| Internal .html links | 795 | 0 |
+| Lazy-loaded images | 3 | 3 |
+| Internal .html links | 0 | 0 |
 | Internal http:// links | 0 | 0 |
-| Pages missing Open Graph title | 13 | 1 |
-| Pages missing robots meta | 44 | 1 |
-| Pages not lang=en | 1 | 1 |
-| Pages missing viewport | 5 | 1 |
-| Pages charset not first in head | 33 | 1 |
-| SAR/AED/Arabic mentions (review) | 82 | 76 |
+| Pages missing Open Graph title | 1 | 0 |
+| Pages missing robots meta | 1 | 0 |
+| Pages not lang=en | 0 | 0 |
+| Pages missing viewport | 1 | 0 |
+| Pages charset not first in head | 1 | 0 |
+| SAR/AED/Arabic mentions (review) | 75 | 75 |
 | Portfolio download links | 0 | 0 |
 
 ## Per page (after)
 
 | Page | Canonical | Title | H1 | Headings | Images/bad alt | Internal links |
 |---|---|---|---:|---|---:|---:|
+| 404.html | https://shakildigitaltech.com/404 | Page Not Found / Shakil Digital | 1 | H1,H2 | 0/0 | 5 |
 | about.html | https://shakildigitaltech.com/about | About Shakil Digital / Buraydah, Saudi Arabia | 1 | H1,H2,H3,H3,H3,H3,H2,H2,H2,H3,H3,H3,H2,H2 | 3/0 | 19 |
 | academy/course.html | https://shakildigitaltech.com/academy/course | Course Details — Shakil Digital Academy | 1 | H1,H3,H3,H3,H3,H3,H3,H2,H3,H3,H3,H2,H3,H3 | 1/0 | 3 |
-| academy/index.html | https://shakildigitaltech.com/academy/index | Shakil Digital Academy — Learn Website Making & SEO Online | 1 | H1,H2,H3,H3,H3,H3,H3,H3,H2,H3,H3,H3,H2,H3 | 1/0 | 3 |
+| academy/index.html | https://shakildigitaltech.com/academy/ | Shakil Digital Academy — Learn Website Making & SEO Online | 1 | H1,H2,H3,H3,H3,H3,H3,H3,H2,H3,H3,H3,H2,H3 | 1/0 | 3 |
 | academy/privacy-terms.html | https://shakildigitaltech.com/academy/privacy-terms | Privacy & Terms — Shakil Digital Academy | 1 | H1,H2,H2,H2,H2,H2,H2 | 1/0 | 3 |
 | academy/register.html | https://shakildigitaltech.com/academy/register | Register — Shakil Digital Academy | 1 | H1,H2,H3,H3,H3,H2,H3,H3,H3 | 1/0 | 3 |
 | articles.html | https://shakildigitaltech.com/articles | 5+ Years Experience Articles & Practical Guides | 1 | H1,H2,H3,H2,H3,H2,H3 | 0/0 | 9 |
@@ -49,9 +50,6 @@ Scope: every HTML page in the repository (44 pages). Canonical/sitemap/internal 
 | demo-sheets-dashboard.html | https://shakildigitaltech.com/demo-sheets-dashboard | Cafe Sheets Dashboard (Sample) — Sample Demo Cafe Website | 1 | H1,H2,H2,H2,H3,H3,H3,H2,H3,H3 | 2/0 | 18 |
 | demos.html | https://shakildigitaltech.com/demos | Demo Projects & Sample Work / Shakil Digital | 1 | H1,H3,H3,H3,H3,H2,H3,H3,H3,H2,H3,H3 | 2/0 | 21 |
 | free-audit.html | https://shakildigitaltech.com/free-audit | Free Google Audit for Restaurants & Cafes / Shakil Digital | 1 | H1,H2,H2,H3,H3,H3,H3,H3,H3,H2,H2,H2,H3,H3 | 2/0 | 22 |
-| google-maps-case-study.html | https://shakildigitaltech.com/google-maps-case-study | Google Maps Sample Case Study: Basics Fix / Shakil Digital | 1 | H1,H2,H3,H3,H3,H2,H3,H3 | 2/0 | 17 |
-| google-sheets-automation.html | https://shakildigitaltech.com/google-sheets-automation | Google Sheets Automation for Restaurants / Shakil Digital | 1 | H1,H2,H3,H3,H3,H3,H2,H2,H2,H3,H3,H3,H3,H3 | 2/0 | 22 |
-| google0fb4b3b1f1f631e3 (1).html | https://shakildigitaltech.com/google0fb4b3b1f1f631e3 (1) |  | 0 |  | 0/0 | 0 |
 | hvac-maintenance-sheets.html | https://shakildigitaltech.com/hvac-maintenance-sheets | HVAC & Maintenance Automated Google Sheets / Shakil Digital | 1 | H1,H2,H2,H3,H2 | 0/0 | 8 |
 | index.html | https://shakildigitaltech.com/ | Local SEO & Websites in Saudi & UAE / Shakil Digital | 1 | H1,H2,H3,H3,H3,H3,H2,H3,H3,H3,H2,H3,H3,H3 | 4/0 | 28 |
 | links.html | https://shakildigitaltech.com/links | Muhammad Shakil — All Links / Shakil Digital | 1 | H1 | 2/0 | 5 |
