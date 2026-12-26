@@ -21,7 +21,7 @@ Scope: every HTML page in the repository (42 pages). Canonical/sitemap/internal 
 | Pages not lang=en | 0 | 0 |
 | Pages missing viewport | 1 | 0 |
 | Pages charset not first in head | 1 | 0 |
-| SAR/AED/Arabic mentions (review) | 73 | 106 |
+| SAR/AED/Arabic mentions (review) | 106 | 106 |
 | Portfolio download links | 0 | 0 |
 
 ## Per page (after)
