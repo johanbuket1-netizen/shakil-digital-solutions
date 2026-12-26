@@ -2,7 +2,7 @@ import os,re,html,glob,datetime,collections
 BASE='https://shakildigitaltech.com'
 TODAY=datetime.date.today().isoformat()
 GENERIC={'','image','img','photo','picture','logo','icon','banner','screenshot','untitled'}
-PRESERVE=['GTM-TBQ8DS8K','google-site-verification','info@shakildigitaltech.com','Free Audit','slideshow','USD']
+PRESERVE=['GTM-TBQ8DS8K','google-site-verification','info@shakildigitaltech.com','Free Audit','slideshow']
 def clean(p):
  p=p.replace(os.sep,'/')
  if p=='index.html': return BASE+'/'
