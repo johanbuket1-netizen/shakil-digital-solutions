@@ -51,13 +51,13 @@ def fix(r,seen_t,seen_d):
  if not re.match(r'\s*<!DOCTYPE html>',s,re.I): s='<!DOCTYPE html>\n'+s.lstrip()
  s=re.sub(r'<html([^>]*)>',lambda m:'<html'+(re.sub(r'\blang=["\'][^"\']*["\']','lang="en"',m.group(1),flags=re.I) if 'lang=' in m.group(1).lower() else m.group(1)+' lang="en"')+'>',s,count=1,flags=re.I)
  # headings: first H1, demote extras, never skip a level
- state={'prev':0,'h1':False}
+ state={'prev':0,'h1':False,'stack':[]}
  def head(m):
-  lvl=int(m.group(2))
+  lvl=(state['stack'].pop() if '/' in m.group(1) and state['stack'] else int(m.group(2)))
   if not state['h1']: lvl=1; state['h1']=True
-  elif lvl==1: lvl=2
+  elif lvl==1 and '/' not in m.group(1): lvl=2
   lvl=min(lvl,state['prev']+1) if state['prev'] else lvl
-  state['prev']=lvl
+  state['prev']=lvl; state['stack'].append(lvl) if '/' not in m.group(1) else None
   return m.group(1)+str(lvl)+m.group(3)
  s=re.sub(r'(</?h)([1-6])(\b[^>]*>)',head,s,flags=re.I)
  h1=txt((re.search(r'<h1[^>]*>(.*?)</h1>',s,re.I|re.S) or [None,''])[1])
