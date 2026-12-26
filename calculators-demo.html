@@ -4,289 +4,289 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Live Pricing Calculators Showcase | Shakil Digital</title>
-<link rel="canonical" href="https://johanbuket1-netizen.github.io/shakil-digital-solutions/calculators-demo.html">
+<link rel="canonical" href="https://shakildigitaltech.com/calculators-demo.html">
 <meta name="description" content="Live Pricing Calculators Showcase | Shakil Digital — Shakil Digital: local SEO, websites and WhatsApp ordering in Saudi Arabia &amp; UAE.">
 <style>
-  :root {
-    --bg: #071324;
-    --card: #0d213d;
-    --border: #1b3a63;
-    --cyan: #00e5ff;
-    --blue: #2979ff;
-    --text: #f0f6fc;
-    --muted: #94a3b8;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-  body { background: var(--bg); color: var(--text); line-height: 1.6; }
-  header {
-    background: rgba(7, 19, 36, 0.95);
-    border-bottom: 1px solid var(--border);
-    padding: 16px 6%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-  .brand { font-weight: 800; font-size: 1.1rem; letter-spacing: 0.5px; color: var(--text); text-decoration: none; }
-  .brand span { color: var(--cyan); }
-  .back-btn {
-    color: var(--cyan);
-    text-decoration: none;
-    border: 1px solid var(--cyan);
-    padding: 7px 14px;
-    border-radius: 6px;
-    font-size: 0.88rem;
-    font-weight: 600;
-  }
-  .back-btn:hover { background: var(--cyan); color: #04101f; }
-  .hero { text-align: center; padding: 50px 6% 30px; max-width: 850px; margin: auto; }
-  .badge {
-    display: inline-block;
-    background: rgba(0, 229, 255, 0.12);
-    color: var(--cyan);
-    border: 1px solid rgba(0, 229, 255, 0.35);
-    padding: 5px 14px;
-    border-radius: 20px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    margin-bottom: 14px;
-  }
-  h1 { font-size: 2.1rem; margin-bottom: 12px; }
-  h1 span { color: var(--cyan); }
-  .hero p { color: var(--muted); font-size: 1rem; }
+ :root {
+ --bg: #071324;
+ --card: #0d213d;
+ --border: #1b3a63;
+ --cyan: #00e5ff;
+ --blue: #2979ff;
+ --text: #f0f6fc;
+ --muted: #94a3b8;
+ }
+ * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+ body { background: var(--bg); color: var(--text); line-height: 1.6; }
+ header {
+ background: rgba(7, 19, 36, 0.95);
+ border-bottom: 1px solid var(--border);
+ padding: 16px 6%;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ position: sticky;
+ top: 0;
+ z-index: 100;
+ }
+ .brand { font-weight: 800; font-size: 1.1rem; letter-spacing: 0.5px; color: var(--text); text-decoration: none; }
+ .brand span { color: var(--cyan); }
+ .back-btn {
+ color: var(--cyan);
+ text-decoration: none;
+ border: 1px solid var(--cyan);
+ padding: 7px 14px;
+ border-radius: 6px;
+ font-size: 0.88rem;
+ font-weight: 600;
+ }
+ .back-btn:hover { background: var(--cyan); color: #04101f; }
+ .hero { text-align: center; padding: 50px 6% 30px; max-width: 850px; margin: auto; }
+ .badge {
+ display: inline-block;
+ background: rgba(0, 229, 255, 0.12);
+ color: var(--cyan);
+ border: 1px solid rgba(0, 229, 255, 0.35);
+ padding: 5px 14px;
+ border-radius: 20px;
+ font-size: 0.82rem;
+ font-weight: 600;
+ margin-bottom: 14px;
+ }
+ h1 { font-size: 2.1rem; margin-bottom: 12px; }
+ h1 span { color: var(--cyan); }
+ .hero p { color: var(--muted); font-size: 1rem; }
 
-  .container { max-width: 1150px; margin: 20px auto 60px; padding: 0 6%; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
-  .calc-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-  }
-  .calc-card h2 { font-size: 1.25rem; margin-bottom: 6px; color: #fff; }
-  .calc-sub { color: var(--muted); font-size: 0.86rem; margin-bottom: 18px; }
-  label { display: block; font-size: 0.85rem; color: #cbd5e1; margin: 10px 0 5px; font-weight: 600; }
-  select, input[type="number"], input[type="range"] {
-    width: 100%;
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: #08172c;
-    color: #fff;
-    font-size: 0.95rem;
-  }
-  input[type="range"] { padding: 0; accent-color: var(--cyan); }
-  .range-val { float: right; color: var(--cyan); font-weight: 700; }
-  .result-box {
-    background: #061120;
-    border: 1px solid rgba(0, 229, 255, 0.3);
-    border-radius: 10px;
-    padding: 14px;
-    margin-top: 18px;
-  }
-  .result-row { display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; }
-  .result-total { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 800; color: var(--cyan); border-top: 1px solid var(--border); padding-top: 8px; margin-top: 6px; }
-  .cta-btn {
-    display: block;
-    text-align: center;
-    margin-top: 16px;
-    background: linear-gradient(90deg, var(--blue), var(--cyan));
-    color: #031021;
-    font-weight: 700;
-    text-decoration: none;
-    padding: 11px;
-    border-radius: 8px;
-    font-size: 0.92rem;
-  }
-  .cta-btn:hover { opacity: 0.92; }
-  .bottom-cta {
-    margin-top: 50px;
-    background: linear-gradient(135deg, #0d2546, #091930);
-    border: 1px solid var(--cyan);
-    border-radius: 16px;
-    padding: 34px 24px;
-    text-align: center;
-  }
-  .bottom-cta h3 { font-size: 1.5rem; margin-bottom: 10px; }
-  .bottom-cta p { color: var(--muted); max-width: 650px; margin: 0 auto 20px; }
+ .container { max-width: 1150px; margin: 20px auto 60px; padding: 0 6%; }
+ .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+ .calc-card {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ padding: 24px;
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+ box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+ }
+ .calc-card h2 { font-size: 1.25rem; margin-bottom: 6px; color: #fff; }
+ .calc-sub { color: var(--muted); font-size: 0.86rem; margin-bottom: 18px; }
+ label { display: block; font-size: 0.85rem; color: #cbd5e1; margin: 10px 0 5px; font-weight: 600; }
+ select, input[type="number"], input[type="range"] {
+ width: 100%;
+ padding: 10px;
+ border-radius: 8px;
+ border: 1px solid var(--border);
+ background: #08172c;
+ color: #fff;
+ font-size: 0.95rem;
+ }
+ input[type="range"] { padding: 0; accent-color: var(--cyan); }
+ .range-val { float: right; color: var(--cyan); font-weight: 700; }
+ .result-box {
+ background: #061120;
+ border: 1px solid rgba(0, 229, 255, 0.3);
+ border-radius: 10px;
+ padding: 14px;
+ margin-top: 18px;
+ }
+ .result-row { display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; }
+ .result-total { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 800; color: var(--cyan); border-top: 1px solid var(--border); padding-top: 8px; margin-top: 6px; }
+ .cta-btn {
+ display: block;
+ text-align: center;
+ margin-top: 16px;
+ background: linear-gradient(90deg, var(--blue), var(--cyan));
+ color: #031021;
+ font-weight: 700;
+ text-decoration: none;
+ padding: 11px;
+ border-radius: 8px;
+ font-size: 0.92rem;
+ }
+ .cta-btn:hover { opacity: 0.92; }
+ .bottom-cta {
+ margin-top: 50px;
+ background: linear-gradient(135deg, #0d2546, #091930);
+ border: 1px solid var(--cyan);
+ border-radius: 16px;
+ padding: 34px 24px;
+ text-align: center;
+ }
+ .bottom-cta h3 { font-size: 1.5rem; margin-bottom: 10px; }
+ .bottom-cta p { color: var(--muted); max-width: 650px; margin: 0 auto 20px; }
 </style>
 <link rel="stylesheet" href="saudi-executive-gold.css?v=1"></head>
 <body>
 
 <header>
-  <a href="index.html" class="brand">SHAKIL <span>DIGITAL</span></a>
-  <a href="index.html" class="back-btn">← Back to Main Site</a>
+ <a href="index.html" class="brand">SHAKIL <span>DIGITAL</span></a>
+ <a href="index.html" class="back-btn">← Back to Main Site</a>
 </header>
 
 <section class="hero">
-  <div class="badge">LIVE INTERACTIVE DEMO • STAGE 02</div>
-  <h1>Custom Website <span>Pricing Calculators</span></h1>
-  <p>Test how interactive calculators engage your visitors, calculate instant quotes with tax/profit margins, and send ready-to-buy leads straight to your WhatsApp.</p>
+ <div class="badge">LIVE INTERACTIVE DEMO • STAGE 02</div>
+ <h1>Custom Website <span>Pricing Calculators</span></h1>
+ <p>Test how interactive calculators engage your visitors, calculate instant quotes with tax/profit margins, and send ready-to-buy leads straight to your WhatsApp.</p>
 </section>
 
 <main class="container">
-  <div class="grid">
+ <div class="grid">
 
-    <!-- CALCULATOR 1: TECHNICAL & MAINTENANCE QUOTE -->
-    <div class="calc-card">
-      <div>
-        <h2>1. Technical & Maintenance Estimator</h2>
-        <p class="calc-sub">Ideal for HVAC, Electrical, Plumbing & Facility Contractors</p>
+ <!-- CALCULATOR 1: TECHNICAL & MAINTENANCE QUOTE -->
+ <div class="calc-card">
+ <div>
+ <h2>1. Technical & Maintenance Estimator</h2>
+ <p class="calc-sub">Ideal for HVAC, Electrical, Plumbing & Facility Contractors</p>
 
-        <label>Service Category</label>
-        <select id="mService" onchange="calcMaint()">
-          <option value="65">AC / Refrigeration Repair ($65/unit)</option>
-          <option value="80">Commercial Kitchen Equipment ($80/unit)</option>
-          <option value="55">3-Phase Electrical Inspection ($55/unit)</option>
-          <option value="90">RO Water Plant Maintenance ($90/unit)</option>
-        </select>
+ <label>Service Category</label>
+ <select id="mService" onchange="calcMaint">
+ <option value="65">AC / Refrigeration Repair ($65/unit)</option>
+ <option value="80">Commercial Kitchen Equipment ($80/unit)</option>
+ <option value="55">3-Phase Electrical Inspection ($55/unit)</option>
+ <option value="90">RO Water Plant Maintenance ($90/unit)</option>
+ </select>
 
-        <label>Number of Units / Points: <span class="range-val" id="mUnitsVal">3</span></label>
-        <input type="range" id="mUnits" min="1" max="20" value="3" oninput="calcMaint()">
+ <label>Number of Units / Points: <span class="range-val" id="mUnitsVal">3</span></label>
+ <input type="range" id="mUnits" min="1" max="20" value="3" oninput="calcMaint">
 
-        <label>Priority Level</label>
-        <select id="mUrgency" onchange="calcMaint()">
-          <option value="1">Standard Scheduled Visit (1.0x)</option>
-          <option value="1.25">Same-Day Express Service (+25%)</option>
-          <option value="1.5">24/7 Emergency Callout (+50%)</option>
-        </select>
+ <label>Priority Level</label>
+ <select id="mUrgency" onchange="calcMaint">
+ <option value="1">Standard Scheduled Visit (1.0x)</option>
+ <option value="1.25">Same-Day Express Service (+25%)</option>
+ <option value="1.5">24/7 Emergency Callout (+50%)</option>
+ </select>
 
-        <div class="result-box">
-          <div class="result-row"><span>Service Subtotal:</span><span id="mSub">$195.00</span></div>
-          <div class="result-row"><span>VAT (15%):</span><span id="mVat">$29.25</span></div>
-          <div class="result-total"><span>Estimated Quote:</span><span id="mTotal">$224.25</span></div>
-        </div>
-      </div>
-      <a id="mWa" href="#" target="_blank" class="cta-btn">Send This Quote to WhatsApp →</a>
-    </div>
+ <div class="result-box">
+ <div class="result-row"><span>Service Subtotal:</span><span id="mSub">$195.00</span></div>
+ <div class="result-row"><span>VAT (15%):</span><span id="mVat">$29.25</span></div>
+ <div class="result-total"><span>Estimated Quote:</span><span id="mTotal">$224.25</span></div>
+ </div>
+ </div>
+ <a id="mWa" href="#" target="_blank" class="cta-btn">Send This Quote to WhatsApp →</a>
+ </div>
 
-    <!-- CALCULATOR 2: E-COMMERCE & RETAIL PROFIT -->
-    <div class="calc-card">
-      <div>
-        <h2>2. E-Commerce & Retail Profit Tool</h2>
-        <p class="calc-sub">Ideal for Online Stores, Traders & Product Sellers</p>
+ <!-- CALCULATOR 2: E-COMMERCE & RETAIL PROFIT -->
+ <div class="calc-card">
+ <div>
+ <h2>2. E-Commerce & Retail Profit Tool</h2>
+ <p class="calc-sub">Ideal for Online Stores, Traders & Product Sellers</p>
 
-        <label>Selling Price per Item ($)</label>
-        <input type="number" id="eSell" value="45" min="1" oninput="calcEcom()">
+ <label>Selling Price per Item ($)</label>
+ <input type="number" id="eSell" value="45" min="1" oninput="calcEcom">
 
-        <label>Product + Packaging Cost ($)</label>
-        <input type="number" id="eCost" value="18" min="0" oninput="calcEcom()">
+ <label>Product + Packaging Cost ($)</label>
+ <input type="number" id="eCost" value="18" min="0" oninput="calcEcom">
 
-        <label>Ad Spend & Shipping per Order ($)</label>
-        <input type="number" id="eShip" value="7" min="0" oninput="calcEcom()">
+ <label>Ad Spend & Shipping per Order ($)</label>
+ <input type="number" id="eShip" value="7" min="0" oninput="calcEcom">
 
-        <label>Monthly Orders: <span class="range-val" id="eQtyVal">120</span></label>
-        <input type="range" id="eQty" min="10" max="1000" step="10" value="120" oninput="calcEcom()">
+ <label>Monthly Orders: <span class="range-val" id="eQtyVal">120</span></label>
+ <input type="range" id="eQty" min="10" max="1000" step="10" value="120" oninput="calcEcom">
 
-        <div class="result-box">
-          <div class="result-row"><span>Net Profit / Unit:</span><span id="eUnitProfit">$20.00</span></div>
-          <div class="result-row"><span>Profit Margin:</span><span id="eMargin">44.4%</span></div>
-          <div class="result-total"><span>Monthly Net Profit:</span><span id="eMonthly">$2,400.00</span></div>
-        </div>
-      </div>
-      <a href="https://wa.me/923466205933?text=Hi%20Shakil%2C%20I%20tested%20your%20E-Commerce%20Profit%20Calculator%20demo%20and%20want%20a%20custom%20calculator%20for%20my%20store." target="_blank" class="cta-btn">Order Similar Store Calculator →</a>
-    </div>
+ <div class="result-box">
+ <div class="result-row"><span>Net Profit / Unit:</span><span id="eUnitProfit">$20.00</span></div>
+ <div class="result-row"><span>Profit Margin:</span><span id="eMargin">44.4%</span></div>
+ <div class="result-total"><span>Monthly Net Profit:</span><span id="eMonthly">$2,400.00</span></div>
+ </div>
+ </div>
+ <a href="https://wa.me/923466205933?text=Hi%20Shakil%2C%20I%20tested%20your%20E-Commerce%20Profit%20Calculator%20demo%20and%20want%20a%20custom%20calculator%20for%20my%20store." target="_blank" class="cta-btn">Order Similar Store Calculator →</a>
+ </div>
 
-    <!-- CALCULATOR 3: SERVICE BOOKING & PACKAGE -->
-    <div class="calc-card">
-      <div>
-        <h2>3. Agency & Service Package Builder</h2>
-        <p class="calc-sub">Ideal for Clinics, Consultants, Salons & B2B Agencies</p>
+ <!-- CALCULATOR 3: SERVICE BOOKING & PACKAGE -->
+ <div class="calc-card">
+ <div>
+ <h2>3. Agency & Service Package Builder</h2>
+ <p class="calc-sub">Ideal for Clinics, Consultants, Salons & B2B Agencies</p>
 
-        <label>Core Plan</label>
-        <select id="bPlan" onchange="calcBook()">
-          <option value="150">Starter Growth Setup ($150)</option>
-          <option value="280">Business Automation Pro ($280)</option>
-          <option value="450">Full Custom System ($450)</option>
-        </select>
+ <label>Core Plan</label>
+ <select id="bPlan" onchange="calcBook">
+ <option value="150">Starter Growth Setup ($150)</option>
+ <option value="280">Business Automation Pro ($280)</option>
+ <option value="450">Full Custom System ($450)</option>
+ </select>
 
-        <label>Add-On Feature</label>
-        <select id="bAddon" onchange="calcBook()">
-          <option value="0">No Extra Add-On ($0)</option>
-          <option value="50">+ Arabic & English Bilingual ($50)</option>
-          <option value="75">+ Google Sheets CRM Sync ($75)</option>
-          <option value="110">+ Local SEO + Speed Boost ($110)</option>
-        </select>
+ <label>Add-On Feature</label>
+ <select id="bAddon" onchange="calcBook">
+ <option value="0">No Extra Add-On ($0)</option>
+ <option value="50">+ Arabic & English Bilingual ($50)</option>
+ <option value="75">+ Google Sheets CRM Sync ($75)</option>
+ <option value="110">+ Local SEO + Speed Boost ($110)</option>
+ </select>
 
-        <label>Multi-Location Discount</label>
-        <select id="bDisc" onchange="calcBook()">
-          <option value="1">1 Branch (Standard Rate)</option>
-          <option value="0.9">2–3 Branches (10% Off)</option>
-          <option value="0.8">4+ Branches (20% Off)</option>
-        </select>
+ <label>Multi-Location Discount</label>
+ <select id="bDisc" onchange="calcBook">
+ <option value="1">1 Branch (Standard Rate)</option>
+ <option value="0.9">2–3 Branches (10% Off)</option>
+ <option value="0.8">4+ Branches (20% Off)</option>
+ </select>
 
-        <div class="result-box">
-          <div class="result-row"><span>Plan + Add-on:</span><span id="bSub">$150.00</span></div>
-          <div class="result-row"><span>Discount Applied:</span><span id="bSaved">$0.00</span></div>
-          <div class="result-total"><span>Final Package:</span><span id="bTotal">$150.00</span></div>
-        </div>
-      </div>
-      <a id="bWa" href="#" target="_blank" class="cta-btn">Book This Custom Package →</a>
-    </div>
+ <div class="result-box">
+ <div class="result-row"><span>Plan + Add-on:</span><span id="bSub">$150.00</span></div>
+ <div class="result-row"><span>Discount Applied:</span><span id="bSaved">$0.00</span></div>
+ <div class="result-total"><span>Final Package:</span><span id="bTotal">$150.00</span></div>
+ </div>
+ </div>
+ <a id="bWa" href="#" target="_blank" class="cta-btn">Book This Custom Package →</a>
+ </div>
 
-  </div>
+ </div>
 
-  <div class="bottom-cta">
-    <h3>Want a Custom Calculator Built for Your Website?</h3>
-    <p>We build fast, mobile-friendly calculators tailored to your exact pricing, taxes, and services—connected directly to your WhatsApp or Google Sheets.</p>
-    <a href="https://wa.me/923466205933?text=Hi%20Shakil%2C%20I%20saw%20your%20Live%20Pricing%20Calculators%20Showcase%20and%20want%20one%20for%20my%20business." target="_blank" class="cta-btn" style="display:inline-block; padding:13px 28px;">Get Your Custom Calculator on WhatsApp →</a>
-  </div>
+ <div class="bottom-cta">
+ <h3>Want a Custom Calculator Built for Your Website?</h3>
+ <p>We build fast, mobile-friendly calculators tailored to your exact pricing, taxes, and services—connected directly to your WhatsApp or Google Sheets.</p>
+ <a href="https://wa.me/923466205933?text=Hi%20Shakil%2C%20I%20saw%20your%20Live%20Pricing%20Calculators%20Showcase%20and%20want%20one%20for%20my%20business." target="_blank" class="cta-btn" style="display:inline-block; padding:13px 28px;">Get Your Custom Calculator on WhatsApp →</a>
+ </div>
 </main>
 
 <script>
-  function calcMaint() {
-    const rate = parseFloat(document.getElementById('mService').value);
-    const units = parseInt(document.getElementById('mUnits').value);
-    const urg = parseFloat(document.getElementById('mUrgency').value);
-    document.getElementById('mUnitsVal').innerText = units;
-    const sub = rate * units * urg;
-    const vat = sub * 0.15;
-    const total = sub + vat;
-    document.getElementById('mSub').innerText = '$' + sub.toFixed(2);
-    document.getElementById('mVat').innerText = '$' + vat.toFixed(2);
-    document.getElementById('mTotal').innerText = '$' + total.toFixed(2);
-    const svcName = document.getElementById('mService').options[document.getElementById('mService').selectedIndex].text;
-    const msg = `Hi Shakil, I tested the Maintenance Calculator Demo:%0A• Service: ${svcName}%0A• Units: ${units}%0A• Total Quote: $${total.toFixed(2)}%0AI want a similar calculator for my business.`;
-    document.getElementById('mWa').href = `https://wa.me/923466205933?text=${msg}`;
-  }
+ function calcMaint {
+ const rate = parseFloat(document.getElementById('mService').value);
+ const units = parseInt(document.getElementById('mUnits').value);
+ const urg = parseFloat(document.getElementById('mUrgency').value);
+ document.getElementById('mUnitsVal').innerText = units;
+ const sub = rate * units * urg;
+ const vat = sub * 0.15;
+ const total = sub + vat;
+ document.getElementById('mSub').innerText = '$' + sub.toFixed(2);
+ document.getElementById('mVat').innerText = '$' + vat.toFixed(2);
+ document.getElementById('mTotal').innerText = '$' + total.toFixed(2);
+ const svcName = document.getElementById('mService').options[document.getElementById('mService').selectedIndex].text;
+ const msg = `Hi Shakil, I tested the Maintenance Calculator Demo:%0A• Service: ${svcName}%0A• Units: ${units}%0A• Total Quote: $${total.toFixed(2)}%0AI want a similar calculator for my business.`;
+ document.getElementById('mWa').href = `https://wa.me/923466205933?text=${msg}`;
+ }
 
-  function calcEcom() {
-    const sell = parseFloat(document.getElementById('eSell').value) || 0;
-    const cost = parseFloat(document.getElementById('eCost').value) || 0;
-    const ship = parseFloat(document.getElementById('eShip').value) || 0;
-    const qty = parseInt(document.getElementById('eQty').value) || 0;
-    document.getElementById('eQtyVal').innerText = qty;
-    const unitProfit = sell - cost - ship;
-    const margin = sell > 0 ? ((unitProfit / sell) * 100) : 0;
-    const monthly = unitProfit * qty;
-    document.getElementById('eUnitProfit').innerText = '$' + unitProfit.toFixed(2);
-    document.getElementById('eMargin').innerText = margin.toFixed(1) + '%';
-    document.getElementById('eMonthly').innerText = '$' + monthly.toFixed(2);
-  }
+ function calcEcom {
+ const sell = parseFloat(document.getElementById('eSell').value) || 0;
+ const cost = parseFloat(document.getElementById('eCost').value) || 0;
+ const ship = parseFloat(document.getElementById('eShip').value) || 0;
+ const qty = parseInt(document.getElementById('eQty').value) || 0;
+ document.getElementById('eQtyVal').innerText = qty;
+ const unitProfit = sell - cost - ship;
+ const margin = sell > 0 ? ((unitProfit / sell) * 100) : 0;
+ const monthly = unitProfit * qty;
+ document.getElementById('eUnitProfit').innerText = '$' + unitProfit.toFixed(2);
+ document.getElementById('eMargin').innerText = margin.toFixed(1) + '%';
+ document.getElementById('eMonthly').innerText = '$' + monthly.toFixed(2);
+ }
 
-  function calcBook() {
-    const plan = parseFloat(document.getElementById('bPlan').value);
-    const addon = parseFloat(document.getElementById('bAddon').value);
-    const mult = parseFloat(document.getElementById('bDisc').value);
-    const sub = plan + addon;
-    const total = sub * mult;
-    const saved = sub - total;
-    document.getElementById('bSub').innerText = '$' + sub.toFixed(2);
-    document.getElementById('bSaved').innerText = '-$' + saved.toFixed(2);
-    document.getElementById('bTotal').innerText = '$' + total.toFixed(2);
-    const msg = `Hi Shakil, I tested the Package Builder Demo (Total: $${total.toFixed(2)}) and want to discuss a custom setup for my business.`;
-    document.getElementById('bWa').href = `https://wa.me/923466205933?text=${msg}`;
-  }
+ function calcBook {
+ const plan = parseFloat(document.getElementById('bPlan').value);
+ const addon = parseFloat(document.getElementById('bAddon').value);
+ const mult = parseFloat(document.getElementById('bDisc').value);
+ const sub = plan + addon;
+ const total = sub * mult;
+ const saved = sub - total;
+ document.getElementById('bSub').innerText = '$' + sub.toFixed(2);
+ document.getElementById('bSaved').innerText = '-$' + saved.toFixed(2);
+ document.getElementById('bTotal').innerText = '$' + total.toFixed(2);
+ const msg = `Hi Shakil, I tested the Package Builder Demo (Total: $${total.toFixed(2)}) and want to discuss a custom setup for my business.`;
+ document.getElementById('bWa').href = `https://wa.me/923466205933?text=${msg}`;
+ }
 
-  calcMaint();
-  calcEcom();
-  calcBook();
+ calcMaint;
+ calcEcom;
+ calcBook;
 </script>
 </body>
 </html>

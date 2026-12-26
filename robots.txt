@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://johanbuket1-netizen.github.io/shakil-digital-solutions/sitemap.xml
+Sitemap: https://shakildigitaltech.com/sitemap.xml
