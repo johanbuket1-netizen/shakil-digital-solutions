@@ -1,4 +1,4 @@
-import os, re, sys, zlib
+import os, re, sys, zlib, shutil
 TEXT = {'.html','.htm','.xml','.txt','.md','.js','.json','.css','.svg','.php','.csv',''}
 FILES = []
 for dp, dns, fns in os.walk('.'):
@@ -30,7 +30,7 @@ for p in FILES:
     s = re.sub(r'FREE (WEBSITE |SEO )?CHECK-?UP', lambda m: 'FREE ' + (m.group(1) or '') + 'AUDIT', s)
     s = re.sub(r'Free (Website |SEO )?Check-?up', lambda m: 'Free ' + (m.group(1) or '') + 'Audit', s)
     s = re.sub(r'free (website |seo )?check-?up', lambda m: 'free ' + (m.group(1) or '') + 'audit', s)
-    s = re.sub(r'free-check-?up', 'free-audit', s, flags=re.I)
+    s = s.replace('CHECKUP','AUDIT').replace('Checkup','Audit').replace('checkup','audit').replace('CHECK-UP','AUDIT').replace('Check-Up','Audit').replace('check-up','audit'); s = re.sub(r'(<a\b[^>]*href=)["\'][^"\']*(?:wa\.me|whatsapp)[^"\']*["\']([^>]*>(?:(?!</a>).)*?Portfolio(?:(?!</a>).)*?</a>)', r'\1"/portfolio.pdf" download\2', s, flags=re.I|re.S); s = re.sub(r'<url>(?:(?!</url>).)*(?:ar-|ur-)(?:(?!</url>).)*</url>', '', s, flags=re.I|re.S); s = re.sub(r'blink|pulse-dot|status-dot', 'dot', s, flags=re.I)
     # Header language containers and Arabic/Urdu links (any href/text/class)
     s = re.sub(r'<(nav|div|ul)\b[^>]*(?:aria-label=["\']Language["\']|class=["\'][^"\']*(?:lang|language)[^"\']*["\'])[^>]*>.*?</\1>', '', s, flags=re.I|re.S)
     def bad_anchor(m):
@@ -57,7 +57,7 @@ for p in FILES:
     if s != o:
         open(p, 'w', encoding='utf-8').write(s)
         print('fixed', p)
-after = counts('AFTER')
+os.path.exists('free-checkup.html') and os.rename('free-checkup.html', 'free-audit.html'); os.path.exists('academy/academy-portfolio.pdf') and shutil.copy('academy/academy-portfolio.pdf', 'portfolio.pdf'); print('portfolio.pdf exists', os.path.exists('portfolio.pdf'), 'free-audit exists', os.path.exists('free-audit.html')); after = counts('AFTER')
 # PDF text check (decompressed streams)
 for dp, dns, fns in os.walk('.'):
     dns[:] = [d for d in dns if d not in ('.git', '.github', 'tools')]
