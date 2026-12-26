@@ -9,7 +9,7 @@ Scope: every HTML page in the repository (42 pages). Canonical/sitemap/internal 
 | Missing/duplicate titles | 0 | 0 |
 | Missing/duplicate meta descriptions | 1 | 0 |
 | Pages without exactly one H1 | 0 | 0 |
-| Skipped heading levels | 2 | 0 |
+| Skipped heading levels | 0 | 0 |
 | Images | 69 | 69 |
 | Images missing/generic alt | 0 | 0 |
 | Images missing width/height | 1 | 1 |
@@ -21,20 +21,20 @@ Scope: every HTML page in the repository (42 pages). Canonical/sitemap/internal 
 | Pages not lang=en | 0 | 0 |
 | Pages missing viewport | 1 | 0 |
 | Pages charset not first in head | 1 | 0 |
-| SAR/AED/Arabic mentions (review) | 75 | 75 |
+| SAR/AED/Arabic mentions (review) | 75 | 73 |
 | Portfolio download links | 0 | 0 |
 
 ## Per page (after)
 
 | Page | Canonical | Title | H1 | Headings | Images/bad alt | Internal links |
 |---|---|---|---:|---|---:|---:|
-| 404.html | https://shakildigitaltech.com/404 | Page Not Found / Shakil Digital | 1 | H1,H2 | 0/0 | 5 |
+| 404.html | https://shakildigitaltech.com/404 | Page Not Found / Shakil Digital | 1 | H1,H2,H2 | 0/0 | 12 |
 | about.html | https://shakildigitaltech.com/about | About Shakil Digital / Buraydah, Saudi Arabia | 1 | H1,H2,H3,H3,H3,H3,H2,H2,H2,H3,H3,H3,H2,H2 | 3/0 | 19 |
-| academy/course.html | https://shakildigitaltech.com/academy/course | Course Details — Shakil Digital Academy | 1 | H1,H2,H3,H3,H3,H3,H3,H2,H3,H3,H3,H2,H3,H3 | 1/0 | 3 |
-| academy/index.html | https://shakildigitaltech.com/academy/ | Shakil Digital Academy — Learn Website Making & SEO Online | 1 | H1,H2,H3,H3,H3,H3,H3,H3,H2,H3,H3,H3,H2,H3 | 1/0 | 3 |
-| academy/privacy-terms.html | https://shakildigitaltech.com/academy/privacy-terms | Privacy & Terms — Shakil Digital Academy | 1 | H1,H2,H2,H2,H2,H2,H2 | 1/0 | 3 |
-| academy/register.html | https://shakildigitaltech.com/academy/register | Register — Shakil Digital Academy | 1 | H1,H2,H3,H3,H3,H2,H3,H3,H3 | 1/0 | 3 |
-| articles.html | https://shakildigitaltech.com/articles | 5+ Years Experience Articles & Practical Guides | 1 | H1,H2,H3,H2,H3,H2,H3 | 0/0 | 9 |
+| academy/course.html | https://shakildigitaltech.com/academy/course | Course Details — Shakil Digital Academy | 1 | H1,H2,H3,H3,H3,H3,H3,H2,H3,H3,H3,H2,H3,H3 | 1/0 | 10 |
+| academy/index.html | https://shakildigitaltech.com/academy/ | Shakil Digital Academy — Learn Website Making & SEO Online | 1 | H1,H2,H3,H3,H3,H3,H3,H3,H2,H3,H3,H3,H2,H3 | 1/0 | 10 |
+| academy/privacy-terms.html | https://shakildigitaltech.com/academy/privacy-terms | Privacy & Terms — Shakil Digital Academy | 1 | H1,H2,H2,H2,H2,H2,H2,H2 | 1/0 | 10 |
+| academy/register.html | https://shakildigitaltech.com/academy/register | Register — Shakil Digital Academy | 1 | H1,H2,H3,H3,H3,H2,H3,H3,H3,H2 | 1/0 | 10 |
+| articles.html | https://shakildigitaltech.com/articles | 5+ Years Experience Articles & Practical Guides | 1 | H1,H2,H3,H2,H3,H2,H3,H2 | 0/0 | 16 |
 | blog-best-restaurant-near-me.html | https://shakildigitaltech.com/blog-best-restaurant-near-me | Win 'Best Restaurant Near Me' on Google / Shakil Digital | 1 | H1,H2,H2,H2,H2,H2,H2,H2,H2,H3,H3 | 2/0 | 30 |
 | blog-best-seo-experts-near-me.html | https://shakildigitaltech.com/blog-best-seo-experts-near-me | Best SEO Experts Near Me for Restaurants / Shakil Digital | 1 | H1,H2,H2,H2,H2,H2,H2,H2,H2,H3,H3 | 2/0 | 31 |
 | blog-cafe-website.html | https://shakildigitaltech.com/blog-cafe-website | Why Every Cafe Needs a Website With WhatsApp Ordering | 1 | H1,H2,H2,H2,H2,H2,H2,H2,H2,H2,H3,H3 | 2/0 | 28 |
@@ -44,15 +44,15 @@ Scope: every HTML page in the repository (42 pages). Canonical/sitemap/internal 
 | blog-google-sheets-restaurant.html | https://shakildigitaltech.com/blog-google-sheets-restaurant | Google Sheets for Restaurants: Invoices & Sales | 1 | H1,H2,H2,H3,H3,H3,H3,H2,H2,H2,H2,H2,H2,H3 | 2/0 | 27 |
 | blog-whatsapp-ordering-vs-food-apps.html | https://shakildigitaltech.com/blog-whatsapp-ordering-vs-food-apps | WhatsApp Ordering vs Food Apps for Cafes / Shakil Digital | 1 | H1,H2,H2,H2,H2,H2,H2,H2,H2,H3,H3 | 2/0 | 26 |
 | blog.html | https://shakildigitaltech.com/blog | Blog: Local SEO, Websites & Google Sheets Guides | 1 | H1,H2,H3,H3,H3,H3,H3,H3,H3,H3,H2,H2,H2,H3 | 2/0 | 43 |
-| calculators-demo.html | https://shakildigitaltech.com/calculators-demo | Live Pricing Calculators Showcase / Shakil Digital | 1 | H1,H2,H2,H2,H3 | 0/0 | 5 |
+| calculators-demo.html | https://shakildigitaltech.com/calculators-demo | Live Pricing Calculators Showcase / Shakil Digital | 1 | H1,H2,H2,H2,H3,H2 | 0/0 | 12 |
 | demo-cafe-website.html | https://shakildigitaltech.com/demo-cafe-website | Saffron Cup Cafe (Sample) — Sample Demo Cafe Website | 1 | H1,H2,H2,H2,H3,H3,H3,H2,H3,H3 | 2/0 | 18 |
 | demo-restaurant-website.html | https://shakildigitaltech.com/demo-restaurant-website | Olive Grill Restaurant (Sample) — Sample Demo Cafe Website | 1 | H1,H2,H2,H2,H3,H3,H3,H2,H3,H3 | 2/0 | 18 |
 | demo-sheets-dashboard.html | https://shakildigitaltech.com/demo-sheets-dashboard | Cafe Sheets Dashboard (Sample) — Sample Demo Cafe Website | 1 | H1,H2,H2,H2,H3,H3,H3,H2,H3,H3 | 2/0 | 18 |
 | demos.html | https://shakildigitaltech.com/demos | Demo Projects & Sample Work / Shakil Digital | 1 | H1,H2,H3,H3,H3,H2,H3,H3,H3,H2,H3,H3 | 2/0 | 21 |
 | free-audit.html | https://shakildigitaltech.com/free-audit | Free Google Audit for Restaurants & Cafes / Shakil Digital | 1 | H1,H2,H2,H3,H3,H3,H3,H3,H3,H2,H2,H2,H3,H3 | 2/0 | 22 |
-| hvac-maintenance-sheets.html | https://shakildigitaltech.com/hvac-maintenance-sheets | HVAC & Maintenance Automated Google Sheets / Shakil Digital | 1 | H1,H2,H2,H3,H2 | 0/0 | 8 |
+| hvac-maintenance-sheets.html | https://shakildigitaltech.com/hvac-maintenance-sheets | HVAC & Maintenance Automated Google Sheets / Shakil Digital | 1 | H1,H2,H2,H3,H2,H2 | 0/0 | 15 |
 | index.html | https://shakildigitaltech.com/ | Local SEO & Websites in Saudi & UAE / Shakil Digital | 1 | H1,H2,H3,H3,H3,H3,H2,H3,H3,H3,H2,H3,H3,H3 | 4/0 | 28 |
-| links.html | https://shakildigitaltech.com/links | Muhammad Shakil — All Links / Shakil Digital | 1 | H1 | 2/0 | 5 |
+| links.html | https://shakildigitaltech.com/links | Muhammad Shakil — All Links / Shakil Digital | 1 | H1,H2 | 2/0 | 12 |
 | local-seo-abu-dhabi.html | https://shakildigitaltech.com/local-seo-abu-dhabi | Local SEO in Abu Dhabi for Restaurants / Shakil Digital | 1 | H1,H2,H2,H2,H2,H3,H3,H3,H3,H2,H2,H2,H3,H3 | 2/0 | 29 |
 | local-seo-buraydah.html | https://shakildigitaltech.com/local-seo-buraydah | Local SEO in Buraydah for Cafes & Restaurants | 1 | H1,H2,H2,H2,H2,H3,H3,H3,H3,H2,H2,H2,H3,H3 | 2/0 | 30 |
 | local-seo-dammam.html | https://shakildigitaltech.com/local-seo-dammam | Local SEO in Dammam for Restaurants & Cafes / Shakil Digital | 1 | H1,H2,H2,H2,H2,H3,H3,H3,H3,H2,H2,H2,H3,H3 | 2/0 | 29 |
@@ -61,12 +61,12 @@ Scope: every HTML page in the repository (42 pages). Canonical/sitemap/internal 
 | local-seo-riyadh.html | https://shakildigitaltech.com/local-seo-riyadh | Local SEO in Riyadh for Restaurants & Cafes / Shakil Digital | 1 | H1,H2,H2,H2,H2,H3,H3,H3,H3,H2,H2,H2,H3,H3 | 2/0 | 30 |
 | local-seo-sharjah.html | https://shakildigitaltech.com/local-seo-sharjah | Local SEO in Sharjah for Restaurants / Shakil Digital | 1 | H1,H2,H2,H2,H2,H3,H3,H3,H3,H2,H2,H2,H3,H3 | 2/0 | 29 |
 | local-seo.html | https://shakildigitaltech.com/local-seo | Local SEO for Restaurants & Cafes / Shakil Digital | 1 | H1,H2,H3,H3,H3,H3,H2,H2,H2,H2,H2,H3,H3 | 2/0 | 29 |
-| packages.html | https://shakildigitaltech.com/packages | Packages & Prices / Shakil Digital Solutions | 1 | H1,H2,H2,H2 | 0/0 | 5 |
+| packages.html | https://shakildigitaltech.com/packages | Packages & Prices / Shakil Digital Solutions | 1 | H1,H2,H2,H2,H2 | 0/0 | 12 |
 | privacy-policy.html | https://shakildigitaltech.com/privacy-policy | Privacy Policy / Shakil Digital & Tech Solutions | 1 | H1,H2,H2,H2,H2,H2,H2,H2,H3,H3 | 2/0 | 17 |
 | restaurants-cafes.html | https://shakildigitaltech.com/restaurants-cafes | Restaurants: SEO + Website + Sheets $299 / Shakil Digital | 1 | H1,H2,H3,H3,H3,H3,H2,H2,H2,H2,H3,H3 | 2/0 | 22 |
 | saudi-arabia.html | https://shakildigitaltech.com/saudi-arabia | Local SEO & Websites in Saudi Arabia / Shakil Digital | 1 | H1,H2,H3,H3,H3,H3,H2,H2,H3,H3,H3,H2,H3,H3 | 2/0 | 23 |
-| seo-demo.html | https://shakildigitaltech.com/seo-demo | Local Business SEO Audit Case Study / Shakil Digital | 1 | H1,H2,H2,H2 | 0/0 | 7 |
-| shopify-ecommerce.html | https://shakildigitaltech.com/shopify-ecommerce | Shopify & E-Commerce Store Setup / Shakil Digital | 1 | H1,H2,H3,H3,H3,H3,H2,H3,H3,H3,H2,H2,H3,H3 | 0/0 | 8 |
+| seo-demo.html | https://shakildigitaltech.com/seo-demo | Local Business SEO Audit Case Study / Shakil Digital | 1 | H1,H2,H2,H2,H2 | 0/0 | 14 |
+| shopify-ecommerce.html | https://shakildigitaltech.com/shopify-ecommerce | Shopify & E-Commerce Store Setup / Shakil Digital | 1 | H1,H2,H3,H3,H3,H3,H2,H3,H3,H3,H2,H2,H3,H3 | 0/0 | 15 |
 | terms.html | https://shakildigitaltech.com/terms | Terms of Service / Shakil Digital & Tech Solutions | 1 | H1,H2,H2,H2,H2,H2,H2,H2,H2,H2,H3,H3 | 2/0 | 17 |
 | uae.html | https://shakildigitaltech.com/uae | Local SEO & Websites in UAE / Shakil Digital | 1 | H1,H2,H3,H3,H3,H3,H2,H2,H3,H3,H3,H2,H3,H3 | 2/0 | 22 |
 | website-design.html | https://shakildigitaltech.com/website-design | Cafe & Restaurant Website Design + WhatsApp / Shakil Digital | 1 | H1,H2,H3,H3,H3,H3,H2,H2,H2,H2,H3,H3 | 2/0 | 22 |
