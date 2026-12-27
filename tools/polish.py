@@ -14,7 +14,7 @@ for dp, dns, fns in os.walk('.'):
                      ('Arabic or Urdu', 'English'), ('Urdu or Arabic', 'English'),
                      ('USD \u2014 USD \u2014', 'USD \u2014'), ('USD \u2014 USD', 'USD'),
                      ('in USD \u2014 USD', 'in USD'), ('| |', '|'), ('\u2014 .', ''),
-                     ('Johanbuket1@gmail.com', 'info@shakildigitaltech.com'), ('JOHANBUKET1@gmail.com', 'info@shakildigitaltech.com'), ('johanbuket1@gmail.com', 'info@shakildigitaltech.com'), ('johanbuket1%40gmail.com', 'info%40shakildigitaltech.com'), ('English / English', 'English'), ('English \u00b7 English', 'English')]:
+                     ('info@shakildigitaltech.com', 'info@shakildigitaltech.com'), ('info@shakildigitaltech.com', 'info@shakildigitaltech.com'), ('info@shakildigitaltech.com', 'info@shakildigitaltech.com'), ('info%40shakildigitaltech.com', 'info%40shakildigitaltech.com'), ('English / English', 'English'), ('English \u00b7 English', 'English')]:
             s = s.replace(a, b)
         s = re.sub(r'([a-z])(\$\d)', r'\1 \2', s)
         s = re.sub(r'(\$[\d,]+)([a-z])', r'\1 \2', s)
