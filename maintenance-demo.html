@@ -106,6 +106,26 @@
       text-align: center; padding: 24px 6%; border-top: 1px solid var(--border);
       color: var(--text-muted); font-size: 0.9rem; margin-top: 40px;
     }
+    /* Pricing Section */
+.pricing-section { margin: 40px 0; text-align: center; }
+.pricing-section h2 { color: var(--cyan); font-size: 1.65rem; margin-bottom: 8px; }
+.pricing-sub { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; }
+.region-tabs { display: inline-flex; gap: 8px; background: var(--bg-soft); padding: 6px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 26px; flex-wrap: wrap; justify-content: center; }
+.region-btn { background: transparent; color: var(--text-muted); border: none; padding: 8px 16px; border-radius: 7px; font-weight: 700; cursor: pointer; font-size: 0.9rem; transition: 0.2s; }
+.region-btn.active { background: var(--cyan); color: #04101f; }
+.pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; text-align: left; }
+.price-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+.price-card.featured { border: 2px solid var(--cyan); box-shadow: 0 0 24px rgba(0, 212, 255, 0.16); }
+.pop-badge { position: absolute; top: -12px; right: 18px; background: linear-gradient(135deg, var(--cyan), var(--emerald)); color: #04101f; font-size: 0.75rem; font-weight: 800; padding: 4px 12px; border-radius: 12px; }
+.price-card h3 { font-size: 1.2rem; color: var(--text-main); margin-bottom: 6px; }
+.price-val { font-size: 2rem; font-weight: 800; color: var(--cyan); margin: 10px 0 4px; }
+.price-val span { font-size: 0.92rem; color: var(--text-muted); font-weight: 600; }
+.price-yr { font-size: 0.86rem; color: var(--emerald); font-weight: 600; margin-bottom: 16px; }
+.price-features { list-style: none; padding: 0; margin: 0 0 22px; }
+.price-features li { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 9px; padding-left: 20px; position: relative; }
+.price-features li::before { content: "✔"; color: var(--emerald); position: absolute; left: 0; font-weight: 800; }
+.btn-plan { display: block; text-align: center; padding: 12px; border-radius: 8px; font-weight: 800; font-size: 0.95rem; border: 1px solid var(--cyan); color: var(--cyan); }
+.price-card.featured .btn-plan { background: linear-gradient(135deg, var(--cyan), var(--emerald)); color: #04101f; border: none; }
   </style>
 </head>
 <body>
@@ -175,7 +195,67 @@
         </table>
       </div>
     </div>
+<section class="pricing-section" id="pricing">
+  <h2>Simple, Transparent Pricing (Per Branch)</h2>
+  <p class="pricing-sub">Protected by Anti-Resale Master License Control • Annual plans include 2 months free</p>
 
+  <div class="region-tabs">
+    <button class="region-btn active" onclick="setRegion('SAR', this)">🇸🇦 Saudi Arabia (SAR)</button>
+    <button class="region-btn" onclick="setRegion('AED', this)">🇦🇪 UAE (AED)</button>
+    <button class="region-btn" onclick="setRegion('CAD', this)">🇨🇦 Canada (CAD)</button>
+  </div>
+
+  <div class="pricing-grid">
+    <!-- Basic -->
+    <div class="price-card">
+      <div>
+        <h3>Basic Plan</h3>
+        <div class="price-val" id="p-basic">149 SAR<span> / mo</span></div>
+        <div class="price-yr" id="y-basic">or 1,490 SAR / year</div>
+        <ul class="price-features">
+          <li>1 Branch Google Sheet Tracker</li>
+          <li>HVAC, Chiller &amp; Freezer Checklist</li>
+          <li>1 Unique License Key (On/Off Protected)</li>
+          <li>7-Day Free Trial Available</li>
+        </ul>
+      </div>
+      <a id="w-basic" href="https://wa.me/923466205933?text=Hi%20Shakil!%20I%20want%20the%20Basic%20Plan%20(149%20SAR/mo)%20for%20the%20Maintenance%20Tracker." target="_blank" class="btn-plan">Get Basic Plan →</a>
+    </div>
+
+    <!-- Standard -->
+    <div class="price-card featured">
+      <div class="pop-badge">MOST POPULAR</div>
+      <div>
+        <h3>Standard Plan</h3>
+        <div class="price-val" id="p-std">249 SAR<span> / mo</span></div>
+        <div class="price-yr" id="y-std">or 2,490 SAR / year</div>
+        <ul class="price-features">
+          <li>Everything in Basic Plan</li>
+          <li>Asset QR Code Labels Setup</li>
+          <li>Live KPI Status Dashboard</li>
+          <li>WhatsApp &amp; Email Fault Alerts</li>
+        </ul>
+      </div>
+      <a id="w-std" href="https://wa.me/923466205933?text=Hi%20Shakil!%20I%20want%20the%20Standard%20Plan%20(249%20SAR/mo)%20with%20QR%20Codes." target="_blank" class="btn-plan">Get Standard Plan →</a>
+    </div>
+
+    <!-- Pro -->
+    <div class="price-card">
+      <div>
+        <h3>Pro Multi-Branch</h3>
+        <div class="price-val" id="p-pro">499 SAR<span> / mo</span></div>
+        <div class="price-yr" id="y-pro">or 4,990 SAR / year</div>
+        <ul class="price-features">
+          <li>Up to 3 Branches Master Control</li>
+          <li>Custom Company Branding</li>
+          <li>Priority Technician &amp; Staff Onboarding</li>
+          <li>Dedicated WhatsApp Support</li>
+        </ul>
+      </div>
+      <a id="w-pro" href="https://wa.me/923466205933?text=Hi%20Shakil!%20I%20want%20the%20Pro%20Multi-Branch%20Plan%20(499%20SAR/mo)." target="_blank" class="btn-plan">Get Pro Plan →</a>
+    </div>
+  </div>
+</section>
     <div class="article-card">
       <h2>Why Restaurants, Cafes & Contracting Teams Need Preventive Maintenance Tracking</h2>
       <p>
@@ -233,6 +313,27 @@
         dash.style.display = "none";
       }
     }
+    const PRICING = {
+  SAR: { basic: ["149 SAR", "1,490 SAR"], std: ["249 SAR", "2,490 SAR"], pro: ["499 SAR", "4,990 SAR"] },
+  AED: { basic: ["149 AED", "1,490 AED"], std: ["249 AED", "2,490 AED"], pro: ["499 AED", "4,990 AED"] },
+  CAD: { basic: ["49 CAD", "490 CAD"],   std: ["79 CAD", "790 CAD"],   pro: ["149 CAD", "1,490 CAD"] }
+};
+
+function setRegion(cur, btn) {
+  document.querySelectorAll(".region-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  const d = PRICING[cur];
+  document.getElementById("p-basic").innerHTML = `${d.basic[0]}<span> / mo</span>`;
+  document.getElementById("y-basic").textContent = `or ${d.basic[1]} / year`;
+  document.getElementById("p-std").innerHTML = `${d.std[0]}<span> / mo</span>`;
+  document.getElementById("y-std").textContent = `or ${d.std[1]} / year`;
+  document.getElementById("p-pro").innerHTML = `${d.pro[0]}<span> / mo</span>`;
+  document.getElementById("y-pro").textContent = `or ${d.pro[1]} / year`;
+
+  document.getElementById("w-basic").href = `https://wa.me/923466205933?text=${encodeURIComponent(`Hi Shakil! I want the Basic Plan (${d.basic[0]}/mo) for the Maintenance Tracker.`)}`;
+  document.getElementById("w-std").href = `https://wa.me/923466205933?text=${encodeURIComponent(`Hi Shakil! I want the Standard Plan (${d.std[0]}/mo) with QR Codes.`)}`;
+  document.getElementById("w-pro").href = `https://wa.me/923466205933?text=${encodeURIComponent(`Hi Shakil! I want the Pro Multi-Branch Plan (${d.pro[0]}/mo).`)}`;
+}
   </script>
 
 </body>
