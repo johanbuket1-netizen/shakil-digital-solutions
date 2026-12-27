@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kitchen & AC, Chillers, Freezers Preventive Maintenance Tracker | SHAKIL DIGITAL & TECH SOLUTIONS</title>
+  <meta name="description" content="Smart QR Preventive Maintenance Tracker for HVAC, Walk-in Chillers, Freezers, and Commercial Kitchens. Start your 7-Day Free Trial with anti-resale license control." />
+  <style>
+    :root {
+      --bg-dark: #061021;
+      --bg-card: #0c1c36;
+      --bg-soft: #09172e;
+      --cyan: #00d4ff;
+      --emerald: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(0, 212, 255, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: var(--bg-dark); color: var(--text-main); line-height: 1.65; }
+    a { text-decoration: none; color: inherit; }
+
+    header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(6, 16, 33, 0.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); padding: 14px 6%;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .brand { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.4px; }
+    .brand span { color: var(--cyan); }
+    nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    nav a { font-size: 0.92rem; color: var(--text-muted); }
+    nav a:hover { color: var(--cyan); }
+    .btn-nav {
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      color: #04101f; font-weight: 700; padding: 8px 16px; border-radius: 6px;
+    }
+
+    .container { max-width: 1040px; margin: auto; padding: 40px 6%; }
+    .hero {
+      text-align: center; padding: 44px 24px; border-radius: 18px;
+      background: radial-gradient(circle at top right, rgba(0, 212, 255, 0.16), transparent 55%), var(--bg-card);
+      border: 1px solid var(--border); margin-bottom: 34px;
+    }
+    .badge {
+      display: inline-block; background: rgba(0, 212, 255, 0.12); color: var(--cyan);
+      border: 1px solid var(--border); padding: 5px 14px; border-radius: 20px;
+      font-size: 0.84rem; font-weight: 700; margin-bottom: 14px;
+    }
+    .hero h1 { font-size: 2rem; line-height: 1.28; margin-bottom: 12px; }
+    .hero h1 span { color: var(--cyan); }
+    .hero p { color: var(--text-muted); max-width: 720px; margin: 0 auto 24px; }
+    .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-block; background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      color: #04101f; font-weight: 800; padding: 13px 26px; border-radius: 8px;
+      box-shadow: 0 0 22px rgba(0, 212, 255, 0.25); cursor: pointer; border: none; font-size: 0.98rem;
+    }
+    .btn-outline {
+      display: inline-block; border: 1px solid var(--cyan); color: var(--cyan);
+      font-weight: 700; padding: 12px 24px; border-radius: 8px;
+    }
+
+    .gate-card {
+      background: var(--bg-card); border: 1px solid var(--cyan);
+      border-radius: 14px; padding: 26px; margin-bottom: 34px; text-align: center;
+    }
+    .gate-card h2 { font-size: 1.3rem; color: var(--cyan); margin-bottom: 8px; }
+    .gate-card p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 16px; }
+    .key-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 520px; margin: auto; }
+    .key-row input {
+      flex: 1; min-width: 220px; padding: 12px 14px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg-dark); color: var(--text-main);
+      font-size: 0.98rem; font-weight: 600; outline: none;
+    }
+    .status-msg { margin-top: 14px; font-weight: 700; font-size: 0.95rem; }
+    .ok { color: var(--emerald); }
+    .err { color: var(--danger); }
+
+    #dashboard { display: none; margin-bottom: 36px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .kpi { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; text-align: center; }
+    .kpi .num { font-size: 1.8rem; font-weight: 800; color: var(--cyan); }
+    .kpi .lbl { font-size: 0.84rem; color: var(--text-muted); }
+
+    .table-wrap { overflow-x: auto; background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 28px; }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.9rem; }
+    th { background: var(--bg-soft); color: var(--cyan); }
+    .pill { padding: 3px 10px; border-radius: 12px; font-size: 0.78rem; font-weight: 700; display: inline-block; }
+    .pill-ok { background: rgba(16,185,129,0.18); color: var(--emerald); }
+    .pill-warn { background: rgba(245,158,11,0.18); color: var(--warn); }
+    .pill-urg { background: rgba(239,68,68,0.18); color: var(--danger); }
+
+    .article-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 28px; margin-bottom: 28px;
+    }
+    .article-card h2 { color: var(--cyan); font-size: 1.35rem; margin-bottom: 12px; }
+    .article-card p, .article-card li { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 10px; }
+    .article-card ul { padding-left: 20px; }
+
+    footer {
+      text-align: center; padding: 24px 6%; border-top: 1px solid var(--border);
+      color: var(--text-muted); font-size: 0.9rem; margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="brand">SHAKIL <span>DIGITAL & TECH</span></a>
+    <nav>
+      <a href="index.html">← Home</a>
+      <a href="hvac-maintenance-sheets.html">HVAC Sheets</a>
+      <a href="cafe-restaurant-digital.html">Cafe Digital</a>
+      <a href="vat-calculator-ksa.html">15% VAT Tool</a>
+      <a href="https://wa.me/923466205933" target="_blank" class="btn-nav">WhatsApp Us</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="hero">
+      <span class="badge">🛡️ Protected SaaS License • Smart QR + Google Sheets</span>
+      <h1>Kitchen & AC, Chillers, Freezers <span>Preventive Maintenance Tracker</span></h1>
+      <p>
+        Stop sudden chiller breakdowns and high electricity bills. Track every AC unit, walk-in chiller, upright freezer, espresso machine, and RO filter via QR code with instant WhatsApp fault alerts and anti-resale license control.
+      </p>
+      <div class="cta-row">
+        <a href="https://wa.me/923466205933?text=Hi%20Shakil!%20I%20want%20to%20activate%20my%207-Day%20Free%20Trial%20for%20the%20Kitchen%20%26%20AC%2C%20Chillers%2C%20Freezers%20Preventive%20Maintenance%20Tracker." target="_blank" class="btn-primary">🚀 Start 7-Day Free Trial</a>
+        <a href="#license-gate" class="btn-outline">Already Have a Key? Unlock Demo</a>
+      </div>
+    </div>
+
+    <div class="gate-card" id="license-gate">
+      <h2>🔐 Client Access & License Verification</h2>
+      <p>Enter your unique License Key to unlock the live Preventive Maintenance Dashboard (or test using demo key <strong>TEST-123</strong>).</p>
+      <div class="key-row">
+        <input type="text" id="licenseInput" placeholder="Enter License Key (e.g. TEST-123)" />
+        <button class="btn-primary" onclick="verifyLicense()">Unlock System</button>
+      </div>
+      <div id="statusMsg" class="status-msg"></div>
+    </div>
+
+    <div id="dashboard">
+      <div class="kpi-grid">
+        <div class="kpi"><div class="num">6</div><div class="lbl">Demo Assets Logged</div></div>
+        <div class="kpi"><div class="num" style="color:var(--emerald)">4</div><div class="lbl">Running Normal (OK)</div></div>
+        <div class="kpi"><div class="num" style="color:var(--warn)">1</div><div class="lbl">Needs Follow-Up</div></div>
+        <div class="kpi"><div class="num" style="color:var(--danger)">1</div><div class="lbl">Urgent Fault</div></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Asset ID</th>
+              <th>Equipment</th>
+              <th>Preventive Task / Check</th>
+              <th>Reading / Notes</th>
+              <th>Status</th>
+              <th>Next Due</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>AC-KIT-01</td><td>Split AC 2.5 Ton (Kitchen)</td><td>Outdoor condenser coil water wash & filter clean</td><td>23°C / Auto fan / Amps OK</td><td><span class="pill pill-ok">OK</span></td><td>2027-01-26</td></tr>
+            <tr><td>CH-02</td><td>Walk-in Chiller (Dixell XR60CX)</td><td>Condenser clean, drain line & gasket seal check</td><td>+3.2°C stable; gasket tight</td><td><span class="pill pill-ok">OK</span></td><td>2027-01-24</td></tr>
+            <tr><td>FR-01</td><td>Upright Freezer (GEMM)</td><td>Defrost cycle, coil dust & controller calibration</td><td>-14°C (target -18°C) fan weak</td><td><span class="pill pill-warn">FOLLOW-UP</span></td><td>2026-12-31</td></tr>
+            <tr><td>ESP-01</td><td>Commercial Espresso Machine</td><td>Group head backflush, steam wand & pressure check</td><td>9 bar pump / Boiler OK</td><td><span class="pill pill-ok">OK</span></td><td>2027-01-03</td></tr>
+            <tr><td>RO-01</td><td>RO Water Filter Plant</td><td>Pre-filter cartridge check & TDS output reading</td><td>TDS 85 ppm; clean</td><td><span class="pill pill-ok">OK</span></td><td>2027-01-19</td></tr>
+            <tr><td>AC-DIN-02</td><td>Cassette AC (Dining Area)</td><td>Drain pump check, error code & airflow balance</td><td>Drip tray full; pump jammed</td><td><span class="pill pill-urg">URGENT</span></td><td>Immediate</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="article-card">
+      <h2>Why Restaurants, Cafes & Contracting Teams Need Preventive Maintenance Tracking</h2>
+      <p>
+        In Saudi Arabia’s extreme heat, skipping routine condenser coil water-washing or ignoring weak freezer fans leads directly to peak-hour compressor burnout, spoiled food stock, and high electricity bills. Our <strong>Kitchen & AC, Chillers, Freezers Preventive Maintenance Tracker</strong> solves this with zero complex software:
+      </p>
+      <ul>
+        <li><strong>HVAC Standards Built-In:</strong> Water-wash outdoor coils, verify 5-minute compressor anti-short-cycle delays, set indoor fans to Auto, and keep cooling setpoints at 22°C–24°C.</li>
+        <li><strong>Chiller & Freezer Protection:</strong> Track controller temperatures (+1°C to +4°C for chillers, -18°C for freezers), door gasket leaks, and defrost cycles.</li>
+        <li><strong>Anti-Resale Master License Lock:</strong> Every client receives a unique key managed through our private <code>MASTER_LICENSE_CONTROL</code> backend with instant On/Off, expiry date, and renewal control.</li>
+      </ul>
+      <div style="margin-top:18px;">
+        <a href="https://wa.me/923466205933?text=Hi%20Shakil!%20Please%20send%20me%20the%207-Day%20Free%20Trial%20key%20for%20the%20Preventive%20Maintenance%20Tracker." target="_blank" class="btn-primary">Claim Your 7-Day Free Trial on WhatsApp →</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 SHAKIL DIGITAL & TECH SOLUTIONS • WhatsApp: +92 346 6205933 • Email: Johanbuket1@gmail.com
+  </footer>
+
+  <script>
+    const LICENSE_API_URL = "https://script.google.com/macros/s/AKfycbyFfKWgmioCYbUQokfOO8VTW7pc-QPDzB3rG_8D-G4eXPLplW-mHquKoS8GuJyFgmj4/exec";
+
+    async function verifyLicense() {
+      const key = document.getElementById("licenseInput").value.trim();
+      const msg = document.getElementById("statusMsg");
+      const dash = document.getElementById("dashboard");
+
+      if (!key) {
+        msg.className = "status-msg err";
+        msg.textContent = "Please enter a valid License Key.";
+        dash.style.display = "none";
+        return;
+      }
+
+      msg.className = "status-msg";
+      msg.textContent = "Verifying license with MASTER_LICENSE_CONTROL...";
+
+      try {
+        const res = await fetch(`${LICENSE_API_URL}?key=${encodeURIComponent(key)}`);
+        const data = await res.json();
+
+        if (data.allowed) {
+          msg.className = "status-msg ok";
+          msg.textContent = `✅ UNLOCKED — Client: ${data.client} | Plan: ${data.plan} | Expiry: ${data.expiry || "Active"}`;
+          dash.style.display = "block";
+        } else {
+          msg.className = "status-msg err";
+          msg.textContent = `🔒 ${data.message}`;
+          dash.style.display = "none";
+        }
+      } catch (e) {
+        msg.className = "status-msg err";
+        msg.textContent = "Network error while checking license. Please try again.";
+        dash.style.display = "none";
+      }
+    }
+  </script>
+
+</body>
+</html>
