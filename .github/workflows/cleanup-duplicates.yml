@@ -1,0 +1,27 @@
+name: Cleanup duplicates and USD-only
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: python tools/cleanup_duplicates.py
+      - name: Validate sitemap and schema markers
+        run: |
+          python -c "import xml.etree.ElementTree as ET; ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}; urls=[e.text for e in ET.parse('sitemap.xml').getroot().findall('.//s:loc',ns)]; assert len(urls)==len(set(urls)), 'duplicate sitemap URLs'; assert 'https://shakildigitaltech.com/google-sheets-automation' in urls; assert not any('commission-calculator' in u for u in urls); print(len(urls),'unique sitemap URLs')"
+          grep -q 'GTM-TB08DS8K' index.html
+          grep -q 'application/ld+json' index.html
+          test -f google0fb4b3b1f1f631e3.html
+      - name: Commit cleanup
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet || git commit -m 'Fix duplicates, sitemap, currency, nav and layout'
+          git push
