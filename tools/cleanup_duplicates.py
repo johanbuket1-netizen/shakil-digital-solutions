@@ -22,7 +22,7 @@ for path in glob.glob('**/*.html', recursive=True):
     for marker in ['site-cleanup.js']:
         pass
     if 'site-cleanup.js' not in s and '</body>' in s:
-        s=s.replace('</body>','<script src="/assets/site-cleanup.js?v=6" defer></script>\n</body>',1)
+        s=s.replace('</body>','<script src="/assets/site-cleanup.js?v=7" defer></script>\n</body>',1)
     if s!=o:
         open(path,'w',encoding='utf-8').write(s); changed.append(path)
 # Regenerate sitemaps from existing indexable pages: no duplicates, no 404s, include Sheets page.

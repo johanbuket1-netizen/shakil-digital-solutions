@@ -208,7 +208,7 @@
         <div class="price-card">
           <div>
             <h3>Basic Plan</h3>
-            <div class="price-val" id="p-basic">Contact for pricing<span> / mo</span></div>
+            <div class="price-val" id="p-basic">Contact for pricing</div>
             <div class="price-yr" id="y-basic">or Contact for pricing / year</div>
             <ul class="price-features">
               <li>1 Branch Google Sheet Tracker</li>
@@ -224,7 +224,7 @@
           <div class="pop-badge">MOST POPULAR</div>
           <div>
             <h3>Standard Plan</h3>
-            <div class="price-val" id="p-std">Contact for pricing<span> / mo</span></div>
+            <div class="price-val" id="p-std">Contact for pricing</div>
             <div class="price-yr" id="y-std">or Contact for pricing / year</div>
             <ul class="price-features">
               <li>Everything in Basic Plan</li>
@@ -239,7 +239,7 @@
         <div class="price-card">
           <div>
             <h3>Pro Multi-Branch</h3>
-            <div class="price-val" id="p-pro">Contact for pricing<span> / mo</span></div>
+            <div class="price-val" id="p-pro">Contact for pricing</div>
             <div class="price-yr" id="y-pro">or Contact for pricing / year</div>
             <ul class="price-features">
               <li>Up to 3 Branches Master Control</li>
@@ -318,11 +318,11 @@
     function setRegion(cur, btn) {
       btn.classList.add("active");
       const d = PRICING[cur];
-      document.getElementById("p-basic").innerHTML = `${d.basic[0]}<span> / mo</span>`;
+      document.getElementById("p-basic").innerHTML = `${d.basic[0]}`;
       document.getElementById("y-basic").textContent = `or ${d.basic[1]} / year`;
-      document.getElementById("p-std").innerHTML = `${d.std[0]}<span> / mo</span>`;
+      document.getElementById("p-std").innerHTML = `${d.std[0]}`;
       document.getElementById("y-std").textContent = `or ${d.std[1]} / year`;
-      document.getElementById("p-pro").innerHTML = `${d.pro[0]}<span> / mo</span>`;
+      document.getElementById("p-pro").innerHTML = `${d.pro[0]}`;
       document.getElementById("y-pro").textContent = `or ${d.pro[1]} / year`;
 
       document.getElementById("w-basic").href = `https://wa.me/966504256210?text=${encodeURIComponent(`Hi Shakil! I want the Basic Plan (${d.basic[0]}/mo) for the Maintenance Tracker.`)}`;
@@ -331,6 +331,6 @@
     }
   </script>
 
-<script src="/assets/site-cleanup.js?v=6" defer></script>
+<script src="/assets/site-cleanup.js?v=7" defer></script>
 </body>
 </html>
