@@ -1,0 +1,32 @@
+/* Site cleanup: dedupe, USD-only, consistent nav, header/label/contrast fixes. Preserves slideshow, schema, GTM and verification markup. */
+(function(){
+var css='header,.site-header{flex-wrap:nowrap!important}header nav,.navlinks,.nav-links{flex-wrap:nowrap!important;gap:14px!important}header nav a,.navlinks a{white-space:nowrap}@media(max-width:1280px){header nav a,.navlinks a{font-size:14px!important}header nav,.navlinks{gap:10px!important}}@media(min-width:901px){.menu-btn,.hamburger,.nav-toggle{display:none!important}}@media(max-width:900px){header,.site-header{flex-wrap:wrap!important}header nav,.navlinks{flex-wrap:wrap!important}}.badge,.label,.tag,.pill,[class*=badge],[class*=label]{white-space:normal!important;height:auto!important;max-height:none!important;overflow:visible!important;line-height:1.35!important}.meta,.muted,small{color:#334155!important}.pricing-grid,.packages-grid,.package-grid,.cards,.grid{align-items:stretch!important}.card,.package-card,.pricing-card{display:flex!important;flex-direction:column!important;height:100%}.card .btn,.package-card .btn,.pricing-card .btn,.card a[class*=btn]{margin-top:auto!important}.slide-prev,.slide-next,.slideshow-prev,.slideshow-next,.prev,.next,[aria-label="Previous slide"],[aria-label="Next slide"]{background:#064e3b!important;color:#fff!important;border:2px solid #fff!important;opacity:1!important;z-index:50!important;min-width:44px;min-height:44px}a{color:#065f46}footer a{color:inherit}';
+var st=document.createElement('style');st.id='site-cleanup-style';st.textContent=css;document.head.appendChild(st);
+var NAV=[['Home','/'],['Services','/#services'],['Packages','/packages'],['Sheets','/google-sheets-automation'],['Blog','/blog'],['About','/about'],['Contact','/#contact']];
+function fixText(s){
+ if(/Currency note:/i.test(s))return 'All prices are in USD.';
+ s=s.replace(/Johanbuket1@gmail\.com/gi,'info@shakildigitaltech.com');
+ s=s.replace(/\+92\s*346\s*6205933/g,'+966 50 425 6210');
+ s=s.replace(/Transparent pricing in USD, SAR, and AED/gi,'Transparent pricing in USD');
+ s=s.replace(/\b[\d,]+\s*SAR\s*[·•|]\s*Rs\.?\s*[\d,]+\s*[·•|]\s*(\$[\d,]+)/gi,'$1');
+ s=s.replace(/\bRs\.?\s*[\d,]+\s*[·•|]\s*(\$[\d,]+)/gi,'$1');
+ s=s.replace(/^\s*[\d,]+\s*(SAR|AED|CAD|PKR)\s*$/i,'Contact for pricing');
+ s=s.replace(/\b(SAR|AED|CAD|PKR)\s*[\/•|]\s*USD\b/gi,'USD');
+ return s;}
+function clean(){
+ document.querySelectorAll('a[href*="923466205933"],a[href*="+923466205933"]').forEach(function(a){a.href='https://wa.me/966504256210';});
+ document.querySelectorAll('a[href^="mailto:Johanbuket1" i]').forEach(function(a){a.href='mailto:info@shakildigitaltech.com';});
+ var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(function(n){if(n.parentElement&&/SCRIPT|STYLE/.test(n.parentElement.tagName))return;var v=fixText(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;});
+ document.querySelectorAll('button,option').forEach(function(el){var t=el.textContent.trim();if(/^(SAR|AED|CAD|PKR|Rs\.?)$/i.test(t))el.remove();});
+ document.querySelectorAll('header').forEach(function(h,i){if(i>0)h.remove();});
+ document.querySelectorAll('footer').forEach(function(f,i){if(i>0)f.remove();});
+ var nav=document.querySelector('header nav,header .navlinks,header .nav-links,nav');
+ if(nav&&!nav.dataset.cleanNav){nav.dataset.cleanNav='1';nav.innerHTML=NAV.map(function(x){return '<a href="'+x[1]+'">'+x[0]+'</a>';}).join('');}
+ if(!document.querySelector('header')){var h=document.createElement('header');h.innerHTML='<a href="/" style="font-weight:800">Shakil Digital</a><nav>'+NAV.map(function(x){return '<a href="'+x[1]+'">'+x[0]+'</a>';}).join('')+'</nav>';document.body.insertBefore(h,document.body.firstChild);}
+ var seen={};document.querySelectorAll('section h2,article h2').forEach(function(h){var t=h.textContent.trim().toLowerCase();if(!t)return;var sec=h.closest('section,article');if(seen[t]&&sec&&sec!==seen[t])sec.remove();else seen[t]=sec;});
+ document.querySelectorAll('button').forEach(function(b){var t=b.textContent.trim();if(t==='‹'||t==='<')b.setAttribute('aria-label','Previous slide');if(t==='›'||t==='>')b.setAttribute('aria-label','Next slide');});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean);else clean();
+[400,1200,3000].forEach(function(ms){setTimeout(clean,ms);});
+})();
