@@ -15,7 +15,7 @@ jobs:
       - name: Validate sitemap and schema markers
         run: |
           python -c "import xml.etree.ElementTree as ET; ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}; urls=[e.text for e in ET.parse('sitemap.xml').getroot().findall('.//s:loc',ns)]; assert len(urls)==len(set(urls)), 'duplicate sitemap URLs'; assert 'https://shakildigitaltech.com/google-sheets-automation' in urls; assert not any('commission-calculator' in u for u in urls); print(len(urls),'unique sitemap URLs')"
-          grep -q 'GTM-TB08DS8K' index.html
+          grep -q 'GTM-TBQ8DS8K' index.html
           grep -q 'application/ld+json' index.html
           test -f google0fb4b3b1f1f631e3.html
       - name: Commit cleanup
