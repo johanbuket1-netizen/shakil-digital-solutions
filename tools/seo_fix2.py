@@ -99,3 +99,7 @@ if os.path.exists('sitemap.xml'):
  if s2!=s: open('sitemap.xml','w',encoding='utf-8').write(s2); changes.append('sitemap.xml: removed academy/missing/noindex urls')
 report='# SEO fix2 report\n\n'+'\n'.join('- '+c for c in changes)+'\n'
 open('SEO_FIX2_REPORT.md','w',encoding='utf-8').write(report); print(report)
+
+for f in htmls:
+ s=open(f,encoding='utf-8',errors='ignore').read(); s2=s.replace('href="mailto:info@shakildigitaltech.com"','href="mailto:info&#64;shakildigitaltech.com"').replace('>info@shakildigitaltech.com<','>info&#64;shakildigitaltech.com<')
+ if s2!=s: open(f,'w',encoding='utf-8').write(s2); print(f+': email encoded')
