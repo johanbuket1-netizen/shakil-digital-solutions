@@ -103,3 +103,7 @@ open('SEO_FIX2_REPORT.md','w',encoding='utf-8').write(report); print(report)
 for f in htmls:
  s=open(f,encoding='utf-8',errors='ignore').read(); s2=s.replace('href="mailto:info@shakildigitaltech.com"','href="mailto:info&#64;shakildigitaltech.com"').replace('>info@shakildigitaltech.com<','>info&#64;shakildigitaltech.com<')
  if s2!=s: open(f,'w',encoding='utf-8').write(s2); print(f+': email encoded')
+
+for f in htmls:
+ s=open(f,encoding='utf-8',errors='ignore').read(); s2=s.replace('href="mailto:info&#64;shakildigitaltech.com"','href="/contact.html"').replace('href="mailto:info@shakildigitaltech.com"','href="/contact.html"').replace('>info&#64;shakildigitaltech.com<','>info [at] shakildigitaltech.com<').replace('>info@shakildigitaltech.com<','>info [at] shakildigitaltech.com<')
+ if s2!=s: open(f,'w',encoding='utf-8').write(s2); print(f+': mailto removed')
