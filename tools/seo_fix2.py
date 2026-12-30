@@ -1,4 +1,6 @@
-import os,re,html
+import os,re,html,shutil
+if os.path.isdir('academy'): shutil.rmtree('academy')
+if os.path.exists('academy.html'): os.remove('academy.html')
 from urllib.parse import urlparse,unquote,urljoin
 BASE='https://shakildigitaltech.com'
 files=[]
@@ -10,19 +12,21 @@ def attrs(tag):
  return {k.lower():html.unescape(v) for k,v in re.findall(r'([\w:-]+)\s*=\s*"([^"]*)"',tag)}
 def exists(path):
  p=unquote(path).lstrip('/')
+ if p=='academy' or p.startswith('academy/') or p=='academy.html': return False
  return p=='' or p in fileset or p.rstrip('/')+'/index.html' in fileset or p.rstrip('/')+'.html' in fileset
 def path_of(f): return '/'+('' if f=='index.html' else f)
 noindex=set()
 for f in htmls:
  s=open(f,encoding='utf-8',errors='ignore').read()
  if re.search(r'name="robots"[^>]*noindex',s,re.I): noindex.add(path_of(f)); noindex.add('/'+f.replace('index.html',''))
-changes=[]
+changes=['academy/: pages removed']
 def decode_cf(h):
  try:
   b=bytes.fromhex(h); k=b[0]; return ''.join(chr(c^k) for c in b[1:])
  except Exception: return ''
 for f in htmls:
  s=open(f,encoding='utf-8',errors='ignore').read(); orig=s; log=[]
+ s=re.sub(r'<li\b[^>]*>\s*<a\b[^>]*href="[^"]*academy[^"]*"[^>]*>.*?</a>\s*</li>','',s,flags=re.I|re.S)
  seen=set()
  def meta_sub(m):
   a=attrs(m.group(0)); key=(a.get('name') or a.get('property') or a.get('http-equiv') or ('charset' if 'charset' in a else '')).lower()
@@ -51,7 +55,9 @@ for f in htmls:
   tag,inner=m.group(1),m.group(2); a=attrs(tag); u=a.get('href') or ''
   if not u or u.startswith(('#','mailto:','tel:','data:','javascript:','whatsapp:')): return m.group(0)
   full=urljoin(BASE+path_of(f),u); p=urlparse(full)
-  if p.netloc not in ('shakildigitaltech.com','www.shakildigitaltech.com') or exists(p.path): return m.group(0)
+  if p.netloc not in ('shakildigitaltech.com','www.shakildigitaltech.com'): return m.group(0)
+  if p.path=='/academy' or p.path.startswith('/academy/') or p.path=='/academy.html': log.append('removed academy link'); return ''
+  if exists(p.path): return m.group(0)
   log.append('broken link '+p.path)
   cf=re.search(r'data-cfemail="([0-9a-f]+)"',tag+inner)
   if 'email-protection' in p.path:
@@ -71,7 +77,7 @@ for f in htmls:
  for t in re.findall(r'<meta\b[^>]*>',s,re.I):
   a=attrs(t); k=(a.get('name') or a.get('property') or '').lower()
   if k: metas[k]=a.get('content','')
- title=html.unescape(re.search(r'<title[^>]*>(.*?)</title>',s,re.I|re.S).group(1).strip()) if re.search(r'<title[^>]*>(.*?)</title>',s,re.I|re.S) else 'Shakil Digital'
+ tm=re.search(r'<title[^>]*>(.*?)</title>',s,re.I|re.S); title=html.unescape(tm.group(1).strip()) if tm else 'Shakil Digital'
  desc=metas.get('description') or title
  can=re.search(r'rel="canonical"[^>]*href="([^"]+)"',s,re.I) or re.search(r'href="([^"]+)"[^>]*rel="canonical"',s,re.I)
  url=can.group(1) if can else BASE+path_of(f)
@@ -84,13 +90,12 @@ for f in htmls:
  if add and '</head>' in s: s=s.replace('</head>',add+'</head>',1)
  if s!=orig:
   open(f,'w',encoding='utf-8').write(s); changes.append(f+': '+', '.join(log))
-# sitemap: drop missing/noindex urls
 if os.path.exists('sitemap.xml'):
  s=open('sitemap.xml',encoding='utf-8').read()
  def sm_sub(m):
   p=urlparse(re.search(r'<loc>([^<]+)</loc>',m.group(0)).group(1)).path
   return m.group(0) if exists(p) and p not in noindex else ''
  s2=re.sub(r'<url>.*?</url>',sm_sub,s,flags=re.S)
- if s2!=s: open('sitemap.xml','w',encoding='utf-8').write(s2); changes.append('sitemap.xml: removed missing/noindex urls')
-report='# SEO fix2 report\n\n'+('\n'.join('- '+c for c in changes) if changes else 'No changes needed.')+'\n'
+ if s2!=s: open('sitemap.xml','w',encoding='utf-8').write(s2); changes.append('sitemap.xml: removed academy/missing/noindex urls')
+report='# SEO fix2 report\n\n'+'\n'.join('- '+c for c in changes)+'\n'
 open('SEO_FIX2_REPORT.md','w',encoding='utf-8').write(report); print(report)
