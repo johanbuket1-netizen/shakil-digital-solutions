@@ -62,3 +62,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 [300,1000,2500,5000].forEach(function(ms){setTimeout(fix,ms);});
 var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(fix,200);}).observe(document.documentElement,{childList:true,subtree:true});
 })();
+
+/* fix-remaining-v2: copy + clipping */
+;(function(){function f(){document.querySelectorAll('a').forEach(function(a){if(/WhatsApp/.test(a.textContent)&&getComputedStyle(a).position==='fixed'){a.style.padding='10px 14px';a.style.fontSize='14px';a.style.maxWidth='calc(100vw - 28px)';}});if(document.body)document.body.style.paddingBottom='110px';var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(/:\s*·\s*\./g,'.').replace(/help business get found/g,'help businesses get found');}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(f,400)});else setTimeout(f,400);})();
