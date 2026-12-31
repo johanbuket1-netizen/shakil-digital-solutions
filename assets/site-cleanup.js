@@ -39,7 +39,7 @@ var timer;new MutationObserver(function(){clearTimeout(timer);timer=setTimeout(c
 })();
 /* Fix: Pricing link, USD-only currency, mobile nav/menu */
 (function(){
-var css='@media(max-width:900px){html,body{overflow-x:hidden!important}header,.site-header,.clean-header{flex-wrap:wrap!important;max-width:100vw;box-sizing:border-box}header nav,.navlinks,.nav-links,.clean-header nav{flex-wrap:wrap!important;white-space:normal!important;gap:8px 14px!important;max-width:100%}header nav a,.clean-header nav a{white-space:nowrap}img,video{max-width:100%!important;height:auto}nav,[class*=menu],[class*=drawer],[class*=panel]{max-height:calc(100dvh - 120px)!important;overflow-y:auto!important;padding-bottom:96px;box-sizing:border-box}}';
+var css='@media(max-width:1100px){html,body{overflow-x:hidden!important}header,.site-header,.clean-header{flex-wrap:wrap!important;max-width:100vw;box-sizing:border-box}header nav,.navlinks,.nav-links,.clean-header nav{display:flex!important;width:100%!important;flex-wrap:wrap!important;white-space:normal!important;gap:8px 14px!important;max-width:100%}header nav a,.clean-header nav a{white-space:nowrap}img,video{max-width:100%!important;height:auto}nav,[class*=menu],[class*=drawer],[class*=panel]{max-height:calc(100dvh - 120px)!important;overflow-y:auto!important;padding-bottom:96px;box-sizing:border-box}}';
 var st=document.createElement('style');st.id='pricing-currency-mobile-fix';st.textContent=css;document.head.appendChild(st);
 function fixText(s){
 if(!/Rs|SAR|AED|CAD|PKR|Contact for pricing/i.test(s))return s;
