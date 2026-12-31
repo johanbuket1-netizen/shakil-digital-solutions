@@ -37,3 +37,28 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 [300,800,1500,3000,6000,10000].forEach(function(ms){setTimeout(clean,ms);});
 var timer;new MutationObserver(function(){clearTimeout(timer);timer=setTimeout(clean,250);}).observe(document.documentElement,{childList:true,subtree:true});
 })();
+/* Fix: Pricing link, USD-only currency, mobile nav/menu */
+(function(){
+var css='@media(max-width:900px){html,body{overflow-x:hidden!important}header,.site-header,.clean-header{flex-wrap:wrap!important;max-width:100vw;box-sizing:border-box}header nav,.navlinks,.nav-links,.clean-header nav{flex-wrap:wrap!important;white-space:normal!important;gap:8px 14px!important;max-width:100%}header nav a,.clean-header nav a{white-space:nowrap}img,video{max-width:100%!important;height:auto}[class*=menu],[class*=drawer],[class*=panel]{max-height:calc(100dvh - 72px);overflow-y:auto}}';
+var st=document.createElement('style');st.id='pricing-currency-mobile-fix';st.textContent=css;document.head.appendChild(st);
+function fixText(s){
+if(!/Rs|SAR|AED|CAD|PKR|Contact for pricing/i.test(s))return s;
+var o=s;
+s=s.replace(/\s*\/\s*Contact for pricing/gi,'');
+s=s.replace(/\s*\/\s*(?:Rs\.?|PKR|SAR|AED|CAD)\s*[\d,]+/gi,'');
+s=s.replace(/\s*\/\s*[\d,]+\s*(?:SAR|AED|CAD|PKR)\b/gi,'');
+s=s.replace(/Rs\.?\s*[\d,]+\s*\/\s*(\$[\d,]+)/gi,'$1');
+if(/\$\s*[\d,]/.test(s)){s=s.replace(/\s*\/?\s*Rs\.?\s*[\d,]+/gi,'');s=s.replace(/\s*\/?\s*[\d,]+\s*(?:SAR|AED|CAD|PKR)\b/gi,'');s=s.replace(/\s*\/\s*Contact for pricing/gi,'');}
+s=s.replace(/\s+\/\s*$/,'').replace(/^\s*\/\s+/,'').replace(/\s{2,}/g,' ');
+return s.trim()?s:o;
+}
+function fix(){
+document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href')||'';if(h.indexOf('/shakil-digital-solutions/')>-1){a.setAttribute('href',h.replace('/shakil-digital-solutions/','/'));}});
+if(!document.body)return;
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
+ns.forEach(function(n){if(n.parentElement&&/SCRIPT|STYLE|TEXTAREA/.test(n.parentElement.tagName))return;var v=fixText(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+[300,1000,2500,5000].forEach(function(ms){setTimeout(fix,ms);});
+var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(fix,200);}).observe(document.documentElement,{childList:true,subtree:true});
+})();
