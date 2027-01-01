@@ -111,3 +111,20 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){h.classList
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 [300,1000,2500,5000].forEach(function(ms){setTimeout(init,ms);});
 })();
+/* mobile-header-compact-v2: nav element is the header bar on main pages; only .navlinks is the dropdown */
+;(function(){
+var css='@media(max-width:900px){'
++'header.sd-compact:not(.clean-header)>nav{display:flex!important;position:static!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:10px!important;width:auto!important;background:transparent!important;padding-top:8px!important;padding-bottom:8px!important;box-shadow:none!important}'
++'header.sd-compact:not(.clean-header)>nav a{border-bottom:0!important}'
++'header.sd-compact .navlinks a,header.sd-compact.clean-header nav a{padding:11px 2px!important;border-bottom:1px solid rgba(255,255,255,.14)!important;font-size:1rem!important}'
++'header.sd-compact .brand span{display:none!important}'
++'header.sd-compact .brand b{font-size:.95rem!important;white-space:nowrap!important}'
++'header.sd-compact>nav>.btn{padding:.5rem .75rem!important;font-size:.85rem!important;white-space:nowrap!important;margin-left:auto!important}'
++'header.sd-compact button{padding:.5rem .75rem!important;font-size:.85rem!important;white-space:nowrap!important}'
++'}'
++'@media(max-width:520px){header.sd-compact .brand b{display:none!important}}';
+var st=document.createElement('style');st.id='mobile-header-compact-v2';st.textContent=css;(document.head||document.documentElement).appendChild(st);
+function fix(){var h=document.querySelector('header');if(!h)return;var links=h.querySelector('.navlinks,.nav-links');var btn=null;h.querySelectorAll('button').forEach(function(b){if(!btn&&/menu|close/i.test(b.textContent))btn=b;});if(links&&btn){if(!links.id)links.id='sd-mobile-links';btn.setAttribute('aria-controls',links.id);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+[300,1000,2500,5000].forEach(function(ms){setTimeout(fix,ms);});
+})();
