@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Shop Profit &amp; Expense Calculator (VAT, Margin &amp; Break-Even) | Shakil Digital &amp; Tech Solutions</title>
+  <meta name="description" content="Free interactive shop, cafe, and restaurant profit &amp; expense calculator for Saudi Arabia (SAR + 15% VAT), UAE (AED + 5% VAT), and Canada/USD. Instantly calculate net profit, margin, and break-even sales." />
+  <link rel="canonical" href="https://shakildigitaltech.com/shop-profit-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://shakildigitaltech.com/shop-profit-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://shakildigitaltech.com/shop-profit-calculator.html?lang=ar" />
+  <link rel="alternate" hreflang="x-default" href="https://shakildigitaltech.com/shop-profit-calculator.html" />
+  <meta property="og:title" content="Free Shop Profit &amp; Expense Calculator | Shakil Digital &amp; Tech Solutions" />
+  <meta property="og:description" content="Calculate monthly net profit, VAT, profit margin, and break-even sales for shops, cafes, and restaurants in SAR, AED, CAD, or USD." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://shakildigitaltech.com/shop-profit-calculator.html" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Shop Profit & Expense Calculator",
+        "url": "https://shakildigitaltech.com/shop-profit-calculator.html",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "provider": {
+          "@type": "Organization",
+          "name": "Shakil Digital & Tech Solutions",
+          "url": "https://shakildigitaltech.com"
+        },
+        "description": "Interactive monthly shop profit, expense, VAT, profit margin, and break-even calculator built for retail shops, cafes, and restaurants."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you calculate net profit for a retail shop or cafe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Net Profit equals Net Sales (excluding VAT) minus Cost of Goods Sold (COGS) and all fixed and variable operating expenses such as rent, salaries, utilities, delivery app commissions, and marketing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a healthy net profit margin for a cafe or small shop?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Healthy net profit margins typically range from 10% to 20% for independent retail shops and 10% to 15% for cafes and restaurants, depending on rent, labor costs, and delivery commission fees."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is the break-even point calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Break-even monthly sales equals Total Fixed Costs divided by your Gross Margin Ratio (Gross Profit divided by Net Sales)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    html[dir="rtl"] body {
+      font-family: 'Noto Sans Arabic', 'Inter', sans-serif;
+    }
+    .num-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.25);
+      border-color: #4f46e5;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-indigo-600 text-white font-bold text-sm flex items-center justify-center shrink-0">
+          SD
+        </div>
+        <div>
+          <h1 id="t-title" class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Shop Profit &amp; Expense Calculator</h1>
+          <p id="t-subtitle" class="text-xs text-slate-500">By Shakil Digital &amp; Tech Solutions • Free Business Tool</p>
+        </div>
+      </div>
+
+      <!-- Controls: Currency + Language -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <select id="currency-select" aria-label="Currency and VAT region"
+          class="text-xs font-medium bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-800 cursor-pointer">
+          <option value="SAR" data-vat="15">SAR — Saudi Arabia (15% VAT)</option>
+          <option value="AED" data-vat="5">AED — UAE (5% VAT)</option>
+          <option value="CAD" data-vat="13">CAD — Canada (13% Tax)</option>
+          <option value="USD" data-vat="0">USD — Global (0% Tax)</option>
+        </select>
+
+        <button id="btn-lang"
+          class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">
+          العربية
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- View Tabs -->
+  <nav class="bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 flex gap-1 sm:gap-4 overflow-x-auto">
+      <button id="tab-calc" class="view-tab py-2.5 px-2 text-xs sm:text-sm font-semibold border-b-2 border-indigo-600 text-indigo-700 whitespace-nowrap">
+        Calculator
+      </button>
+      <button id="tab-seo" class="view-tab py-2.5 px-2 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-900 whitespace-nowrap">
+        AI Citation &amp; Formula Guide
+      </button>
+      <button id="tab-backlink" class="view-tab py-2.5 px-2 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-900 whitespace-nowrap">
+        Backlink Embed &amp; Schema
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-5 flex-1">
+
+    <!-- PANEL 1: INTERACTIVE CALCULATOR -->
+    <div id="panel-calc" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+      <!-- Left: Inputs -->
+      <section class="lg:col-span-7 space-y-4">
+
+        <!-- Preset Business Type -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h2 id="t-preset-heading" class="text-xs font-bold uppercase tracking-wide text-slate-500">Quick Shop Preset</h2>
+            <span id="t-preset-note" class="text-[11px] text-slate-400">Load sample numbers to test instantly</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button data-preset="cafe" class="preset-btn text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:border-indigo-300 hover:bg-indigo-50 transition">
+              Cafe / Coffee Shop
+            </button>
+            <button data-preset="restaurant" class="preset-btn text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:border-indigo-300 hover:bg-indigo-50 transition">
+              Restaurant
+            </button>
+            <button data-preset="retail" class="preset-btn text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:border-indigo-300 hover:bg-indigo-50 transition">
+              Retail Store
+            </button>
+          </div>
+        </div>
+
+        <!-- Revenue & VAT -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
+          <h2 id="t-rev-heading" class="text-sm font-bold text-slate-800">1. Monthly Revenue &amp; VAT / Tax</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="in-revenue" id="t-rev-label" class="block text-xs font-medium text-slate-600 mb-1">Gross Monthly Sales</label>
+              <input id="in-revenue" type="number" min="0" step="100" value="65000"
+                class="num-input w-full text-sm font-medium border border-slate-300 rounded-lg px-3 py-2" />
+            </div>
+            <div>
+              <label for="in-other-income" id="t-other-label" class="block text-xs font-medium text-slate-600 mb-1">Other Income (Catering / Wholesale)</label>
+              <input id="in-other-income" type="number" min="0" step="50" value="3000"
+                class="num-input w-full text-sm font-medium border border-slate-300 rounded-lg px-3 py-2" />
+            </div>
+            <div>
+              <label for="in-vat" id="t-vat-label" class="block text-xs font-medium text-slate-600 mb-1">VAT / Sales Tax Rate (%)</label>
+              <input id="in-vat" type="number" min="0" max="50" step="0.5" value="15"
+                class="num-input w-full text-sm font-medium border border-slate-300 rounded-lg px-3 py-2" />
+            </div>
+            <div class="flex items-end pb-1">
+              <label class="inline-flex items-center gap-2 cursor-pointer text-xs text-slate-700 font-medium">
+                <input id="in-vat-inclusive" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600 border-slate-300" />
+                <span id="t-vat-inc-label">Prices entered include VAT</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Variable Costs (COGS) -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
+          <h2 id="t-var-heading" class="text-sm font-bold text-slate-800">2. Variable Costs (Direct Cost of Sales)</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="in-cogs-pct" id="t-cogs-label" class="block text-xs font-medium text-slate-600 mb-1">Inventory / Ingredients (%)</label>
+              <input id="in-cogs-pct" type="number" min="0" max="95" step="0.5" value="32"
+                class="num-input w-full text-sm font-medium border border-slate-300 rounded-lg px-3 py-2" />
+            </div>
+            <div>
+              <label for="in-delivery-pct" id="t-del-label" class="block text-xs font-medium text-slate-600 mb-1">Delivery / App Fees (%)</label>
+              <input id="in-delivery-pct" type="number" min="0" max="60" step="0.5" value="6"
+                class="num-input w-full text-sm font-medium border border-slate-300 rounded-lg px-3 py-2" />
+            </div>
+            <div>
+              <label for="in-card-pct" id="t-card-label" class="block text-xs font-medium text-slate-600 mb-1">Card / Payment Fees (%)</label>
+              <input id="in-card-pct" type="number" min="0" max="15" step="0.1" value="1.8"
+                class="num-input w-full text-sm font-medium border border-slate-300 rounded-lg px-3 py-2" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Fixed Monthly Expenses -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
+          <h2 id="t-fix-heading" class="text-sm font-bold text-slate-800">3. Fixed Monthly Operating Expenses</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="in-rent" id="t-rent-label" class="block text-xs font-medium text-slate-600 mb-1">Shop Rent</label>
+              <input id="in-rent" type="number" min="0" step="100" value="8000"
+                class="num-input w-full text-sm font-medium border border-slate-300 rounded-lg px-3 py-2" />
+            </div>
+            <div>
+              <label for="in-salaries" id="t-sal-label" class="block text-xs font-medium text-slate-600 mb-1">Staff Salaries</label>
+              <input id="in-salaries" type="number" min="0" step="100" value="12500"
+                class="num-input w-full text-sm font-medium border border-slate-300 rounded-lg px-3 py-2" />
+            </div>
+            <div>
+              <label for="in-utilities" id="t-util-label" class="block text-xs font-medium text-slate-600 mb-1">Electricity, Water &amp; Internet</label>
+              <input id="in-utilities" type="number" min="0" step="50" value="2200"
+                class="num-input w-full text-sm font-medium border border-slate-300 rounded-lg px-3 py-2" />
+            </div>
+            <div>
+              <label for="in-marketing" id="t-mkt-label" class="block text-xs font-medium text-slate-600 mb-1">Marketing &amp; Local Ads</label>
+              <input id="in-marketing" type="number" min="0" step="50" value="1500"
+                class="num-input w-full text-sm font-medium border border-slate-300 rounded-lg px-3 py-2" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="in-misc" id="t-misc-label" class="block text-xs font-medium text-slate-600 mb-1">Software, Maintenance &amp; Other</label>
+              <input id="in-misc" type="number" min="0" step="50" value="1000"
+                class="num-input w-full text-sm font-medium border border-slate-300 rounded-lg px-3 py-2" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Live Dashboard -->
+      <section class="lg:col-span-5 space-y-4">
+
+        <!-- Hero Profit Card -->
+        <div id="net-profit-card" class="rounded-xl p-5 text-white bg-gradient-to-br from-indigo-600 to-indigo-800 shadow-md">
+          <div class="flex items-center justify-between">
+            <span id="t-net-label" class="text-xs font-semibold uppercase tracking-wide text-indigo-100">Monthly Net Profit</span>
+            <span id="out-margin-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/20 text-white">0% Margin</span>
+          </div>
+          <div id="out-net-profit" class="text-3xl sm:text-4xl font-bold mt-2 tracking-tight">SAR 0</div>
+          <p id="out-health-msg" class="text-xs text-indigo-100 mt-1.5 leading-relaxed"></p>
+        </div>
+
+        <!-- KPI Grid -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm">
+            <p id="t-kpi-netsales" class="text-[11px] font-medium text-slate-500">Net Sales (Excl. VAT)</p>
+            <p id="out-net-sales" class="text-base font-bold text-slate-900 mt-0.5">SAR 0</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm">
+            <p id="t-kpi-vat" class="text-[11px] font-medium text-slate-500">VAT / Tax Collected</p>
+            <p id="out-vat-amount" class="text-base font-bold text-slate-900 mt-0.5">SAR 0</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm">
+            <p id="t-kpi-expenses" class="text-[11px] font-medium text-slate-500">Total Expenses</p>
+            <p id="out-total-expenses" class="text-base font-bold text-rose-600 mt-0.5">SAR 0</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm">
+            <p id="t-kpi-breakeven" class="text-[11px] font-medium text-slate-500">Break-Even Sales / Mo</p>
+            <p id="out-breakeven" class="text-base font-bold text-emerald-700 mt-0.5">SAR 0</p>
+          </div>
+        </div>
+
+        <!-- Chart -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <h2 id="t-chart-heading" class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-3">Where Every Dollar / Riyal Goes</h2>
+          <div class="relative h-60">
+            <canvas id="profit-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-2.5">
+          <div class="flex flex-wrap gap-2">
+            <a id="btn-wa-send" href="https://wa.me/966504256210" target="_blank" rel="noopener"
+              class="flex-1 text-center bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2.5 px-3 rounded-lg transition">
+              Send Report on WhatsApp
+            </a>
+            <button id="btn-copy-summary" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold py-2.5 px-3 rounded-lg transition">
+              Copy Summary
+            </button>
+            <button id="btn-print" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold py-2.5 px-3 rounded-lg transition">
+              Print
+            </button>
+          </div>
+          <p id="t-cta-note" class="text-[11px] text-slate-500">
+            Want this automated in Google Sheets or a Free Local SEO Checkup? Tap WhatsApp above.
+          </p>
+          <p id="copy-toast" class="text-[11px] text-emerald-700 font-medium hidden">Summary copied to clipboard!</p>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- PANEL 2: AI CITATIONS & DIRECT-ANSWER FORMULA GUIDE (AEO / GEO) -->
+    <article id="panel-seo" class="hidden max-w-4xl mx-auto space-y-5">
+      <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-4">
+        <span class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">AEO / GEO Ready Content</span>
+        <h2 class="text-xl font-bold text-slate-900">How to Calculate Shop Profit, Margin &amp; Break-Even Sales</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          AI search engines (like Google AI Overviews, ChatGPT, and Perplexity) cite pages that give clear formulas, concrete definitions, and direct answers. Below is the exact structured content to keep visible on this page when you publish it on <strong>shakildigitaltech.com</strong>.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          <div class="border border-slate-200 rounded-lg p-4 bg-slate-50">
+            <h3 class="text-sm font-bold text-slate-800 mb-1">1. Net Profit Formula</h3>
+            <p class="text-xs font-mono bg-white border border-slate-200 rounded p-2 text-indigo-700 mb-2">
+              Net Profit = Net Sales − Variable Costs − Fixed Expenses
+            </p>
+            <p class="text-xs text-slate-600">Net Sales excludes collected VAT/sales tax so taxes are never mistakenly counted as business profit.</p>
+          </div>
+          <div class="border border-slate-200 rounded-lg p-4 bg-slate-50">
+            <h3 class="text-sm font-bold text-slate-800 mb-1">2. Net Profit Margin Formula</h3>
+            <p class="text-xs font-mono bg-white border border-slate-200 rounded p-2 text-indigo-700 mb-2">
+              Net Margin (%) = (Net Profit ÷ Net Sales) × 100
+            </p>
+            <p class="text-xs text-slate-600">A healthy small retail or cafe margin is typically 10%–20%, depending on rent, labor, and delivery app fees.</p>
+          </div>
+          <div class="border border-slate-200 rounded-lg p-4 bg-slate-50">
+            <h3 class="text-sm font-bold text-slate-800 mb-1">3. Break-Even Sales Formula</h3>
+            <p class="text-xs font-mono bg-white border border-slate-200 rounded p-2 text-indigo-700 mb-2">
+              Break-Even = Fixed Costs ÷ (Gross Profit ÷ Net Sales)
+            </p>
+            <p class="text-xs text-slate-600">Shows the minimum monthly sales (before VAT) needed to cover all shop bills without losing money.</p>
+          </div>
+          <div class="border border-slate-200 rounded-lg p-4 bg-slate-50">
+            <h3 class="text-sm font-bold text-slate-800 mb-1">4. VAT-Exclusive Extraction</h3>
+            <p class="text-xs font-mono bg-white border border-slate-200 rounded p-2 text-indigo-700 mb-2">
+              Net Sales = Gross Sales ÷ (1 + VAT Rate)
+            </p>
+            <p class="text-xs text-slate-600">In Saudi Arabia (15% VAT), divide VAT-inclusive sales by 1.15. In the UAE (5% VAT), divide by 1.05.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-3">
+        <h2 class="text-base font-bold text-slate-900">Frequently Asked Questions (Matches JSON-LD Schema)</h2>
+        <div class="divide-y divide-slate-100 text-sm">
+          <div class="py-3">
+            <h3 class="font-semibold text-slate-800">How do you calculate net profit for a retail shop or cafe?</h3>
+            <p class="text-xs text-slate-600 mt-1">Net Profit equals Net Sales (excluding VAT) minus Cost of Goods Sold (COGS) and all fixed and variable operating expenses such as rent, salaries, utilities, delivery app commissions, and marketing.</p>
+          </div>
+          <div class="py-3">
+            <h3 class="font-semibold text-slate-800">What is a healthy net profit margin for a cafe or small shop?</h3>
+            <p class="text-xs text-slate-600 mt-1">Healthy net profit margins typically range from 10% to 20% for independent retail shops and 10% to 15% for cafes and restaurants, depending on rent, labor costs, and delivery commission fees.</p>
+          </div>
+          <div class="py-3">
+            <h3 class="font-semibold text-slate-800">How is the break-even point calculated?</h3>
+            <p class="text-xs text-slate-600 mt-1">Break-even monthly sales equals Total Fixed Costs divided by your Gross Margin Ratio (Gross Profit divided by Net Sales).</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- PANEL 3: ORGANIC BACKLINK EMBED & SCHEMA TOOLKIT -->
+    <section id="panel-backlink" class="hidden max-w-4xl mx-auto space-y-5">
+      <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-3">
+        <h2 class="text-base font-bold text-slate-900">1. "Embed This Calculator" Backlink Snippet</h2>
+        <p class="text-xs text-slate-600">
+          Add this box below your calculator on <strong>shakildigitaltech.com</strong>. When bloggers, business coaches, or suppliers embed your free tool on their sites, the natural credit link builds an organic backlink.
+        </p>
+        <div class="relative">
+          <pre id="embed-code-box" class="text-[11px] bg-slate-900 text-emerald-100 p-4 rounded-lg overflow-x-auto leading-relaxed"><code>&lt;iframe src="https://shakildigitaltech.com/shop-profit-calculator.html" width="100%" height="680" style="border:1px solid #e2e8f0;border-radius:12px;" loading="lazy" title="Free Shop Profit &amp; Expense Calculator"&gt;&lt;/iframe&gt;
+&lt;p style="font-size:12px;color:#64748b;"&gt;Powered by &lt;a href="https://shakildigitaltech.com" target="_blank" rel="noopener"&gt;Shakil Digital &amp;amp; Tech Solutions&lt;/a&gt; — Free Shop Calculators &amp;amp; Local SEO.&lt;/p&gt;</code></pre>
+          <button id="btn-copy-embed" class="mt-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+            Copy Embed Code
+          </button>
+          <span id="embed-toast" class="ml-2 text-xs text-emerald-700 font-medium hidden">Copied!</span>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-3">
+        <h2 class="text-base font-bold text-slate-900">2. GitHub Pages Deployment Checklist</h2>
+        <ul class="text-xs text-slate-700 space-y-2 list-disc list-inside leading-relaxed">
+          <li>Save this file as <code>shop-profit-calculator.html</code> in your GitHub Pages repo and add its URL to <code>sitemap.xml</code>.</li>
+          <li>Add a canonical tag pointing to your custom domain: <code>&lt;link rel="canonical" href="https://shakildigitaltech.com/shop-profit-calculator.html" /&gt;</code>.</li>
+          <li>Link to it from your existing pages (<code>index.html</code>, <code>articles.html</code>, <code>local-seo.html</code>, and <code>google-sheets-automation.html</code>).</li>
+          <li>Add a clear Call-to-Action button offering your <strong>Automated Google Sheets Profit/Loss Dashboard</strong> or <strong>Free Local SEO Checkup</strong> so free traffic converts into paying clients.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 px-4 mt-6">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <span>&copy; 2027 Shakil Digital &amp; Tech Solutions — Smart Google Sheets, Websites &amp; Local SEO</span>
+      <span>Built for Saudi Arabia (SAR), UAE (AED), Canada (CAD) &amp; Global Shops</span>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // TRANSLATIONS (English & Arabic RTL for Saudi Arabia / UAE markets)
+    // =========================================================================
+    const I18N = {
+      en: {
+        title: "Shop Profit & Expense Calculator",
+        subtitle: "By Shakil Digital & Tech Solutions • Free Business Tool",
+        langBtn: "العربية",
+        tabCalc: "Calculator",
+        tabSeo: "AI Citation & Formula Guide",
+        tabBacklink: "Backlink Embed & Schema",
+        presetHeading: "Quick Shop Preset",
+        presetNote: "Load sample numbers to test instantly",
+        revHeading: "1. Monthly Revenue & VAT / Tax",
+        revLabel: "Gross Monthly Sales",
+        otherLabel: "Other Income (Catering / Wholesale)",
+        vatLabel: "VAT / Sales Tax Rate (%)",
+        vatIncLabel: "Prices entered include VAT",
+        varHeading: "2. Variable Costs (Direct Cost of Sales)",
+        cogsLabel: "Inventory / Ingredients (%)",
+        delLabel: "Delivery / App Fees (%)",
+        cardLabel: "Card / Payment Fees (%)",
+        fixHeading: "3. Fixed Monthly Operating Expenses",
+        rentLabel: "Shop Rent",
+        salLabel: "Staff Salaries",
+        utilLabel: "Electricity, Water & Internet",
+        mktLabel: "Marketing & Local Ads",
+        miscLabel: "Software, Maintenance & Other",
+        netLabel: "Monthly Net Profit",
+        kpiNetSales: "Net Sales (Excl. VAT)",
+        kpiVat: "VAT / Tax Collected",
+        kpiExpenses: "Total Expenses",
+        kpiBreakeven: "Break-Even Sales / Mo",
+        chartHeading: "Cost & Profit Breakdown",
+        waBtn: "Send Report on WhatsApp",
+        copyBtn: "Copy Summary",
+        printBtn: "Print",
+        ctaNote: "Want this automated in Google Sheets or a Free Local SEO Checkup? Tap WhatsApp above."
+      },
+      ar: {
+        title: "حاسبة أرباح ومصاريف المتجر",
+        subtitle: "من شكيل للحلول الرقمية والتقنية • أداة مجانية للأعمال",
+        langBtn: "English",
+        tabCalc: "الحاسبة",
+        tabSeo: "دليل المعادلات وظهور الذكاء الاصطناعي",
+        tabBacklink: "كود التضمين والروابط الخلفية",
+        presetHeading: "قوالب سريعة للمشاريع",
+        presetNote: "جرّب أرقاماً نموذجية فوراً",
+        revHeading: "1. الإيرادات الشهرية وضريبة القيمة المضافة",
+        revLabel: "إجمالي المبيعات الشهرية",
+        otherLabel: "دخل إضافي (تموين / جملة)",
+        vatLabel: "نسبة الضريبة (%)",
+        vatIncLabel: "الأسعار المدخلة شاملة الضريبة",
+        varHeading: "2. التكاليف المتغيرة (تكلفة المبيعات)",
+        cogsLabel: "البضاعة / المواد الخام (%)",
+        delLabel: "عمولة تطبيقات التوصيل (%)",
+        cardLabel: "رسوم الدفع الإلكتروني (%)",
+        fixHeading: "3. المصاريف التشغيلية الثابتة شهرياً",
+        rentLabel: "إيجار المحل",
+        salLabel: "رواتب الموظفين",
+        utilLabel: "الكهرباء والمياه والإنترنت",
+        mktLabel: "التسويق والإعلانات المحلية",
+        miscLabel: "الاشتراكات والصيانة ومصاريف أخرى",
+        netLabel: "صافي الربح الشهري",
+        kpiNetSales: "صافي المبيعات (بدون ضريبة)",
+        kpiVat: "الضريبة المحصّلة",
+        kpiExpenses: "إجمالي المصاريف",
+        kpiBreakeven: "نقطة التعادل الشهرية",
+        chartHeading: "توزيع التكاليف والأرباح",
+        waBtn: "إرسال التقرير عبر واتساب",
+        copyBtn: "نسخ الملخص",
+        printBtn: "طباعة",
+        ctaNote: "هل تريد أتمتة هذا في جداول قوقل أو فحص سيو محلي مجاني؟ اضغط واتساب أعلاه."
+      }
+    };
+
+    let currentLang = "en";
+    let chartInstance = null;
+
+    const PRESETS = {
+      cafe: { revenue: 65000, other: 3000, cogs: 32, delivery: 6, card: 1.8, rent: 8000, salaries: 12500, utilities: 2200, marketing: 1500, misc: 1000 },
+      restaurant: { revenue: 120000, other: 8000, cogs: 34, delivery: 10, card: 1.8, rent: 14000, salaries: 26000, utilities: 4200, marketing: 3000, misc: 1800 },
+      retail: { revenue: 85000, other: 0, cogs: 52, delivery: 2, card: 1.6, rent: 9500, salaries: 9000, utilities: 1600, marketing: 2500, misc: 900 }
+    };
+
+    // Elements
+    const el = id => document.getElementById(id);
+
+    function formatMoney(num, currency) {
+      const safe = Number.isFinite(num) ? num : 0;
+      return `${currency} ${Math.round(safe).toLocaleString("en-US")}`;
+    }
+
+    function readNum(id) {
+      const val = parseFloat(el(id).value);
+      return Number.isFinite(val) && val >= 0 ? val : 0;
+    }
+
+    function updateCalculation() {
+      const currency = el("currency-select").value;
+      const grossRev = readNum("in-revenue") + readNum("in-other-income");
+      const vatRate = readNum("in-vat") / 100;
+      const vatInclusive = el("in-vat-inclusive").checked;
+
+      // Net Sales & VAT
+      let netSales = grossRev;
+      let vatAmount = 0;
+      if (vatInclusive && vatRate > 0) {
+        netSales = grossRev / (1 + vatRate);
+        vatAmount = grossRev - netSales;
+      } else if (!vatInclusive && vatRate > 0) {
+        vatAmount = grossRev * vatRate;
+      }
+
+      // Variable Costs
+      const cogsPct = readNum("in-cogs-pct") / 100;
+      const delPct = readNum("in-delivery-pct") / 100;
+      const cardPct = readNum("in-card-pct") / 100;
+      const variableRatio = Math.min(cogsPct + delPct + cardPct, 0.99);
+
+      const cogsAmount = netSales * cogsPct;
+      const feesAmount = netSales * (delPct + cardPct);
+      const totalVariable = cogsAmount + feesAmount;
+
+      // Fixed Costs
+      const totalFixed =
+        readNum("in-rent") +
+        readNum("in-salaries") +
+        readNum("in-utilities") +
+        readNum("in-marketing") +
+        readNum("in-misc");
+
+      const totalExpenses = totalVariable + totalFixed;
+      const grossProfit = netSales - totalVariable;
+      const netProfit = grossProfit - totalFixed;
+      const marginPct = netSales > 0 ? (netProfit / netSales) * 100 : 0;
+
+      // Break-Even
+      const grossMarginRatio = netSales > 0 ? grossProfit / netSales : 0;
+      const breakEven = grossMarginRatio > 0 ? totalFixed / grossMarginRatio : 0;
+
+      // Update UI KPIs
+      el("out-net-sales").textContent = formatMoney(netSales, currency);
+      el("out-vat-amount").textContent = formatMoney(vatAmount, currency);
+      el("out-total-expenses").textContent = formatMoney(totalExpenses, currency);
+      el("out-breakeven").textContent = formatMoney(breakEven, currency);
+      el("out-net-profit").textContent = formatMoney(netProfit, currency);
+      el("out-margin-badge").textContent = `${marginPct.toFixed(1)}% ${currentLang === "ar" ? "هامش" : "Margin"}`;
+
+      const card = el("net-profit-card");
+      const healthMsg = el("out-health-msg");
+      if (netProfit < 0) {
+        card.className = "rounded-xl p-5 text-white bg-gradient-to-br from-rose-600 to-rose-800 shadow-md";
+        healthMsg.textContent = currentLang === "ar"
+          ? "تحذير: المصاريف أعلى من المبيعات. راجع الإيجار أو تكلفة البضاعة أو عمولات التوصيل."
+          : "Loss alert: expenses exceed net sales. Review rent, inventory %, or delivery app fees.";
+      } else if (marginPct < 10) {
+        card.className = "rounded-xl p-5 text-white bg-gradient-to-br from-amber-500 to-amber-700 shadow-md";
+        healthMsg.textContent = currentLang === "ar"
+          ? "هامش منخفض (أقل من 10%). تقليل تكاليف التوصيل أو الهدر يرفع الربح سريعاً."
+          : "Tight margin (under 10%). Trimming delivery fees or waste can quickly improve cashflow.";
+      } else {
+        card.className = "rounded-xl p-5 text-white bg-gradient-to-br from-indigo-600 to-emerald-700 shadow-md";
+        healthMsg.textContent = currentLang === "ar"
+          ? "أداء صحي! متجرك فوق نقطة التعادل بهامش ربح جيد."
+          : "Healthy performance! Your shop is operating comfortably above break-even.";
+      }
+
+      // Render Chart.js
+      const ctx = el("profit-chart").getContext("2d");
+      const labels = currentLang === "ar"
+        ? ["تكلفة البضاعة", "التوصيل والدفع", "مصاريف ثابتة", "صافي الربح"]
+        : ["Inventory / COGS", "Delivery & Card Fees", "Fixed Expenses", "Net Profit"];
+      const values = [
+        Math.max(0, Math.round(cogsAmount)),
+        Math.max(0, Math.round(feesAmount)),
+        Math.max(0, Math.round(totalFixed)),
+        Math.max(0, Math.round(netProfit))
+      ];
+
+      if (chartInstance) {
+        chartInstance.data.labels = labels;
+        chartInstance.data.datasets[0].data = values;
+        chartInstance.update();
+      } else if (typeof Chart !== "undefined") {
+        chartInstance = new Chart(ctx, {
+          type: "doughnut",
+          data: {
+            labels,
+            datasets: [{
+              data: values,
+              backgroundColor: ["#6366f1", "#f59e0b", "#64748b", "#10b981"],
+              borderWidth: 2,
+              borderColor: "#ffffff"
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: "bottom",
+                labels: { boxWidth: 12, font: { size: 11 } }
+              }
+            }
+          }
+        });
+      }
+
+      // Keep summary text cached for clipboard & live WhatsApp link
+      // Note: Change WHATSAPP_NUMBER below to swap between +966 50 425 6210 and +92 346 6205933
+      const WHATSAPP_NUMBER = "966504256210";
+      window.__lastSummary = [
+        `Shop Profit & Expense Summary (${currency})`,
+        `Net Sales (Excl. VAT): ${formatMoney(netSales, currency)}`,
+        `VAT / Tax: ${formatMoney(vatAmount, currency)}`,
+        `Total Expenses: ${formatMoney(totalExpenses, currency)}`,
+        `Monthly Net Profit: ${formatMoney(netProfit, currency)} (${marginPct.toFixed(1)}% margin)`,
+        `Break-Even Sales / Mo: ${formatMoney(breakEven, currency)}`,
+        `Source: https://shakildigitaltech.com/shop-profit-calculator.html`
+      ].join("\n");
+      const waLink = el("btn-wa-send");
+      if (waLink) {
+        const ctaText = currentLang === "ar"
+          ? "\n\nأرغب في نسخة جداول قوقل أو فحص سيو مجاني."
+          : "\n\nI'd like a Google Sheets dashboard or Free Local SEO checkup.";
+        waLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(window.__lastSummary + ctaText)}`;
+      }
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const d = I18N[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+      el("t-title").textContent = d.title;
+      el("t-subtitle").textContent = d.subtitle;
+      el("btn-lang").textContent = d.langBtn;
+      el("tab-calc").textContent = d.tabCalc;
+      el("tab-seo").textContent = d.tabSeo;
+      el("tab-backlink").textContent = d.tabBacklink;
+      el("t-preset-heading").textContent = d.presetHeading;
+      el("t-preset-note").textContent = d.presetNote;
+      el("t-rev-heading").textContent = d.revHeading;
+      el("t-rev-label").textContent = d.revLabel;
+      el("t-other-label").textContent = d.otherLabel;
+      el("t-vat-label").textContent = d.vatLabel;
+      el("t-vat-inc-label").textContent = d.vatIncLabel;
+      el("t-var-heading").textContent = d.varHeading;
+      el("t-cogs-label").textContent = d.cogsLabel;
+      el("t-del-label").textContent = d.delLabel;
+      el("t-card-label").textContent = d.cardLabel;
+      el("t-fix-heading").textContent = d.fixHeading;
+      el("t-rent-label").textContent = d.rentLabel;
+      el("t-sal-label").textContent = d.salLabel;
+      el("t-util-label").textContent = d.utilLabel;
+      el("t-mkt-label").textContent = d.mktLabel;
+      el("t-misc-label").textContent = d.miscLabel;
+      el("t-net-label").textContent = d.netLabel;
+      el("t-kpi-netsales").textContent = d.kpiNetSales;
+      el("t-kpi-vat").textContent = d.kpiVat;
+      el("t-kpi-expenses").textContent = d.kpiExpenses;
+      el("t-kpi-breakeven").textContent = d.kpiBreakeven;
+      el("t-chart-heading").textContent = d.chartHeading;
+      el("btn-wa-send").textContent = d.waBtn;
+      el("btn-copy-summary").textContent = d.copyBtn;
+      el("btn-print").textContent = d.printBtn;
+      el("t-cta-note").textContent = d.ctaNote;
+
+      updateCalculation();
+    }
+
+    function copyText(text, toastId) {
+      const done = () => {
+        const toast = el(toastId);
+        toast.classList.remove("hidden");
+        setTimeout(() => toast.classList.add("hidden"), 2500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    // Tab switching
+    const tabs = [
+      { btn: "tab-calc", panel: "panel-calc" },
+      { btn: "tab-seo", panel: "panel-seo" },
+      { btn: "tab-backlink", panel: "panel-backlink" }
+    ];
+    tabs.forEach(t => {
+      el(t.btn).addEventListener("click", () => {
+        tabs.forEach(x => {
+          const active = x.btn === t.btn;
+          el(x.panel).classList.toggle("hidden", !active);
+          el(x.btn).className = active
+            ? "view-tab py-2.5 px-2 text-xs sm:text-sm font-semibold border-b-2 border-indigo-600 text-indigo-700 whitespace-nowrap"
+            : "view-tab py-2.5 px-2 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-900 whitespace-nowrap";
+        });
+      });
+    });
+
+    // Inputs listeners
+    [
+      "in-revenue", "in-other-income", "in-vat", "in-vat-inclusive",
+      "in-cogs-pct", "in-delivery-pct", "in-card-pct",
+      "in-rent", "in-salaries", "in-utilities", "in-marketing", "in-misc"
+    ].forEach(id => {
+      el(id).addEventListener("input", updateCalculation);
+      el(id).addEventListener("change", updateCalculation);
+    });
+
+    el("currency-select").addEventListener("change", e => {
+      const opt = e.target.selectedOptions[0];
+      el("in-vat").value = opt.getAttribute("data-vat");
+      updateCalculation();
+    });
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const p = PRESETS[btn.getAttribute("data-preset")];
+        if (!p) return;
+        el("in-revenue").value = p.revenue;
+        el("in-other-income").value = p.other;
+        el("in-cogs-pct").value = p.cogs;
+        el("in-delivery-pct").value = p.delivery;
+        el("in-card-pct").value = p.card;
+        el("in-rent").value = p.rent;
+        el("in-salaries").value = p.salaries;
+        el("in-utilities").value = p.utilities;
+        el("in-marketing").value = p.marketing;
+        el("in-misc").value = p.misc;
+        updateCalculation();
+      });
+    });
+
+    el("btn-lang").addEventListener("click", () => applyLanguage(currentLang === "en" ? "ar" : "en"));
+    el("btn-copy-summary").addEventListener("click", () => copyText(window.__lastSummary || "", "copy-toast"));
+    el("btn-print").addEventListener("click", () => window.print());
+    el("btn-copy-embed").addEventListener("click", () => copyText(el("embed-code-box").textContent, "embed-toast"));
+
+    // Init
+    updateCalculation();
+  </script>
+</body>
+</html>
